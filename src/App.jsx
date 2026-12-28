@@ -29,6 +29,7 @@ const A = {
   poster: '/assets/poster.jpg',
   dam: '/assets/dam.jpg',
   video: '/assets/video.mp4',
+  heroVideo: '/assets/hero-mobile.mp4',
 };
 
 const wa = (t) =>
@@ -42,6 +43,7 @@ const NAV = [
   ['commercial', 'Commercial'],
   ['gallery', 'Gallery'],
   ['location', 'Location'],
+  ['enquiry', 'Send an enquiry'],
   ['faq', 'Before you buy'],
   ['contact', 'Contact'],
 ];
@@ -58,6 +60,15 @@ const PR = [
   ['5 Marla', 'Affidavit File', '950,000'],
   ['10 Marla', 'Affidavit File', '1,750,000'],
   ['1 Kanal', 'Affidavit File', '2,760,000'],
+];
+
+const ENQUIRY_OPTIONS = [
+  ...PR.map(([size, file]) => size + ' ' + file),
+  'Residential plot, Precinct 1',
+  'Commercial plot, 4 Marla',
+  'Commercial plot, 8 Marla',
+  'Commercial plot, 1 Kanal',
+  'Open land for a society',
 ];
 
 const GALLERY = [
@@ -326,6 +337,93 @@ function Cta({ title, message }) {
   );
 }
 
+// Silent opening video for phones; the cover picture stays underneath until it plays
+function HeroVideo() {
+  const [show, setShow] = React.useState(false);
+  const [playing, setPlaying] = React.useState(false);
+  const ref = React.useRef(null);
+
+  React.useEffect(() => {
+    setShow(
+      window.matchMedia('(max-width: 760px)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !navigator.connection?.saveData
+    );
+  }, []);
+
+  React.useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    // React does not write the muted attribute, which phones need for autoplay
+    video.muted = true;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    obs.observe(video);
+    return () => obs.disconnect();
+  }, [show]);
+
+  if (!show) return null;
+  return (
+    <video
+      ref={ref}
+      className={`hero-video ${playing ? 'playing' : ''}`}
+      src={A.heroVideo}
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+      tabIndex={-1}
+      onPlaying={() => setPlaying(true)}
+    />
+  );
+}
+
+function EnquiryForm() {
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k) => data.get(k).trim();
+    const lines = [`my name is ${get('name')}.`, `I am interested in: ${get('property')}.`];
+    if (get('budget')) lines.push(`My budget is Rs ${get('budget')}.`);
+    lines.push('Please share availability and full charges.');
+    const url = wa(lines.join('\n'));
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null;
+    else window.location.href = url;
+  };
+
+  return (
+    <form className="enquiry" onSubmit={onSubmit}>
+      <label>
+        Your name
+        <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={80} />
+      </label>
+      <label>
+        What are you looking for?
+        <select name="property" required defaultValue="">
+          <option value="" disabled>
+            Choose one
+          </option>
+          {ENQUIRY_OPTIONS.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Budget in rupees (optional)
+        <input name="budget" inputMode="numeric" maxLength={40} />
+      </label>
+      <button type="submit" className="btn">
+        <Icon name="chat" size={18} />
+        Continue on WhatsApp
+      </button>
+    </form>
+  );
+}
+
 function App() {
   const [introDone, setIntroDone] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -569,6 +667,7 @@ function App() {
 
       <div className="hero">
         <img ref={heroBgRef} className="bg" src={A.cover} alt="Villas beside Mangla Lake" />
+        <HeroVideo />
         <div className="hero-content">
           <h1 className="hero-seq" style={{ '--d': '0.15s' }}>
             Wake up to Mangla Lake
@@ -661,6 +760,17 @@ function App() {
           />
         </section>
       </div>
+
+      <section id="enquiry" className="two rv">
+        <div>
+          <h2>Tell us what you need</h2>
+          <p>
+            Fill this in and WhatsApp opens with your message ready to send to Ravi Estate. Nothing
+            is sent until you press send there.
+          </p>
+        </div>
+        <EnquiryForm />
+      </section>
 
       <section id="facts" className="rv">
         <h2>Project facts</h2>

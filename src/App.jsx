@@ -1,79 +1,949 @@
 import React from 'react';
 
-const A={
- "cover": "/assets/cover.jpg",
- "street": "/assets/street.jpg",
- "gate": "/assets/gate.jpg",
- "night": "/assets/night.jpg",
- "map": "/assets/map.jpg",
- "lake": "/assets/lake.jpg",
- "g0": "/assets/g0.jpg",
- "g1": "/assets/g1.jpg",
- "g2": "/assets/g2.jpg",
- "g3": "/assets/g3.jpg",
- "g4": "/assets/g4.jpg",
- "g5": "/assets/g5.jpg",
- "p1": "/assets/p1.jpg",
- "p2": "/assets/p2.jpg",
- "p3": "/assets/p3.jpg",
- "p4": "/assets/p4.jpg",
- "p5": "/assets/p5.jpg",
- "p6": "/assets/p6.jpg",
- "apt": "/assets/apt.jpg",
- "farm": "/assets/farm.jpg",
- "mall": "/assets/mall.jpg",
- "bay": "/assets/bay.jpg",
- "high": "/assets/high.jpg",
- "mgh": "/assets/mgh.png",
- "ravi": "/assets/ravi.png",
- "poster": "/assets/poster.jpg",
- "dam": "/assets/dam.jpg",
- "video": "/assets/video.mp4"
-},h=React.createElement;
+const A = {
+  cover: '/assets/cover.jpg',
+  street: '/assets/street.jpg',
+  gate: '/assets/gate.jpg',
+  night: '/assets/night.jpg',
+  map: '/assets/map.jpg',
+  lake: '/assets/lake.jpg',
+  g0: '/assets/g0.jpg',
+  g1: '/assets/g1.jpg',
+  g2: '/assets/g2.jpg',
+  g3: '/assets/g3.jpg',
+  g4: '/assets/g4.jpg',
+  g5: '/assets/g5.jpg',
+  p1: '/assets/p1.jpg',
+  p2: '/assets/p2.jpg',
+  p3: '/assets/p3.jpg',
+  p4: '/assets/p4.jpg',
+  p5: '/assets/p5.jpg',
+  p6: '/assets/p6.jpg',
+  apt: '/assets/apt.jpg',
+  farm: '/assets/farm.jpg',
+  mall: '/assets/mall.jpg',
+  bay: '/assets/bay.jpg',
+  high: '/assets/high.jpg',
+  mgh: '/assets/mgh.png',
+  ravi: '/assets/ravi.png',
+  poster: '/assets/poster.jpg',
+  dam: '/assets/dam.jpg',
+  video: '/assets/video.mp4',
+};
 
-const wa=t=>'https://wa.me/923004154156?text='+encodeURIComponent('Assalam o Alaikum, '+t);
-const link=(t,m)=>h('a',{className:'btn',href:wa(m),target:'_blank',rel:'noopener'},t);
-const PH=['3004154156','3204154156','3354154156'];
-const phones=()=>h('p',null,PH.map(n=>h('a',{key:n,href:'tel:+92'+n,style:{color:'inherit',display:'block'}},'+92 '+n.slice(0,3)+' '+n.slice(3))));
-// Icons: Font Awesome Free (CC BY 4.0)
-const social=()=>h('span',{className:'soc'},[['fb','Ravi Estate on Facebook','https://www.facebook.com/p/Ravi-Estate-61566842098280/','0 0 320 512','M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z'],['ig','Ravi Estate on Instagram','https://www.instagram.com/ravi_estate.pk','0 0 448 512','M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z']].map(([c,l,u,v,d])=>h('a',{key:c,className:c,href:u,'aria-label':l,target:'_blank',rel:'noopener'},h('svg',{viewBox:v,width:20,height:20,fill:'currentColor','aria-hidden':true},h('path',{d})))));
-const PR=[['5 Marla','Zamindar File','850,000'],['5 Marla','Affidavit File','950,000'],['10 Marla','Affidavit File','1,750,000'],['1 Kanal','Affidavit File','2,760,000']];
-const call=()=>h('a',{className:'btn',href:'tel:+923004154156'},'Call now');
-const sec=(id,title,...c)=>h('section',{id,className:'rv'},h('h2',null,title),...c);
-const band=x=>h('div',{className:'band'},x);
-const cta=(t,m)=>h('div',{className:'cta rv'},h('h3',null,t),link('WhatsApp Ravi Estate',m),h('a',{className:'btn',href:'tel:+923004154156'},'Call 0300-4154156'));
-function App(){
-const [big,setBig]=React.useState(null),[size,setSize]=React.useState('5 Marla'),[type,setType]=React.useState('Affidavit file');
-React.useEffect(()=>{
- const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.05});
- document.querySelectorAll('.rv').forEach(e=>o.observe(e));
- const f=()=>{document.getElementById('bar').style.width=(100*scrollY/(document.body.scrollHeight-innerHeight))+'%'};
- const k=e=>{if(e.key==='Escape')setBig(null)};
- addEventListener('scroll',f,{passive:true});addEventListener('keydown',k);
-},[]);
-const pic=(k,alt)=>h('img',{src:A[k],alt,loading:'lazy',tabIndex:0,onClick:()=>setBig(k),onKeyDown:e=>e.key==='Enter'&&setBig(k)});
-const cards=list=>h('div',{className:'cards'},list.map(([k,t,d,tag])=>h('article',{className:'card',key:t},pic(k,t),h('div',null,h('h3',null,t),tag&&h('strong',null,tag),h('p',null,d),link('Ask about '+t,'please send me details of '+t+' at MGH.')))));
-return h(React.Fragment,null,
-h('div',{id:'bar'}),
-h('header',{className:'top'},h('img',{src:A.mgh,alt:'MGH Pakistan'}),h('nav',null,[['pricing','Prices'],['precincts','Precincts'],['commercial','Commercial'],['gallery','Gallery'],['location','Location']].map(([i,t])=>h('a',{key:i,href:'#'+i},t))),h('img',{src:A.ravi,alt:'Ravi Estate'}),social(),link('Get prices','please share MGH prices.')),
-h('div',{className:'note'},'Announcement: 10 Marla and 1 Kanal balloting and location reveal expected in February 2027'),
-h('div',{className:'hero'},h('img',{className:'bg',src:A.cover,alt:'Villas beside Mangla Lake'}),h('div',null,h('h1',null,'Wake up to Mangla Lake'),h('p',null,'Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. Files in 5 Marla, 10 Marla and 1 Kanal.'),link('Get prices on WhatsApp','please share MGH prices.'),' ',call())),
-h('section',{className:'two rv'},h('div',null,h('h2',null,'A city in the making'),h('p',null,'MGH brings homes, commerce and leisure to the hills around Mangla Lake, with community parks, community centres, underground electrification and a wide sector road network.'),h('p',null,'Its plan covers villas, apartments, farmhouses, smart homes, malls, high street shops and hotels.'),link('Book a site visit','I want to visit MGH.')),h('video',{src:A.video,controls:true,playsInline:true,preload:'metadata',poster:A.lake,style:{maxHeight:640,margin:'auto',borderRadius:8}})),
-band(sec('pricing','Land cost',h('table',{className:'price'},h('thead',null,h('tr',null,['Size','File','Land cost',''].map((t,i)=>h('th',{key:i},t)))),h('tbody',null,PR.map(([z,f,c])=>h('tr',{key:z+f},h('td',null,z),h('td',null,f),h('td',null,h('b',null,'Rs '+c)),h('td',null,link('Book',"I am interested in the "+z+" "+f+" at Rs "+c+". Is it available?")))))),h('p',null,'Open land available. Land for societies.'),h('p',null,h('small',null,'Land cost only as listed. Ask about development, transfer and other charges before paying.')),link('Ask about open land','I am interested in open land for a society.'))),
-sec('facts','Project facts',h('p',null,'MGH Pakistan at Mangla is billed as Pakistan’s first and biggest lake view housing project.'),h('h3',null,'Location'),h('p',null,'7 KM Mangla Gaddari Road, Mangla Cantt, Jhelum'),h('a',{className:'btn',target:'_blank',rel:'noopener',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('MGH Pakistan, Mangla Gaddari Road, Mangla Cantt, Jhelum')},'Open in Google Maps'),h('h3',{style:{marginTop:40}},'Facilities and activities'),h('ul',{className:'chips'},['Parasailing','Jet ski','Golf club','Boating','Fishing','Horse riding','Hospital','School','Supermarket','Smart homes','Power backup'].map(x=>h('li',{key:x},x))),h('p',null,'Ask which facilities are open today and which are planned.'),link('Ask about facilities','which MGH facilities are open today?')),
-sec('precincts','Six precincts',h('p',null,'Precinct 1 has residential and commercial plots ready. Precincts 2 to 6 are under development, and their pictures show the vision.'),cards([['p1','Precinct 1','Serene, peaceful living with a touch of luxury.','Plots ready'],['p2','Precinct 2','Nature and luxury, with views of Mangla Lake.','Under development'],['p3','Precinct 3','Planned smart homes with AI and remote-control features.','Under development'],['p4','Precinct 4','A planned collection of luxury villas and modern houses.','Under development'],['p5','Precinct 5','Planned designer farmhouses with dense plantation around them.','Under development'],['p6','Precinct 6','Planned international-style luxury resort.','Under development']])),
-cta('Want a plot you can see today?','I am interested in a ready plot in Precinct 1.'),
-sec('living','Luxury living',cards([['apt','Luxury apartments','Modern amenities and wide views.'],['farm','MGH farmhouses','Quiet settings for rest, among green landscapes.']])),
-band(sec('commercial','Commercial ventures',h('p',null,'Space for retail, dining and offices. Commercial plots come in 4 Marla, 8 Marla and 1 Kanal, with ready plots in Precinct 1. Signature hotels are part of the vision.'),cards([['mall','MGH Mall','A planned mall for shopping brands.'],['bay','Business Bay','A planned business address by the water.'],['high','High Street Commercial','Planned shops and offices along a high street.']]))),
-sec('gallery','Gallery and vision',h('p',null,'Tap any picture to enlarge it.'),h('div',{className:'gal'},['g0','g1','g2','g3','g4','g5','night','street','gate','lake','dam'].map((k,i)=>h(React.Fragment,{key:k},pic(k,k==='dam'?'Mangla Dam':'MGH view '+(i+1)))))),
-cta('Seen something you like?','I saw the MGH gallery and want more information.'),
-band(sec('news','February 2027',h('div',{className:'two'},h('div',null,h('p',null,'Balloting and location for 10 Marla and 1 Kanal are expected to be revealed in February 2027.'),link('Tell me when it is announced','please update me about the 10 Marla and 1 Kanal balloting.')),pic('poster','Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027')))),
-sec('location','Location',h('div',{className:'two'},h('ul',{className:'road'},[['100 km','from Islamabad'],['200 km','from Lahore'],['35 minutes','to Islamabad, projected once the Kharian–Islamabad Motorway opens']].map(([a,b])=>h('li',{key:a},h('b',null,a),b))),pic('map','Location map of MGH')),link('Send me directions','please send me the MGH site location.')),
-sec('faq','Before you buy',[['Which plots are ready?','Residential and commercial plots in Precinct 1. Confirm the exact plot number on site.'],['What files are available?','Zamindar file in 5 Marla. Affidavit files in 5 Marla, 10 Marla and 1 Kanal.'],['What should I check?','Verify the file or plot with the MGH office, and get price, charges and transfer terms in writing before paying.']].map(([q,a])=>h('details',{key:q},h('summary',null,q),h('p',null,a)))),
-cta('Talk to Nawaz Lashari, Ravi Estate','I would like to speak about MGH.'),
-sec('contact','Contact Ravi Estate',h('p',null,'Mr. Nawaz Lashari'),phones(),h('p',null,'98-D, DHA Phase 8, Broadway Commercial, Lahore'),social(),h('p',null,link('WhatsApp us','I want to speak about MGH.'))),
-h('footer',null,h('img',{src:A.ravi,alt:'Ravi Estate'}),phones(),h('p',null,'98-D, DHA Phase 8, Broadway Commercial, Lahore'),social(),h('p',null,h('small',null,'Images include artist’s impressions of planned features.'))),
-h('div',{className:'dock'},call(),link('WhatsApp','please share MGH details.')),
-big&&h('div',{className:'light',role:'dialog',onClick:()=>setBig(null)},h('img',{src:A[big],alt:'Enlarged view'})));
+const wa = (t) =>
+  'https://wa.me/923004154156?text=' + encodeURIComponent('Assalam o Alaikum, ' + t);
+
+const PH = ['3004154156', '3204154156', '3354154156'];
+
+const PR = [
+  ['5 Marla', 'Zamindar File', '850,000'],
+  ['5 Marla', 'Affidavit File', '950,000'],
+  ['10 Marla', 'Affidavit File', '1,750,000'],
+  ['1 Kanal', 'Affidavit File', '2,760,000'],
+];
+
+const GALLERY = [
+  { key: 'g0', alt: 'MGH view 1' },
+  { key: 'g1', alt: 'MGH view 2' },
+  { key: 'g2', alt: 'MGH view 3' },
+  { key: 'g3', alt: 'MGH view 4' },
+  { key: 'g4', alt: 'MGH view 5' },
+  { key: 'g5', alt: 'MGH view 6' },
+  { key: 'night', alt: 'MGH view 7' },
+  { key: 'street', alt: 'MGH view 8' },
+  { key: 'gate', alt: 'MGH view 9' },
+  { key: 'lake', alt: 'MGH view 10' },
+  { key: 'dam', alt: 'Mangla Dam' },
+];
+
+const FACILITIES = [
+  { name: 'Parasailing', icon: 'wind' },
+  { name: 'Jet ski', icon: 'wave' },
+  { name: 'Golf club', icon: 'flag' },
+  { name: 'Boating', icon: 'anchor' },
+  { name: 'Fishing', icon: 'fish' },
+  { name: 'Horse riding', icon: 'compass' },
+  { name: 'Hospital', icon: 'heart' },
+  { name: 'School', icon: 'book' },
+  { name: 'Supermarket', icon: 'bag' },
+  { name: 'Smart homes', icon: 'cpu' },
+  { name: 'Power backup', icon: 'bolt' },
+];
+
+const FAQS = [
+  [
+    'Which plots are ready?',
+    'Residential and commercial plots in Precinct 1. Confirm the exact plot number on site.',
+  ],
+  [
+    'What files are available?',
+    'Zamindar file in 5 Marla. Affidavit files in 5 Marla, 10 Marla and 1 Kanal.',
+  ],
+  [
+    'What should I check?',
+    'Verify the file or plot with the MGH office, and get price, charges and transfer terms in writing before paying.',
+  ],
+];
+
+const ROAD_STATS = [
+  { value: 100, suffix: ' km', label: 'from Islamabad' },
+  { value: 200, suffix: ' km', label: 'from Lahore' },
+  {
+    value: 35,
+    suffix: ' minutes',
+    label: 'to Islamabad, projected once the Kharian–Islamabad Motorway opens',
+  },
+];
+
+function Icon({ name, size = 16, className = '' }) {
+  const props = {
+    width: size,
+    height: size,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 2,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    className,
+    'aria-hidden': true,
+  };
+  switch (name) {
+    case 'phone':
+      return (
+        <svg {...props}>
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      );
+    case 'pin':
+      return (
+        <svg {...props}>
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      );
+    case 'chat':
+      return (
+        <svg {...props}>
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+      );
+    case 'chevron-down':
+      return (
+        <svg {...props}>
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      );
+    case 'chevron-right':
+      return (
+        <svg {...props}>
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      );
+    case 'chevron-left':
+      return (
+        <svg {...props}>
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      );
+    case 'close':
+      return (
+        <svg {...props}>
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      );
+    case 'wind':
+      return (
+        <svg {...props}>
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+        </svg>
+      );
+    case 'wave':
+      return (
+        <svg {...props}>
+          <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+          <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+        </svg>
+      );
+    case 'flag':
+      return (
+        <svg {...props}>
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+      );
+    case 'anchor':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="5" r="3" />
+          <line x1="12" y1="22" x2="12" y2="8" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+        </svg>
+      );
+    case 'fish':
+      return (
+        <svg {...props}>
+          <path d="M18 12c-3 4-7 5-12 2l-4 2 1-4-1-4 4 2c5-3 9-2 12 2z" />
+          <circle cx="14" cy="11" r="1" />
+        </svg>
+      );
+    case 'compass':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+      );
+    case 'heart':
+      return (
+        <svg {...props}>
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      );
+    case 'book':
+      return (
+        <svg {...props}>
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      );
+    case 'bag':
+      return (
+        <svg {...props}>
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+      );
+    case 'cpu':
+      return (
+        <svg {...props}>
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      );
+    case 'bolt':
+      return (
+        <svg {...props}>
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      );
+    default:
+      return null;
+  }
 }
+
+function WaLink({ text, message, className = 'btn', children }) {
+  return (
+    <a className={className} href={wa(message)} target="_blank" rel="noopener">
+      {children || text}
+    </a>
+  );
+}
+
+function Phones() {
+  return (
+    <div className="phone-list">
+      {PH.map((n) => (
+        <a key={n} className="contact-line" href={'tel:+92' + n}>
+          <Icon name="phone" size={16} />
+          <span>{'+92 ' + n.slice(0, 3) + ' ' + n.slice(3)}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+// Icons: Font Awesome Free (CC BY 4.0)
+function Social() {
+  const items = [
+    [
+      'fb',
+      'Ravi Estate on Facebook',
+      'https://www.facebook.com/p/Ravi-Estate-61566842098280/',
+      '0 0 320 512',
+      'M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z',
+    ],
+    [
+      'ig',
+      'Ravi Estate on Instagram',
+      'https://www.instagram.com/ravi_estate.pk',
+      '0 0 448 512',
+      'M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z',
+    ],
+  ];
+  return (
+    <span className="soc">
+      {items.map(([c, l, u, v, d]) => (
+        <a key={c} className={c} href={u} aria-label={l} target="_blank" rel="noopener">
+          <svg viewBox={v} width={18} height={18} fill="currentColor" aria-hidden="true">
+            <path d={d} />
+          </svg>
+        </a>
+      ))}
+    </span>
+  );
+}
+
+function Cta({ title, message }) {
+  return (
+    <div className="cta rv">
+      <h3>{title}</h3>
+      <div className="cta-actions">
+        <WaLink text="WhatsApp Ravi Estate" message={message} />
+        <a className="btn" href="tel:+923004154156">
+          Call 0300-4154156
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [introDone, setIntroDone] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const [lightbox, setLightbox] = React.useState(null); // { items: [{src, alt}], index: number }
+  const [openFaq, setOpenFaq] = React.useState(null);
+  const [dockOpen, setDockOpen] = React.useState(false);
+  const [statsStarted, setStatsStarted] = React.useState(false);
+  const [statVals, setStatVals] = React.useState([0, 0, 0]);
+  const heroBgRef = React.useRef(null);
+  const statsRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setIntroDone(true);
+    } else {
+      const t = setTimeout(() => setIntroDone(true), 950);
+      return () => clearTimeout(t);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04 }
+    );
+    document.querySelectorAll('.rv').forEach((el) => observer.observe(el));
+
+    const statsObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setStatsStarted(true);
+            statsObs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    if (statsRef.current) statsObs.observe(statsRef.current);
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const bar = document.getElementById('bar');
+      const max = document.body.scrollHeight - window.innerHeight;
+      if (bar && max > 0) bar.style.width = (100 * y) / max + '%';
+
+      const heroEl = document.querySelector('.hero');
+      const heroThreshold = heroEl ? Math.max(120, heroEl.offsetHeight - 90) : 400;
+      setScrolled(y > heroThreshold);
+
+      if (heroBgRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const offset = Math.min(y * 0.24, 180);
+        heroBgRef.current.style.transform = `translate3d(0, ${offset}px, 0) scale(1.1)`;
+      }
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      statsObs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!statsStarted) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setStatVals(ROAD_STATS.map((s) => s.value));
+      return;
+    }
+    const duration = 1200;
+    const start = performance.now();
+    let raf;
+    const step = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setStatVals(ROAD_STATS.map((s) => Math.round(s.value * eased)));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [statsStarted]);
+
+  React.useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight')
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+        );
+      if (e.key === 'ArrowLeft')
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+            : null
+        );
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
+  const openSingle = (key, alt) =>
+    setLightbox({ items: [{ src: A[key], alt }], index: 0 });
+
+  const openGallery = (idx) =>
+    setLightbox({
+      items: GALLERY.map((g) => ({ src: A[g.key], alt: g.alt })),
+      index: idx,
+    });
+
+  const renderCards = (list, variant = '') => (
+    <div className={`cards rv-stagger ${variant ? 'cards-' + variant : ''}`}>
+      {list.map(([k, t, d, tag], idx) => {
+        const isReady = tag === 'Plots ready';
+        return (
+          <article
+            className={`card ${isReady ? 'card-ready' : ''}`}
+            key={t}
+            style={{ '--i': idx }}
+          >
+            <div className="card-media">
+              <img
+                src={A[k]}
+                alt={t}
+                loading="lazy"
+                tabIndex={0}
+                onClick={() => openSingle(k, t)}
+                onKeyDown={(e) => e.key === 'Enter' && openSingle(k, t)}
+              />
+            </div>
+            <div className="card-body">
+              <h3>{t}</h3>
+              {tag && (
+                <span className={`badge ${isReady ? 'badge-ready' : 'badge-dev'}`}>
+                  {tag}
+                </span>
+              )}
+              <p>{d}</p>
+              <WaLink
+                text={'Ask about ' + t}
+                message={'please send me details of ' + t + ' at MGH.'}
+              />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <>
+      <div id="bar" />
+
+      {!introDone && (
+        <div className="intro-overlay" aria-hidden="true">
+          <div className="intro-logo-wrap">
+            <img src={A.mgh} alt="" className="intro-logo" />
+          </div>
+        </div>
+      )}
+
+      <header className={`top ${scrolled ? 'scrolled' : ''}`}>
+        <img src={A.mgh} alt="MGH Pakistan" className="nav-logo" />
+        <nav aria-label="Primary">
+          {[
+            ['pricing', 'Prices'],
+            ['precincts', 'Precincts'],
+            ['commercial', 'Commercial'],
+            ['gallery', 'Gallery'],
+            ['location', 'Location'],
+          ].map(([i, t]) => (
+            <a key={i} href={'#' + i}>
+              {t}
+            </a>
+          ))}
+        </nav>
+        <div className="nav-right">
+          <img src={A.ravi} alt="Ravi Estate" className="nav-ravi" />
+          <Social />
+          <WaLink text="Get prices" message="please share MGH prices." />
+        </div>
+      </header>
+
+      <div className="note">
+        Announcement: 10 Marla and 1 Kanal balloting and location reveal expected in February 2027
+      </div>
+
+      <div className="hero">
+        <img ref={heroBgRef} className="bg" src={A.cover} alt="Villas beside Mangla Lake" />
+        <div className="hero-content">
+          <h1 className="hero-seq" style={{ '--d': '0.15s' }}>
+            Wake up to Mangla Lake
+          </h1>
+          <p className="hero-sub hero-seq" style={{ '--d': '0.3s' }}>
+            Built for the life you imagine
+          </p>
+          <p className="hero-desc hero-seq" style={{ '--d': '0.45s' }}>
+            Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. Files
+            in 5 Marla, 10 Marla and 1 Kanal.
+          </p>
+          <div className="hero-actions hero-seq" style={{ '--d': '0.6s' }}>
+            <WaLink text="Get prices on WhatsApp" message="please share MGH prices." />
+            <a className="btn btn-outline" href="tel:+923004154156">
+              Call now
+            </a>
+          </div>
+        </div>
+        <a href="#city" className="scroll-ind" aria-label="Scroll to explore">
+          <Icon name="chevron-down" size={24} />
+        </a>
+      </div>
+
+      <section id="city" className="two rv">
+        <div>
+          <h2>A city in the making</h2>
+          <p>
+            MGH brings homes, commerce and leisure to the hills around Mangla Lake, with community
+            parks, community centres, underground electrification and a wide sector road network.
+          </p>
+          <p>
+            Its plan covers villas, apartments, farmhouses, smart homes, malls, high street shops
+            and hotels.
+          </p>
+          <WaLink text="Book a site visit" message="I want to visit MGH." />
+        </div>
+        <div className="video-frame">
+          <video
+            src={A.video}
+            controls
+            playsInline
+            preload="metadata"
+            poster={A.lake}
+          />
+        </div>
+      </section>
+
+      <div className="band">
+        <section id="pricing" className="rv">
+          <h2>Land cost</h2>
+          <table className="price">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>File</th>
+                <th>Land cost</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody className="rv-stagger">
+              {PR.map(([z, f, c], idx) => (
+                <tr key={z + f} style={{ '--i': idx }}>
+                  <td>{z}</td>
+                  <td>{f}</td>
+                  <td>
+                    <b>{'Rs ' + c}</b>
+                  </td>
+                  <td>
+                    <WaLink
+                      text="Book"
+                      message={`I am interested in the ${z} ${f} at Rs ${c}. Is it available?`}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Open land available. Land for societies.</p>
+          <p>
+            <small>
+              Land cost only as listed. Ask about development, transfer and other charges before
+              paying.
+            </small>
+          </p>
+          <WaLink
+            text="Ask about open land"
+            message="I am interested in open land for a society."
+          />
+        </section>
+      </div>
+
+      <section id="facts" className="rv">
+        <h2>Project facts</h2>
+        <p>
+          MGH Pakistan at Mangla is billed as Pakistan’s first and biggest lake view housing
+          project.
+        </p>
+        <h3>Location</h3>
+        <p>7 KM Mangla Gaddari Road, Mangla Cantt, Jhelum</p>
+        <a
+          className="btn"
+          target="_blank"
+          rel="noopener"
+          href={
+            'https://www.google.com/maps/search/?api=1&query=' +
+            encodeURIComponent('MGH Pakistan, Mangla Gaddari Road, Mangla Cantt, Jhelum')
+          }
+        >
+          Open in Google Maps
+        </a>
+        <h3 style={{ marginTop: 40 }}>Facilities and activities</h3>
+        <ul className="chips rv-stagger">
+          {FACILITIES.map((f, idx) => (
+            <li key={f.name} style={{ '--i': idx }}>
+              <Icon name={f.icon} size={16} className="chip-icon" />
+              <span>{f.name}</span>
+            </li>
+          ))}
+        </ul>
+        <p>Ask which facilities are open today and which are planned.</p>
+        <WaLink
+          text="Ask about facilities"
+          message="which MGH facilities are open today?"
+        />
+      </section>
+
+      <section id="precincts" className="rv">
+        <h2>Six precincts</h2>
+        <p>
+          Precinct 1 has residential and commercial plots ready. Precincts 2 to 6 are under
+          development, and their pictures show the vision.
+        </p>
+        {renderCards([
+          ['p1', 'Precinct 1', 'Serene, peaceful living with a touch of luxury.', 'Plots ready'],
+          ['p2', 'Precinct 2', 'Nature and luxury, with views of Mangla Lake.', 'Under development'],
+          [
+            'p3',
+            'Precinct 3',
+            'Planned smart homes with AI and remote-control features.',
+            'Under development',
+          ],
+          [
+            'p4',
+            'Precinct 4',
+            'A planned collection of luxury villas and modern houses.',
+            'Under development',
+          ],
+          [
+            'p5',
+            'Precinct 5',
+            'Planned designer farmhouses with dense plantation around them.',
+            'Under development',
+          ],
+          ['p6', 'Precinct 6', 'Planned international-style luxury resort.', 'Under development'],
+        ])}
+      </section>
+
+      <Cta
+        title="Want a plot you can see today?"
+        message="I am interested in a ready plot in Precinct 1."
+      />
+
+      <section id="living" className="rv">
+        <h2>Luxury living</h2>
+        {renderCards(
+          [
+            ['apt', 'Luxury apartments', 'Modern amenities and wide views.'],
+            ['farm', 'MGH farmhouses', 'Quiet settings for rest, among green landscapes.'],
+          ],
+          'living'
+        )}
+      </section>
+
+      <div className="band">
+        <section id="commercial" className="rv">
+          <h2>Commercial ventures</h2>
+          <p>
+            Space for retail, dining and offices. Commercial plots come in 4 Marla, 8 Marla and 1
+            Kanal, with ready plots in Precinct 1. Signature hotels are part of the vision.
+          </p>
+          {renderCards(
+            [
+              ['mall', 'MGH Mall', 'A planned mall for shopping brands.'],
+              ['bay', 'Business Bay', 'A planned business address by the water.'],
+              [
+                'high',
+                'High Street Commercial',
+                'Planned shops and offices along a high street.',
+              ],
+            ],
+            'commercial'
+          )}
+        </section>
+      </div>
+
+      <section id="gallery" className="rv">
+        <h2>Gallery and vision</h2>
+        <p>Tap any picture to enlarge it.</p>
+        <div className="gal rv-stagger">
+          {GALLERY.map((g, i) => (
+            <div
+              className="gal-item"
+              key={g.key}
+              style={{ '--i': i }}
+              tabIndex={0}
+              role="button"
+              aria-label={'Open ' + g.alt}
+              onClick={() => openGallery(i)}
+              onKeyDown={(e) => e.key === 'Enter' && openGallery(i)}
+            >
+              <img src={A[g.key]} alt={g.alt} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Cta
+        title="Seen something you like?"
+        message="I saw the MGH gallery and want more information."
+      />
+
+      <div className="band">
+        <section id="news" className="rv">
+          <h2>February 2027</h2>
+          <div className="two">
+            <div>
+              <p>
+                Balloting and location for 10 Marla and 1 Kanal are expected to be revealed in
+                February 2027.
+              </p>
+              <WaLink
+                text="Tell me when it is announced"
+                message="please update me about the 10 Marla and 1 Kanal balloting."
+              />
+            </div>
+            <div className="poster-glow">
+              <img
+                src={A.poster}
+                alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027"
+                loading="lazy"
+                tabIndex={0}
+                onClick={() =>
+                  openSingle(
+                    'poster',
+                    'Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027'
+                  )
+                }
+                onKeyDown={(e) =>
+                  e.key === 'Enter' &&
+                  openSingle(
+                    'poster',
+                    'Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027'
+                  )
+                }
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="location" className="rv">
+        <h2>Location</h2>
+        <div className="two">
+          <ul ref={statsRef} className="road">
+            {ROAD_STATS.map((s, i) => (
+              <li key={s.label}>
+                <b>{statVals[i] + s.suffix}</b>
+                {s.label}
+              </li>
+            ))}
+          </ul>
+          <div className="map-wrap">
+            <img
+              src={A.map}
+              alt="Location map of MGH"
+              loading="lazy"
+              tabIndex={0}
+              onClick={() => openSingle('map', 'Location map of MGH')}
+              onKeyDown={(e) => e.key === 'Enter' && openSingle('map', 'Location map of MGH')}
+            />
+          </div>
+        </div>
+        <div style={{ marginTop: 24 }}>
+          <WaLink
+            text="Send me directions"
+            message="please send me the MGH site location."
+          />
+        </div>
+      </section>
+
+      <section id="faq" className="rv">
+        <h2>Before you buy</h2>
+        <div className="faq-list">
+          {FAQS.map(([q, a], idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div className={`faq-item ${isOpen ? 'open' : ''}`} key={q}>
+                <button
+                  type="button"
+                  className="faq-trigger"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                >
+                  <span>{q}</span>
+                  <Icon name="chevron-right" size={18} className="faq-arrow" />
+                </button>
+                <div className="faq-panel">
+                  <div>
+                    <p>{a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <Cta
+        title="Talk to Nawaz Lashari, Ravi Estate"
+        message="I would like to speak about MGH."
+      />
+
+      <section id="contact" className="rv">
+        <h2>Contact Ravi Estate</h2>
+        <p className="contact-name">Mr. Nawaz Lashari</p>
+        <Phones />
+        <p className="contact-line">
+          <Icon name="pin" size={16} />
+          <span>98-D, DHA Phase 8, Broadway Commercial, Lahore</span>
+        </p>
+        <div style={{ margin: '14px 0' }}>
+          <Social />
+        </div>
+        <p>
+          <WaLink text="WhatsApp us" message="I want to speak about MGH." />
+        </p>
+      </section>
+
+      <footer>
+        <img src={A.ravi} alt="Ravi Estate" />
+        <Phones />
+        <p className="contact-line footer-addr">
+          <Icon name="pin" size={16} />
+          <span>98-D, DHA Phase 8, Broadway Commercial, Lahore</span>
+        </p>
+        <div style={{ margin: '12px 0' }}>
+          <Social />
+        </div>
+        <p>
+          <small>Images include artist’s impressions of planned features.</small>
+        </p>
+      </footer>
+
+      <div className={`dock-bubble ${dockOpen ? 'open' : ''}`}>
+        {dockOpen && (
+          <div className="dock-menu" role="menu">
+            <a className="btn dock-item" href="tel:+923004154156">
+              <Icon name="phone" size={16} />
+              <span>Call now</span>
+            </a>
+            <WaLink
+              className="btn dock-item dock-wa"
+              message="please share MGH details."
+            >
+              <Icon name="chat" size={16} />
+              <span>WhatsApp</span>
+            </WaLink>
+          </div>
+        )}
+        <button
+          type="button"
+          className="bubble-btn"
+          aria-label={dockOpen ? 'Close contact options' : 'Contact Ravi Estate'}
+          aria-expanded={dockOpen}
+          onClick={() => setDockOpen((v) => !v)}
+        >
+          <Icon name={dockOpen ? 'close' : 'chat'} size={24} />
+        </button>
+      </div>
+
+      {lightbox && (
+        <div
+          className="light"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="light-close"
+            aria-label="Close lightbox"
+            onClick={() => setLightbox(null)}
+          >
+            <Icon name="close" size={24} />
+          </button>
+          {lightbox.items.length > 1 && (
+            <button
+              type="button"
+              className="light-nav light-prev"
+              aria-label="Previous image"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightbox((prev) => ({
+                  ...prev,
+                  index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                }));
+              }}
+            >
+              <Icon name="chevron-left" size={26} />
+            </button>
+          )}
+          <img
+            key={lightbox.items[lightbox.index].src}
+            src={lightbox.items[lightbox.index].src}
+            alt={lightbox.items[lightbox.index].alt}
+            onClick={(e) => e.stopPropagation()}
+          />
+          {lightbox.items.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="light-nav light-next"
+                aria-label="Next image"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox((prev) => ({
+                    ...prev,
+                    index: (prev.index + 1) % prev.items.length,
+                  }));
+                }}
+              >
+                <Icon name="chevron-right" size={26} />
+              </button>
+              <div className="light-count" onClick={(e) => e.stopPropagation()}>
+                {lightbox.index + 1} / {lightbox.items.length}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default App;

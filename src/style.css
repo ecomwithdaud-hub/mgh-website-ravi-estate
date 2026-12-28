@@ -73,6 +73,7 @@ h3 {
 img,
 video {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -80,6 +81,15 @@ button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Progress bar */
@@ -214,6 +224,24 @@ header.top nav a:hover::after {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+/* Phone and tablet menu */
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 1px solid #c5d3d0;
+  border-radius: 8px;
+  color: #10272a;
+  cursor: pointer;
+}
+
+header.top .mobile-menu {
+  display: none;
 }
 
 /* Announcement bar */
@@ -437,6 +465,8 @@ section {
 
 /* Video frame */
 .video-frame {
+  width: min(100%, 350px);
+  margin: 0 auto;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 22px 56px rgba(7, 34, 38, 0.24);
@@ -446,8 +476,8 @@ section {
 
 .video-frame video {
   width: 100%;
-  max-height: 620px;
-  margin: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
 }
 
 /* Land cost table as styled cards */
@@ -547,6 +577,11 @@ section {
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 18px 38px rgba(13, 59, 63, 0.16);
+}
+
+.band .card {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(217, 179, 108, 0.32);
 }
 
 .card-ready {
@@ -1029,16 +1064,49 @@ footer .phone-list {
   background: #1a8f53;
 }
 
-@media (max-width: 760px) {
-  header.top nav {
+@media (max-width: 960px) {
+  header.top nav,
+  header.top .btn {
     display: none;
   }
+  .menu-btn {
+    display: grid;
+  }
+  header.top .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    background: #fff;
+    padding: 4px 4vw 12px;
+    border-top: 1px solid #c5d3d0;
+    box-shadow: 0 18px 30px rgba(7, 34, 38, 0.2);
+    animation: fadeIn 0.2s ease;
+  }
+  header.top .mobile-menu a {
+    padding: 13px 4px;
+    border-bottom: 1px solid #e3ebe9;
+  }
+  header.top .mobile-menu a:last-child {
+    border-bottom: 0;
+  }
+  header.top .mobile-menu a::after {
+    display: none;
+  }
+  .scroll-ind {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
   header.top .nav-logo,
   header.top .nav-ravi {
     height: 34px;
-  }
-  header.top .btn {
-    display: none;
   }
   section {
     padding: 60px 18px;

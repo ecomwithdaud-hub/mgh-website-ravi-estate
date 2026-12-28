@@ -36,6 +36,23 @@ const wa = (t) =>
 
 const PH = ['3004154156', '3204154156', '3354154156'];
 
+const NAV = [
+  ['pricing', 'Prices'],
+  ['precincts', 'Precincts'],
+  ['commercial', 'Commercial'],
+  ['gallery', 'Gallery'],
+  ['location', 'Location'],
+  ['faq', 'Before you buy'],
+  ['contact', 'Contact'],
+];
+
+const onActivate = (fn) => (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    fn();
+  }
+};
+
 const PR = [
   ['5 Marla', 'Zamindar File', '850,000'],
   ['5 Marla', 'Affidavit File', '950,000'],
@@ -44,17 +61,17 @@ const PR = [
 ];
 
 const GALLERY = [
-  { key: 'g0', alt: 'MGH view 1' },
-  { key: 'g1', alt: 'MGH view 2' },
-  { key: 'g2', alt: 'MGH view 3' },
-  { key: 'g3', alt: 'MGH view 4' },
-  { key: 'g4', alt: 'MGH view 5' },
-  { key: 'g5', alt: 'MGH view 6' },
-  { key: 'night', alt: 'MGH view 7' },
-  { key: 'street', alt: 'MGH view 8' },
-  { key: 'gate', alt: 'MGH view 9' },
-  { key: 'lake', alt: 'MGH view 10' },
-  { key: 'dam', alt: 'Mangla Dam' },
+  { key: 'g0', alt: 'Aerial view of MGH homes and Mangla Lake', w: 1080, h: 763 },
+  { key: 'g1', alt: 'Red-roofed villas at MGH at sunset', w: 1080, h: 763 },
+  { key: 'g2', alt: 'Villas on the hillside at MGH', w: 1080, h: 763 },
+  { key: 'g3', alt: 'MGH homes between green hills and the lake', w: 1080, h: 763 },
+  { key: 'g4', alt: 'Homes above the water at Mangla Lake', w: 1080, h: 763 },
+  { key: 'g5', alt: 'Rows of white villas with red roofs', w: 1080, h: 763 },
+  { key: 'night', alt: 'Lakeside development lit up at night, artist’s impression', w: 1360, h: 902 },
+  { key: 'street', alt: 'Road through the MGH villas', w: 1400, h: 785 },
+  { key: 'gate', alt: 'MGH entrance gate', w: 1016, h: 1016 },
+  { key: 'lake', alt: 'Villas overlooking Mangla Lake', w: 1400, h: 842 },
+  { key: 'dam', alt: 'Mangla Dam', w: 926, h: 578 },
 ];
 
 const FACILITIES = [
@@ -145,6 +162,14 @@ function Icon({ name, size = 16, className = '' }) {
       return (
         <svg {...props}>
           <polyline points="15 18 9 12 15 6" />
+        </svg>
+      );
+    case 'menu':
+      return (
+        <svg {...props}>
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
       );
     case 'close':
@@ -306,11 +331,15 @@ function App() {
   const [scrolled, setScrolled] = React.useState(false);
   const [lightbox, setLightbox] = React.useState(null); // { items: [{src, alt}], index: number }
   const [openFaq, setOpenFaq] = React.useState(null);
+  const [menuOpen, setMenuOpen] = React.useState(false);
   const [dockOpen, setDockOpen] = React.useState(false);
   const [statsStarted, setStatsStarted] = React.useState(false);
   const [statVals, setStatVals] = React.useState([0, 0, 0]);
   const heroBgRef = React.useRef(null);
   const statsRef = React.useRef(null);
+  const menuBtnRef = React.useRef(null);
+  const lightCloseRef = React.useRef(null);
+  const lightboxOpen = lightbox !== null;
 
   React.useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -413,6 +442,29 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
 
+  // Hold the page still behind the image viewer and return focus when it closes
+  React.useEffect(() => {
+    if (!lightboxOpen) return;
+    const opener = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    lightCloseRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = '';
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, [lightboxOpen]);
+
+  React.useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuBtnRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   const openSingle = (key, alt) =>
     setLightbox({ items: [{ src: A[key], alt }], index: 0 });
 
@@ -438,8 +490,10 @@ function App() {
                 alt={t}
                 loading="lazy"
                 tabIndex={0}
+                role="button"
+                aria-label={'Enlarge picture of ' + t}
                 onClick={() => openSingle(k, t)}
-                onKeyDown={(e) => e.key === 'Enter' && openSingle(k, t)}
+                onKeyDown={onActivate(() => openSingle(k, t))}
               />
             </div>
             <div className="card-body">
@@ -476,13 +530,7 @@ function App() {
       <header className={`top ${scrolled ? 'scrolled' : ''}`}>
         <img src={A.mgh} alt="MGH Pakistan" className="nav-logo" />
         <nav aria-label="Primary">
-          {[
-            ['pricing', 'Prices'],
-            ['precincts', 'Precincts'],
-            ['commercial', 'Commercial'],
-            ['gallery', 'Gallery'],
-            ['location', 'Location'],
-          ].map(([i, t]) => (
+          {NAV.slice(0, 5).map(([i, t]) => (
             <a key={i} href={'#' + i}>
               {t}
             </a>
@@ -492,7 +540,27 @@ function App() {
           <img src={A.ravi} alt="Ravi Estate" className="nav-ravi" />
           <Social />
           <WaLink text="Get prices" message="please share MGH prices." />
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="menu-btn"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} size={24} />
+          </button>
         </div>
+        {menuOpen && (
+          <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
+            {NAV.map(([i, t]) => (
+              <a key={i} href={'#' + i} onClick={() => setMenuOpen(false)}>
+                {t}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <div className="note">
@@ -557,7 +625,9 @@ function App() {
                 <th>Size</th>
                 <th>File</th>
                 <th>Land cost</th>
-                <th />
+                <th>
+                  <span className="sr-only">Book</span>
+                </th>
               </tr>
             </thead>
             <tbody className="rv-stagger">
@@ -709,9 +779,9 @@ function App() {
               role="button"
               aria-label={'Open ' + g.alt}
               onClick={() => openGallery(i)}
-              onKeyDown={(e) => e.key === 'Enter' && openGallery(i)}
+              onKeyDown={onActivate(() => openGallery(i))}
             >
-              <img src={A[g.key]} alt={g.alt} loading="lazy" />
+              <img src={A[g.key]} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
             </div>
           ))}
         </div>
@@ -740,6 +810,9 @@ function App() {
               <img
                 src={A.poster}
                 alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027"
+                role="button"
+                width={1254}
+                height={1254}
                 loading="lazy"
                 tabIndex={0}
                 onClick={() =>
@@ -748,13 +821,12 @@ function App() {
                     'Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027'
                   )
                 }
-                onKeyDown={(e) =>
-                  e.key === 'Enter' &&
+                onKeyDown={onActivate(() =>
                   openSingle(
                     'poster',
                     'Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027'
                   )
-                }
+                )}
               />
             </div>
           </div>
@@ -776,10 +848,13 @@ function App() {
             <img
               src={A.map}
               alt="Location map of MGH"
+              role="button"
+              width={1344}
+              height={756}
               loading="lazy"
               tabIndex={0}
               onClick={() => openSingle('map', 'Location map of MGH')}
-              onKeyDown={(e) => e.key === 'Enter' && openSingle('map', 'Location map of MGH')}
+              onKeyDown={onActivate(() => openSingle('map', 'Location map of MGH'))}
             />
           </div>
         </div>
@@ -890,6 +965,7 @@ function App() {
           onClick={() => setLightbox(null)}
         >
           <button
+            ref={lightCloseRef}
             type="button"
             className="light-close"
             aria-label="Close lightbox"

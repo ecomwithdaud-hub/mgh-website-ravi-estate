@@ -1,0 +1,314 @@
+import React from 'react';
+import { DOCUMENTS, FACILITIES, FAQS, GALLERY, LISTINGS, MAP_QUERY, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TRUST_STATS, lac, rs } from '../content.js';
+import { Icon, Social } from '../icons.jsx';
+import Iso from '../Iso.jsx';
+import { Link } from '../router.jsx';
+import { Tools } from '../tools.jsx';
+import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
+import { REELS } from './Home.jsx';
+
+const host = window.location.hostname;
+const SHOW_SAMPLES = host === 'localhost' || (host.endsWith('.vercel.app') && host !== new URL(SITE).hostname);
+
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP_QUERY);
+const ofType = (t) => LISTINGS.filter((l) => l.type === t);
+
+export function Prices() {
+  return (
+    <>
+      <PageHero title="Prices" ur="قیمتیں" img="sunset" text="Land cost for every file we list. Development, transfer and other charges are separate." />
+      <Section>
+        <div className="price-board">
+          {ofType('Plot files').map((l, i) => (
+            <Reveal key={l.id} delay={i}>
+              <FlipCard
+                label={l.title}
+                front={<div className="price-front"><span>{l.title}</span><b>{lac(l.price)}</b><small>{rs(l.price)}</small></div>}
+                back={
+                  <div className="price-back">
+                    <h3>{l.title}</h3>
+                    <p>{l.about}</p>
+                    <Link className="btn" to={'/properties/' + l.id}>See details</Link>
+                  </div>
+                }
+              />
+            </Reveal>
+          ))}
+        </div>
+        <p>Ready plots, commercial plots and open land are priced on request.</p>
+        <WaLink className="btn btn-wa" message="please share prices for ready and commercial plots at MGH.">Ask for other prices</WaLink>
+      </Section>
+      <Section tone="sand" title="Work out the numbers"><Tools /></Section>
+    </>
+  );
+}
+
+export function Precincts() {
+  return (
+    <>
+      <PageHero title="Six precincts" ur="ایک جھیل، چھ علاقے" img="villas" text="Precinct 1 has residential and commercial plots ready. Precincts 2 to 6 are under development." />
+      <Section>
+        <div className="precinct-cards">
+          {PRECINCTS.map((p, i) => (
+            <Reveal key={p.n} delay={i % 3}>
+              <FlipCard
+                label={p.title}
+                front={
+                  <div className={`tile ${p.iso ? 'tile-iso' : ''}`}>
+                    {p.iso ? <Iso scene={p.iso} /> : <img src={A(p.img)} alt="" loading="lazy" />}
+                    <span><b>{p.title}</b>{p.ready ? 'Plots ready' : 'Under development'}</span>
+                  </div>
+                }
+                back={
+                  <div className="price-back">
+                    <h3>{p.title}</h3>
+                    <p>{p.line}</p>
+                    <WaLink className="btn btn-wa" message={`please send me details of ${p.title} at MGH.`}>Ask about {p.title}</WaLink>
+                  </div>
+                }
+              />
+            </Reveal>
+          ))}
+        </div>
+        <p><small>Drawings show the plan, not finished buildings.</small></p>
+      </Section>
+      <Section tone="lake" className="split">
+        <Reveal from="left" className="arch arch-wide"><img src={A('street')} alt="Road through the villas at MGH" loading="lazy" width={1400} height={785} /></Reveal>
+        <Reveal from="right">
+          <h2>Want a plot you can see today?</h2>
+          <p>Precinct 1 has residential and commercial plots ready. Confirm the exact plot number on site.</p>
+          <div className="actions">
+            <Link className="btn" to="/properties/residential-plot-precinct-1">See Precinct 1 plots</Link>
+            <WaLink className="btn btn-glass" message="I want to visit MGH.">Book a site visit</WaLink>
+          </div>
+        </Reveal>
+      </Section>
+    </>
+  );
+}
+
+const Split = ({ flip, media, children }) => (
+  <div className={`split ${flip ? 'split-flip' : ''}`}>
+    <Reveal from={flip ? 'right' : 'left'}>{media}</Reveal>
+    <Reveal from={flip ? 'left' : 'right'}>{children}</Reveal>
+  </div>
+);
+
+export function Commercial() {
+  return (
+    <>
+      <PageHero title="Commercial at MGH" ur="کاروبار کے لیے جگہ" img="night" text="Space for retail, dining and offices in 4 Marla, 8 Marla and 1 Kanal, with ready plots in Precinct 1." />
+      <Section title="Commercial plots">
+        <div className="plots">{ofType('Commercial').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
+      </Section>
+      <Section tone="sand" title="What is planned" className="splits">
+        <Split media={<Picture name="mallview" alt="MGH Mall vision" />}>
+          <h3>MGH Mall</h3><p>A planned mall for shopping brands.</p>
+          <WaLink message="please send me details of MGH Mall.">Ask about MGH Mall</WaLink>
+        </Split>
+        <Split flip media={<Iso scene="shops" />}>
+          <h3>High Street Commercial</h3><p>Planned shops and offices along a high street.</p>
+          <WaLink message="please send me details of High Street Commercial at MGH.">Ask about High Street</WaLink>
+        </Split>
+        <Split media={<Picture name="boats" alt="Lakeside in the evening, from our video" />}>
+          <h3>Business Bay</h3><p>A planned business address by the water. Signature hotels are part of the vision.</p>
+          <WaLink message="please send me details of Business Bay at MGH.">Ask about Business Bay</WaLink>
+        </Split>
+      </Section>
+    </>
+  );
+}
+
+export function Lifestyle() {
+  return (
+    <>
+      <PageHero title="Life beside the lake" ur="جھیل کنارے زندگی" img="boats" text="Homes, parks, community centres and a wide road network in the hills around Mangla Lake." />
+      <Section title="Things to do and use" intro="Ask which facilities are open today and which are planned.">
+        <ul className="facilities">
+          {FACILITIES.map(([t, icon], i) => <Reveal as="li" from="zoom" key={t} delay={i % 6}><Icon name={icon} size={30} />{t}</Reveal>)}
+        </ul>
+        <WaLink message="which MGH facilities are open today?">Ask about facilities</WaLink>
+      </Section>
+      <Section tone="lake" title="Planned homes" ur="خوابوں کا گھر" className="splits">
+        <Split media={<Picture name="apt" alt="Apartment vision" />}>
+          <h3>Luxury apartments</h3><p>Modern amenities and wide views.</p>
+          <Link className="btn" to="/properties/luxury-apartments">See apartments</Link>
+        </Split>
+        <Split flip media={<Picture name="farm" alt="Farmhouse vision" />}>
+          <h3>MGH farmhouses</h3><p>Quiet settings for rest, among green landscapes.</p>
+          <Link className="btn" to="/properties/mgh-farmhouses">See farmhouses</Link>
+        </Split>
+        <Split media={<Iso scene="smart" />}>
+          <h3>Smart homes</h3><p>Planned homes with AI and remote-control features, in Precinct 3.</p>
+          <Link className="btn" to="/precincts">See the precincts</Link>
+        </Split>
+      </Section>
+    </>
+  );
+}
+
+export function Gallery() {
+  const { openImages } = useSite();
+  const groups = ['All', ...new Set(GALLERY.map((g) => g[4]))];
+  const [group, setGroup] = React.useState('All');
+  const shown = GALLERY.filter((g) => group === 'All' || g[4] === group);
+  return (
+    <>
+      <PageHero title="Gallery" ur="تصویروں میں" img="cove" text="Tap any picture to enlarge it." />
+      <Section>
+        <div className="search-tabs gallery-tabs" role="group" aria-label="Picture type">
+          {groups.map((g) => <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}
+        </div>
+        <div className="gal" key={group}>
+          {shown.map(([name, alt, w, h], i) => (
+            <button type="button" key={name} style={{ '--i': i }} aria-label={'Enlarge: ' + alt} onClick={() => openImages(shown, i)}>
+              <img src={A(name)} alt={alt} width={w} height={h} loading="lazy" /><span>{alt}</span>
+            </button>
+          ))}
+        </div>
+      </Section>
+      <Section tone="lake" title="Watch the film">
+        <div className="film">
+          <video src="/assets/video.mp4" controls playsInline preload="none" poster={A('clip-lake')} />
+          <div className="reels">{REELS.slice(1).map(([src, poster, t]) => <div className="reel" key={t}><Clip src={src} poster={poster} /><span>{t}</span></div>)}</div>
+        </div>
+      </Section>
+    </>
+  );
+}
+
+function LiveMap() {
+  const [open, setOpen] = React.useState(false);
+  if (!open) return <button type="button" className="btn" onClick={() => setOpen(true)}>Show live map</button>;
+  return (
+    <iframe className="live-map" title="Google map of MGH Pakistan, Mangla" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+      src={'https://www.google.com/maps?output=embed&q=' + encodeURIComponent(MAP_QUERY)} />
+  );
+}
+
+export function Location() {
+  return (
+    <>
+      <PageHero title="How to reach us" ur="راستہ" img="entrance" text={SITE_ADDRESS}>
+        <a className="btn" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+        <WaLink className="btn btn-glass" message="please send me the MGH site location.">Send me directions</WaLink>
+      </PageHero>
+      <Section>
+        <ol className="route">
+          <Reveal as="li"><CountUp value={200} suffix=" km" /><span>from Lahore</span></Reveal>
+          <Reveal as="li" delay={1}><CountUp value={100} suffix=" km" /><span>from Islamabad</span></Reveal>
+          <Reveal as="li" delay={2}><CountUp value={35} suffix=" min" /><span>to Islamabad, projected once the Kharian–Islamabad Motorway opens</span></Reveal>
+        </ol>
+      </Section>
+      <Section tone="lake" title="The route by GT Road">
+        <Picture name="map" alt="Location map of MGH" w={1344} h={756} className="map-pic" />
+        <div className="actions"><LiveMap /></div>
+      </Section>
+    </>
+  );
+}
+
+export function News() {
+  return (
+    <>
+      <PageHero title="February 2027" ur="قرعہ اندازی فروری 2027 میں متوقع ہے" img="aerial" text="Balloting and location for 10 Marla and 1 Kanal are expected to be revealed." />
+      <Section className="split">
+        <Reveal from="left" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" w={1} h={1} /></Reveal>
+        <Reveal from="right">
+          <Countdown />
+          <p>Leave a message on WhatsApp and we will tell you when it is announced.</p>
+          <WaLink className="btn btn-wa" message="please update me about the 10 Marla and 1 Kanal balloting.">Tell me when it is announced</WaLink>
+        </Reveal>
+      </Section>
+      <Section tone="sand" title="Files in this balloting">
+        <div className="plots">{LISTINGS.filter((l) => l.price && l.size !== '5 Marla').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
+      </Section>
+    </>
+  );
+}
+
+export function Guide() {
+  return (
+    <>
+      <PageHero title="How to buy" ur="خریدنے کا طریقہ" img="hillside" text="Four steps, and what to check before you pay." />
+      <Section>
+        <ol className="guide">
+          {STEPS.map(([t, d, iso], i) => (
+            <Reveal as="li" key={t} from={i % 2 ? 'right' : 'left'}><Iso scene={iso} title="" /><div><h2>{t}</h2><p>{d}</p></div></Reveal>
+          ))}
+        </ol>
+      </Section>
+      <Section tone="sand" title="Before you buy" className="narrow"><Faqs items={FAQS} /></Section>
+      <Section title="Ready to ask?" className="narrow"><EnquiryForm /></Section>
+    </>
+  );
+}
+
+function SampleTrust() {
+  return (
+    <Section className="samples" title="What buyers say">
+      <p className="sample-note">Sample section. It shows on test links only, and is hidden on the live website until the real details are added.</p>
+      <Carousel label="Sample reviews">
+        {REVIEWS.map(([name, city, text], i) => <figure key={i} className="review"><blockquote>{text}</blockquote><figcaption>{name}, {city}</figcaption></figure>)}
+      </Carousel>
+      <div className="numbers">{TRUST_STATS.map(([n, t]) => <p key={t}><b className="count">{n}</b> {t}</p>)}</div>
+      <h3>Documents</h3>
+      <ul>{DOCUMENTS.map((d) => <li key={d}>{d}: scan to be added</li>)}</ul>
+    </Section>
+  );
+}
+
+export function About() {
+  return (
+    <>
+      <PageHero title="Ravi Estate" ur="آپ کے اعتماد کا ساتھی" img="gate" position="50% 42%" text="We deal in all kinds of properties, from our office in DHA Phase 8, Lahore." />
+      <Section className="split">
+        <Reveal from="left" className="person"><span aria-hidden="true">NL</span><b>Mr. Nawaz Lashari</b>Ravi Estate</Reveal>
+        <Reveal from="right">
+          <h2>Talk to us directly</h2>
+          <p>Call or WhatsApp Nawaz Lashari about any plot, file or commercial space at MGH Pakistan.</p>
+          <Phones />
+          <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
+          <div className="actions"><WaLink className="btn btn-wa" message="I would like to speak about MGH.">WhatsApp us</WaLink><Social /></div>
+        </Reveal>
+      </Section>
+      {SHOW_SAMPLES && <SampleTrust />}
+      <Section tone="lake" title="What we can help you with">
+        <div className="helps">
+          {[['Plot files', 'cove', '/prices'], ['Ready plots', 'street', '/properties/residential-plot-precinct-1'], ['Commercial', 'mallview', '/commercial'], ['Open land', 'hillside', '/properties/open-land']].map(([t, img, to], i) => (
+            <Reveal key={t} delay={i} from="zoom"><Link to={to} className="tile"><img src={A(img)} alt="" loading="lazy" /><span><b>{t}</b></span></Link></Reveal>
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}
+
+export function Contact() {
+  return (
+    <>
+      <PageHero title="Contact us" ur="ہم سے رابطہ کریں" img="lake" text="Call, WhatsApp or visit our office in Lahore." />
+      <Section className="split contact">
+        <Reveal from="left"><h2>Send a message</h2><EnquiryForm /></Reveal>
+        <Reveal from="right">
+          <h2>Mr. Nawaz Lashari</h2>
+          <Phones />
+          <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
+          <Social />
+          <h3>The site</h3>
+          <p>{SITE_ADDRESS}</p>
+          <a className="btn" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+        </Reveal>
+      </Section>
+    </>
+  );
+}
+
+export function NotFound() {
+  return (
+    <Section className="narrow not-found" title="We could not find that page">
+      <Iso scene="villa" title="" />
+      <div className="actions"><Link className="btn" to="/">Go to the home page</Link><Link className="btn btn-line" to="/properties">See properties</Link></div>
+    </Section>
+  );
+}

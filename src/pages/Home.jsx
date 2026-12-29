@@ -1,9 +1,8 @@
 import React from 'react';
 import { FAQS, LISTINGS, PRECINCTS, STEPS } from '../content.js';
 import { Icon } from '../icons.jsx';
-import Iso from '../Iso.jsx';
 import { Link, navigate } from '../router.jsx';
-import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Picture, PlotCard, Reveal, Section, Ur, WaLink, reduced, useSite } from '../ui.jsx';
+import { Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, reduced, useSite } from '../ui.jsx';
 import { FilterBar, matches } from './Properties.jsx';
 
 const SLIDES = [
@@ -41,7 +40,7 @@ function Hero() {
   return (
     <div className="hero">
       {SLIDES.map(([img], i) => (i === 0 || ready) && (
-        <img key={img} src={A(img)} alt="" className={`slide ${n === i ? 'on' : ''}`} fetchPriority={i ? 'low' : 'high'} />
+        <Img key={img} name={img} sizes="max(100vw, 150vh)" alt="" className={`slide ${n === i ? 'on' : ''}`} fetchPriority={i ? 'low' : 'high'} />
       ))}
       <div className="hero-in">
         <div className="hero-text">
@@ -96,8 +95,8 @@ export function PrecinctTiles() {
     <div className="precinct-tiles">
       {PRECINCTS.map((p, i) => (
         <Reveal key={p.n} delay={i % 3} from="zoom">
-          <Link to="/precincts" className={`tile ${p.iso ? 'tile-iso' : ''}`}>
-            {p.iso ? <Iso scene={p.iso} /> : <img src={A(p.img)} alt="" loading="lazy" />}
+          <Link to="/precincts" className="tile">
+            <Img name={p.img} alt="" loading="lazy" />
             <span><b>{p.title}</b>{p.ready ? 'Plots ready' : 'Under development'}</span>
           </Link>
         </Reveal>
@@ -115,7 +114,7 @@ export function Home() {
           {PATHS.map(([t, d, img, to, go], i) => (
             <Reveal key={t} delay={i}>
               <Link to={to} className="path">
-                <span className="arch"><img src={A(img)} alt="" loading="lazy" width={4} height={5} /></span>
+                <span className="arch"><Img name={img} alt="" loading="lazy" /></span>
                 <h3>{t}</h3>
                 <p>{d}</p>
                 <span className="more">{go} <Icon name="arrow" size={18} /></span>
@@ -129,7 +128,7 @@ export function Home() {
         <Carousel label="Plots and files">{LISTINGS.slice(0, 8).map((l) => <PlotCard key={l.id} l={l} />)}</Carousel>
       </Section>
 
-      <Section tone="lake" title="Six precincts, one lake" intro="Drawings show what is planned where building has not finished." ur="ایک جھیل، چھ علاقے" more={['/precincts', 'See every precinct']}>
+      <Section tone="lake" title="Six precincts, one lake" intro="Precinct 1 has plots ready. The rest is under development." ur="ایک جھیل، چھ علاقے" more={['/precincts', 'See every precinct']}>
         <PrecinctTiles />
       </Section>
 
@@ -142,7 +141,7 @@ export function Home() {
       </Section>
 
       <div className="stack">
-        {STEPS.map(([t, d, iso], i) => (
+        {STEPS.map(([t, d, img], i) => (
           <div className={`stack-card stack-${i}`} key={t} style={{ '--i': i }}>
             <div>
               <b className="stack-no">{i + 1}</b>
@@ -150,7 +149,7 @@ export function Home() {
               <p>{d}</p>
               {i === 3 && <Link className="btn btn-glass" to="/guide">Read the buying guide</Link>}
             </div>
-            <Iso scene={iso} title="" />
+            <Img className="stack-pic" name={img} alt="" loading="lazy" />
           </div>
         ))}
       </div>
@@ -163,11 +162,11 @@ export function Home() {
           <Countdown />
           <WaLink message="please update me about the 10 Marla and 1 Kanal balloting.">Tell me when it is announced</WaLink>
         </Reveal>
-        <Reveal from="right" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" w={1} h={1} /></Reveal>
+        <Reveal from="right" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" /></Reveal>
       </Section>
 
       <Section className="split">
-        <Reveal from="left" className="arch arch-wide"><img src={A('entrance')} alt="The domed entrance gate at MGH" loading="lazy" width={1080} height={640} /></Reveal>
+        <Reveal from="left" className="arch arch-wide"><Img name={'entrance'} alt="The domed entrance gate at MGH" loading="lazy" /></Reveal>
         <Reveal from="right">
           <h2>Close to both cities</h2>
           <div className="numbers">

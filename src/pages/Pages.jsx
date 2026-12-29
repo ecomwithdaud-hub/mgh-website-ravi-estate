@@ -1,10 +1,9 @@
 import React from 'react';
-import { DOCUMENTS, FACILITIES, FAQS, GALLERY, LISTINGS, MAP_QUERY, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TRUST_STATS, lac, rs } from '../content.js';
+import { DOCUMENTS, FACILITIES, FAQS, GALLERY, LISTINGS, MAP_QUERY, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, lac, rs } from '../content.js';
 import { Icon, Social } from '../icons.jsx';
-import Iso from '../Iso.jsx';
 import { Link } from '../router.jsx';
 import { Tools } from '../tools.jsx';
-import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
+import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
 import { REELS } from './Home.jsx';
 
 const host = window.location.hostname;
@@ -54,8 +53,8 @@ export function Precincts() {
               <FlipCard
                 label={p.title}
                 front={
-                  <div className={`tile ${p.iso ? 'tile-iso' : ''}`}>
-                    {p.iso ? <Iso scene={p.iso} /> : <img src={A(p.img)} alt="" loading="lazy" />}
+                  <div className="tile">
+                    <Img name={p.img} alt="" loading="lazy" />
                     <span><b>{p.title}</b>{p.ready ? 'Plots ready' : 'Under development'}</span>
                   </div>
                 }
@@ -63,6 +62,7 @@ export function Precincts() {
                   <div className="price-back">
                     <h3>{p.title}</h3>
                     <p>{p.line}</p>
+                    {p.pic && <small>Picture: {p.pic}</small>}
                     <WaLink className="btn btn-wa" message={`please send me details of ${p.title} at MGH.`}>Ask about {p.title}</WaLink>
                   </div>
                 }
@@ -70,10 +70,10 @@ export function Precincts() {
             </Reveal>
           ))}
         </div>
-        <p><small>Drawings show the plan, not finished buildings.</small></p>
+        <p><small>Precincts 2 to 6 show artist’s impressions or area views, not finished buildings.</small></p>
       </Section>
       <Section tone="lake" className="split">
-        <Reveal from="left" className="arch arch-wide"><img src={A('street')} alt="Road through the villas at MGH" loading="lazy" width={1400} height={785} /></Reveal>
+        <Reveal from="left" className="arch arch-wide"><Img name={'street'} alt="Road through the villas at MGH" loading="lazy" /></Reveal>
         <Reveal from="right">
           <h2>Want a plot you can see today?</h2>
           <p>Precinct 1 has residential and commercial plots ready. Confirm the exact plot number on site.</p>
@@ -106,7 +106,7 @@ export function Commercial() {
           <h3>MGH Mall</h3><p>A planned mall for shopping brands.</p>
           <WaLink message="please send me details of MGH Mall.">Ask about MGH Mall</WaLink>
         </Split>
-        <Split flip media={<Iso scene="shops" />}>
+        <Split flip media={<Picture name="sh1" alt="Commercial building vision" />}>
           <h3>High Street Commercial</h3><p>Planned shops and offices along a high street.</p>
           <WaLink message="please send me details of High Street Commercial at MGH.">Ask about High Street</WaLink>
         </Split>
@@ -138,7 +138,7 @@ export function Lifestyle() {
           <h3>MGH farmhouses</h3><p>Quiet settings for rest, among green landscapes.</p>
           <Link className="btn" to="/properties/mgh-farmhouses">See farmhouses</Link>
         </Split>
-        <Split media={<Iso scene="smart" />}>
+        <Split media={<Picture name="p4b" alt="Modern houses vision" />}>
           <h3>Smart homes</h3><p>Planned homes with AI and remote-control features, in Precinct 3.</p>
           <Link className="btn" to="/precincts">See the precincts</Link>
         </Split>
@@ -149,9 +149,9 @@ export function Lifestyle() {
 
 export function Gallery() {
   const { openImages } = useSite();
-  const groups = ['All', ...new Set(GALLERY.map((g) => g[4]))];
+  const groups = ['All', ...new Set(GALLERY.map((g) => g[2]))];
   const [group, setGroup] = React.useState('All');
-  const shown = GALLERY.filter((g) => group === 'All' || g[4] === group);
+  const shown = GALLERY.filter((g) => group === 'All' || g[2] === group);
   return (
     <>
       <PageHero title="Gallery" ur="تصویروں میں" img="cove" text="Tap any picture to enlarge it." />
@@ -160,9 +160,9 @@ export function Gallery() {
           {groups.map((g) => <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}
         </div>
         <div className="gal" key={group}>
-          {shown.map(([name, alt, w, h], i) => (
+          {shown.map(([name, alt], i) => (
             <button type="button" key={name} style={{ '--i': i }} aria-label={'Enlarge: ' + alt} onClick={() => openImages(shown, i)}>
-              <img src={A(name)} alt={alt} width={w} height={h} loading="lazy" /><span>{alt}</span>
+              <Img name={name} alt={alt} loading="lazy" /><span>{alt}</span>
             </button>
           ))}
         </div>
@@ -201,7 +201,7 @@ export function Location() {
         </ol>
       </Section>
       <Section tone="lake" title="The route by GT Road">
-        <Picture name="map" alt="Location map of MGH" w={1344} h={756} className="map-pic" />
+        <Picture name="map" alt="Location map of MGH" className="map-pic" />
         <div className="actions"><LiveMap /></div>
       </Section>
     </>
@@ -213,7 +213,7 @@ export function News() {
     <>
       <PageHero title="February 2027" ur="قرعہ اندازی فروری 2027 میں متوقع ہے" img="aerial" text="Balloting and location for 10 Marla and 1 Kanal are expected to be revealed." />
       <Section className="split">
-        <Reveal from="left" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" w={1} h={1} /></Reveal>
+        <Reveal from="left" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" /></Reveal>
         <Reveal from="right">
           <Countdown />
           <p>Leave a message on WhatsApp and we will tell you when it is announced.</p>
@@ -233,8 +233,8 @@ export function Guide() {
       <PageHero title="How to buy" ur="خریدنے کا طریقہ" img="hillside" text="Four steps, and what to check before you pay." />
       <Section>
         <ol className="guide">
-          {STEPS.map(([t, d, iso], i) => (
-            <Reveal as="li" key={t} from={i % 2 ? 'right' : 'left'}><Iso scene={iso} title="" /><div><h2>{t}</h2><p>{d}</p></div></Reveal>
+          {STEPS.map(([t, d, img], i) => (
+            <Reveal as="li" key={t} from={i % 2 ? 'right' : 'left'}><Img name={img} alt="" loading="lazy" /><div><h2>{t}</h2><p>{d}</p></div></Reveal>
           ))}
         </ol>
       </Section>
@@ -258,12 +258,24 @@ function SampleTrust() {
   );
 }
 
+function Person({ p }) {
+  const initials = p.name.replace(/^(Mr|Mrs|Ms|Dr)\.? /, '').split(' ').map((w) => w[0]).slice(0, 2).join('');
+  return (
+    <div className="person">
+      <div className="person-pic">{p.photo ? <Img name={p.photo} alt="" loading="lazy" /> : <span aria-hidden="true">{initials}</span>}</div>
+      <b>{p.name}</b>
+      {p.title}
+      {p.phone && <a className="contact-line" href={'tel:+92' + p.phone}><Icon name="phone" size={16} /> {'0' + p.phone.slice(0, 3) + '-' + p.phone.slice(3)}</a>}
+    </div>
+  );
+}
+
 export function About() {
   return (
     <>
       <PageHero title="Ravi Estate" ur="آپ کے اعتماد کا ساتھی" img="gate" position="50% 42%" text="We deal in all kinds of properties, from our office in DHA Phase 8, Lahore." />
       <Section className="split">
-        <Reveal from="left" className="person"><span aria-hidden="true">NL</span><b>Mr. Nawaz Lashari</b>Ravi Estate</Reveal>
+        <Reveal from="left"><Person p={TEAM[0]} /></Reveal>
         <Reveal from="right">
           <h2>Talk to us directly</h2>
           <p>Call or WhatsApp Nawaz Lashari about any plot, file or commercial space at MGH Pakistan.</p>
@@ -272,11 +284,18 @@ export function About() {
           <div className="actions"><WaLink className="btn btn-wa" message="I would like to speak about MGH.">WhatsApp us</WaLink><Social /></div>
         </Reveal>
       </Section>
+      {TEAM.length > 1 && (
+        <Section tone="sand" title="Our team" ur="ہماری ٹیم">
+          <div className="team">
+            {TEAM.slice(1).map((p, i) => <Reveal key={p.name} delay={i % 4}><Person p={p} /></Reveal>)}
+          </div>
+        </Section>
+      )}
       {SHOW_SAMPLES && <SampleTrust />}
       <Section tone="lake" title="What we can help you with">
         <div className="helps">
           {[['Plot files', 'cove', '/prices'], ['Ready plots', 'street', '/properties/residential-plot-precinct-1'], ['Commercial', 'mallview', '/commercial'], ['Open land', 'hillside', '/properties/open-land']].map(([t, img, to], i) => (
-            <Reveal key={t} delay={i} from="zoom"><Link to={to} className="tile"><img src={A(img)} alt="" loading="lazy" /><span><b>{t}</b></span></Link></Reveal>
+            <Reveal key={t} delay={i} from="zoom"><Link to={to} className="tile"><Img name={img} alt="" loading="lazy" /><span><b>{t}</b></span></Link></Reveal>
           ))}
         </div>
       </Section>
@@ -307,7 +326,6 @@ export function Contact() {
 export function NotFound() {
   return (
     <Section className="narrow not-found" title="We could not find that page">
-      <Iso scene="villa" title="" />
       <div className="actions"><Link className="btn" to="/">Go to the home page</Link><Link className="btn btn-line" to="/properties">See properties</Link></div>
     </Section>
   );

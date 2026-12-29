@@ -5,7 +5,7 @@
 
 - `src/content.js`: prices, properties, precincts, questions, page titles, and the SAMPLE reviews and documents. Adding a line to `LISTINGS` creates the card and its page.
 - `src/pages/`: the pages. A new page also needs a line in `PAGES` (content.js) and `ROUTES` (App.jsx).
-- `src/ui.jsx`: shared cards, carousel, turning cards, clips and form. `src/Iso.jsx`: the drawings.
+- `src/ui.jsx`: shared cards, carousel, turning cards, clips and form.
 - `src/style.css`: colours and layout.
 - `public/assets`: pictures and video. Pictures are WebP.
 

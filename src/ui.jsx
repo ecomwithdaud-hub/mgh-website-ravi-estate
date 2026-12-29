@@ -1,11 +1,29 @@
 import React from 'react';
 import { Icon } from './icons.jsx';
+import { IMAGES } from './images.js';
 import { LISTINGS, PHONES, lac, rs } from './content.js';
 import { Link } from './router.jsx';
 
 export const A = (name) => `/assets/${name}.webp`;
 export const wa = (t) =>
   'https://wa.me/92' + PHONES[0] + '?text=' + encodeURIComponent('Assalam o Alaikum, ' + t);
+const widths = (name) => IMAGES[name] || [[], 16, 10];
+
+// Sends each screen the picture size it needs. sizes is how wide the picture is shown.
+export function Img({ name, sizes = '(max-width: 760px) 130vw, 900px', ...rest }) {
+  const [list, w, h] = widths(name);
+  const full = list[list.length - 1];
+  return (
+    <img
+      src={A(name)}
+      srcSet={list.map((n) => `/assets/${name}${n === full ? '' : '-' + n}.webp ${n}w`).join(', ')}
+      sizes={sizes}
+      width={w}
+      height={h}
+      {...rest}
+    />
+  );
+}
 export const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const SiteContext = React.createContext(null);
@@ -45,7 +63,8 @@ export function Reveal({ as: Tag = 'div', className = '', from = 'up', delay = 0
   React.useEffect(() => {
     const obs = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        // Show it too if a fast scroll already went past it
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
         setSeen(true);
         obs.disconnect();
       },
@@ -93,7 +112,7 @@ export function Section({ tone = '', title, intro, ur, more, id, children, class
 export function PageHero({ title, text, ur, img, position, children }) {
   return (
     <div className="page-hero">
-      <img className="kenburns" src={A(img)} alt="" style={{ objectPosition: position }} fetchPriority="high" />
+      <Img className="kenburns" name={img} sizes="max(100vw, 95vh)" alt="" style={{ objectPosition: position }} fetchPriority="high" />
       <div className="page-hero-text">
         <h1>{title}</h1>
         {ur && <Ur>{ur}</Ur>}
@@ -218,7 +237,7 @@ export function PlotCard({ l, i = 0 }) {
     <article className="plot" style={{ '--i': i }}>
       <div className="plot-media">
         <Link to={'/properties/' + l.id} tabIndex={-1} aria-hidden="true">
-          <img src={A(l.img)} alt="" width={16} height={10} loading="lazy" />
+          <Img name={l.img} alt="" loading="lazy" />
         </Link>
         <span className={`pill ${l.type === 'Ready plots' ? 'pill-ready' : ''}`}>{l.note || l.type}</span>
         <button
@@ -330,11 +349,11 @@ export function Countdown() {
   );
 }
 
-export function Picture({ name, alt, w = 16, h = 10, className = '' }) {
+export function Picture({ name, alt, sizes, className = '' }) {
   const { openImages } = useSite();
   return (
     <button type="button" className={'picture ' + className} aria-label={'Enlarge: ' + alt} onClick={() => openImages([[name, alt]], 0)}>
-      <img src={A(name)} alt={alt} width={w} height={h} loading="lazy" />
+      <Img name={name} alt={alt} sizes={sizes} loading="lazy" />
     </button>
   );
 }

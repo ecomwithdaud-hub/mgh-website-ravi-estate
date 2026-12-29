@@ -31,14 +31,14 @@ export const LISTINGS = [
   { id: 'open-land', title: 'Open land for societies', type: 'Open land', img: 'hillside', about: 'Open land is available, including land for societies.' },
 ];
 
-// iso is a drawing from Iso.jsx, used until there is a real picture of that precinct
+// pic says what the picture shows, when it is not a photo of the precinct itself
 export const PRECINCTS = [
   { n: 1, title: 'Precinct 1', line: 'Serene, peaceful living with a touch of luxury.', ready: true, img: 'street' },
-  { n: 2, title: 'Precinct 2', line: 'Nature and luxury, with views of Mangla Lake.', img: 'p2' },
-  { n: 3, title: 'Precinct 3', line: 'Planned smart homes with AI and remote-control features.', iso: 'smart' },
-  { n: 4, title: 'Precinct 4', line: 'A planned collection of luxury villas and modern houses.', iso: 'villa' },
-  { n: 5, title: 'Precinct 5', line: 'Planned designer farmhouses with dense plantation around them.', iso: 'farm' },
-  { n: 6, title: 'Precinct 6', line: 'Planned international-style luxury resort.', iso: 'resort' },
+  { n: 2, title: 'Precinct 2', line: 'Nature and luxury, with views of Mangla Lake.', img: 'p2', pic: 'Artist’s impression' },
+  { n: 3, title: 'Precinct 3', line: 'Planned smart homes with AI and remote-control features.', img: 'cove', pic: 'Lake view, precinct picture to come' },
+  { n: 4, title: 'Precinct 4', line: 'A planned collection of luxury villas and modern houses.', img: 'p4a', pic: 'Artist’s impression' },
+  { n: 5, title: 'Precinct 5', line: 'Planned designer farmhouses with dense plantation around them.', img: 'p5b', pic: 'Artist’s impression' },
+  { n: 6, title: 'Precinct 6', line: 'Planned international-style luxury resort.', img: 'p6a', pic: 'Artist’s impression' },
 ];
 
 export const FACILITIES = [
@@ -48,10 +48,10 @@ export const FACILITIES = [
 ];
 
 export const STEPS = [
-  ['Choose', 'Pick a file or plot here and send it to us on WhatsApp.', 'villa'],
-  ['Visit', 'See the site at Mangla and the exact plot, if it is ready.', 'resort'],
-  ['Verify', 'Check the file or plot number with the MGH office.', 'shops'],
-  ['Transfer', 'Get price, charges and terms in writing, then pay and transfer.', 'smart'],
+  ['Choose', 'Pick a file or plot here and send it to us on WhatsApp.', 'villas'],
+  ['Visit', 'See the site at Mangla and the exact plot, if it is ready.', 'gate'],
+  ['Verify', 'Check the file or plot number with the MGH office.', 'street'],
+  ['Transfer', 'Get price, charges and terms in writing, then pay and transfer.', 'sunset'],
 ];
 
 export const FAQS = [
@@ -64,21 +64,29 @@ export const FAQS = [
 ];
 
 export const GALLERY = [
-  ['lake', 'Villas overlooking Mangla Lake', 1400, 842, 'Lake'],
-  ['villas', 'Rows of villas with terracotta roofs', 720, 405, 'Homes'],
-  ['entrance', 'The domed entrance gate, from our video', 1080, 640, 'Entrance'],
-  ['sunset', 'Villas at sunset', 720, 405, 'Homes'],
-  ['cove', 'Homes above the water', 800, 450, 'Lake'],
-  ['gate', 'MGH entrance gate', 1016, 1016, 'Entrance'],
-  ['night', 'Lakeside at night, artist’s impression', 1360, 902, 'Vision'],
-  ['aerial', 'MGH homes between green hills and the lake', 800, 450, 'Homes'],
-  ['boats', 'Evening on the water, from our video', 1080, 640, 'Vision'],
-  ['hillside', 'Villas on the hillside', 600, 346, 'Homes'],
-  ['street', 'Road through the villas', 1400, 785, 'Homes'],
-  ['farm', 'Farmhouse vision', 794, 530, 'Vision'],
-  ['apt', 'Apartment vision', 794, 530, 'Vision'],
-  ['dam', 'Mangla Dam', 926, 578, 'Lake'],
+  ['lake', 'Villas overlooking Mangla Lake', 'Lake'],
+  ['villas', 'Rows of villas with terracotta roofs', 'Homes'],
+  ['entrance', 'The domed entrance gate, from our video', 'Entrance'],
+  ['sunset', 'Villas at sunset', 'Homes'],
+  ['cove', 'Homes above the water', 'Lake'],
+  ['gate', 'MGH entrance gate', 'Entrance'],
+  ['night', 'Lakeside at night, artist’s impression', 'Vision'],
+  ['aerial', 'MGH homes between green hills and the lake', 'Homes'],
+  ['boats', 'Evening on the water, from our video', 'Vision'],
+  ['hillside', 'Villas on the hillside', 'Homes'],
+  ['street', 'Road through the villas', 'Homes'],
+  ['farm', 'Farmhouse vision', 'Vision'],
+  ['apt', 'Apartment vision', 'Vision'],
+  ['dam', 'Mangla Dam', 'Lake'],
+  ['p4a', 'Villa vision, Precinct 4', 'Vision'],
+  ['p4b', 'Modern houses vision, Precinct 4', 'Vision'],
+  ['p5a', 'Farmhouse vision, Precinct 5', 'Vision'],
+  ['p5b', 'Farmhouse pool vision, Precinct 5', 'Vision'],
+  ['p6a', 'Resort vision, Precinct 6', 'Vision'],
 ];
+
+// The team on the About page, in this order. title, photo (a name in public/assets) and phone are optional.
+export const TEAM = [{ name: 'Mr. Nawaz Lashari', title: 'Ravi Estate', phone: '3004154156' }];
 
 // SAMPLE: these three lists are filler. They show on test links only, never on the live site.
 export const REVIEWS = [

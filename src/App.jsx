@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon, Social } from './icons.jsx';
 import { FAQS, LISTINGS, OFFICE, PAGES, PHONES, lac, metaFor } from './content.js';
 import { Link, usePath } from './router.jsx';
-import { A, Phones, SiteContext, Ur, WaLink } from './ui.jsx';
+import { A, Img, Phones, SiteContext, Ur, WaLink } from './ui.jsx';
 import { EMPTY_FILTER } from './pages/Properties.jsx';
 import { Home } from './pages/Home.jsx';
 import { Properties, Property } from './pages/Properties.jsx';
@@ -73,7 +73,7 @@ function Header() {
               <div className="mega">
                 {EXPLORE.map(([to, t, img]) => (
                   <Link key={to} to={to} className="tile" onClick={() => setExplore(false)}>
-                    <img src={A(img)} alt="" />
+                    <Img name={img} alt="" />
                     <span>{t}</span>
                   </Link>
                 ))}
@@ -231,7 +231,7 @@ function Lightbox({ box, setBox }) {
   return (
     <div className="light" role="dialog" aria-modal="true" aria-label="Picture viewer" onClick={(e) => e.target === e.currentTarget && setBox(null)}>
       <figure>
-        <img key={name} src={A(name)} alt={alt} />
+        <Img key={name} name={name} alt={alt} />
         <figcaption>{alt}{items.length > 1 && ` (${index + 1} of ${items.length})`}</figcaption>
       </figure>
       <button ref={closeRef} type="button" className="light-close" aria-label="Close" onClick={() => setBox(null)}><Icon name="close" size={24} /></button>

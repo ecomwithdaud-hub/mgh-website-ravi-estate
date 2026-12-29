@@ -41,6 +41,9 @@ for (const lang of LANGS)
     urls.push(address(path, lang.code));
   }
 writeFileSync('dist/404.html', page('', LANGS[0]));
+// The private page: a real address, kept out of search
+mkdirSync('dist/admin', { recursive: true });
+writeFileSync('dist/admin/index.html', page('', LANGS[0]).replace(/<title>.*<\/title>/, '<title>Ravi Estate admin</title>'));
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(
   'dist/sitemap.xml',

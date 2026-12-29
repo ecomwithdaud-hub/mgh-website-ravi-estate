@@ -1,5 +1,5 @@
 import React from 'react';
-import { DOCUMENTS, FACILITIES, GALLERY, LISTINGS, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, faqs, full, lacs } from '../content.js';
+import { DOCUMENTS, FACILITIES, GALLERY, LISTINGS, NEWS, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, faqs, full, lacs } from '../content.js';
 import { t as say } from '../i18n/index.js';
 import { Icon, Social } from '../icons.jsx';
 import { Link } from '../router.jsx';
@@ -213,6 +213,11 @@ export function News() {
           <WaLink className="btn btn-wa" message="please update me about the 10 Marla and 1 Kanal balloting.">Tell me when it is announced</WaLink>
         </Reveal>
       </Section>
+      {NEWS.length > 0 && (
+        <Section title="Latest news" className="narrow">
+          {NEWS.map((n) => <article key={n.title + n.date} className="post"><small><bdi dir="ltr">{n.date}</bdi></small><h3>{n.title}</h3><p>{n.text}</p></article>)}
+        </Section>
+      )}
       <Section tone="sand" title="Files in this balloting">
         <div className="plots">{LISTINGS.filter((l) => l.price && l.size !== '5 Marla').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
       </Section>

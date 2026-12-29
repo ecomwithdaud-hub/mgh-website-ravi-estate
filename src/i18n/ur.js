@@ -218,6 +218,7 @@ export default {
   "More properties": "مزید پراپرٹیز",
   "Nature and luxury, with views of Mangla Lake.": "قدرت اور آسائش، منگلا جھیل کے نظاروں کے ساتھ۔",
   "News": "خبریں",
+  "Latest news": "تازہ خبریں",
   "Next": "اگلا",
   "Next picture": "اگلی تصویر",
   "Previous": "پچھلا",
@@ -439,5 +440,6 @@ export default {
   "matches": "نتائج",
   "to Islamabad, projected once the Kharian–Islamabad Motorway opens": "اسلام آباد تک، کھاریاں–اسلام آباد موٹروے کھلنے پر متوقع",
   "{0} months": "{0} ماہ",
-  "{0} saved": "{0} محفوظ"
+  "{0} saved": "{0} محفوظ",
+  "The Prices page shows the current land cost. Ask about development, transfer and other charges.": "موجودہ زمین کی قیمت قیمتوں کے صفحے پر ہے۔ ڈیولپمنٹ، ٹرانسفر اور دیگر چارجز کے بارے میں پوچھ لیں۔"
 };

@@ -12,6 +12,16 @@
 - `src/style.css`: colours and layout.
 - `public/assets`: pictures and video. Pictures are WebP.
 
+## Admin page
+
+`/admin` changes prices, plots and news. It needs a Supabase project:
+
+1. In Supabase, add a login under Authentication > Users > Add user.
+2. Run `admin/setup.sql` in the SQL Editor.
+3. Put the project URL and the publishable key in `src/site.js` (`DB_URL`, `DB_KEY`). Never put the secret key there.
+
+Until then the site uses `src/content.js`. Once connected, the saved lists replace it. Search result descriptions keep the prices from `content.js` until those are changed too.
+
 `npm run build` also writes one HTML file per page (`scripts/pages.mjs`) for search and link previews.
 Pushing to `main` publishes the site on Vercel.
 

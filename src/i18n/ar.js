@@ -218,6 +218,7 @@ export default {
   "More properties": "عقارات أخرى",
   "Nature and luxury, with views of Mangla Lake.": "الطبيعة والفخامة مع إطلالات على بحيرة منغلا.",
   "News": "الأخبار",
+  "Latest news": "آخر الأخبار",
   "Next": "التالي",
   "Next picture": "الصورة التالية",
   "Previous": "السابق",
@@ -439,5 +440,6 @@ export default {
   "matches": "نتائج",
   "to Islamabad, projected once the Kharian–Islamabad Motorway opens": "إلى إسلام آباد، متوقعة بعد افتتاح طريق كهاريان–إسلام آباد السريع",
   "{0} months": "{0} شهرًا",
-  "{0} saved": "{0} محفوظ"
+  "{0} saved": "{0} محفوظ",
+  "The Prices page shows the current land cost. Ask about development, transfer and other charges.": "تعرض صفحة الأسعار ثمن الأرض الحالي. اسأل عن رسوم التطوير والنقل والرسوم الأخرى."
 };

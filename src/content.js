@@ -60,15 +60,24 @@ export const STEPS = [
   ['Transfer', 'Get price, charges and terms in writing, then pay and transfer.', 'sunset'],
 ];
 
-const priceOf = (id) => full(LISTINGS.find((l) => l.id === id).price);
+// Any of these can be hidden from the /admin page
+const pricesAnswer = () => {
+  const found = ['5-marla-zamindar-file', '10-marla-affidavit-file', '1-kanal-affidavit-file'].map((id) => LISTINGS.find((l) => l.id === id)?.price);
+  return found.every(Boolean)
+    ? t('5 Marla files start at {0}, 10 Marla is {1} and 1 Kanal is {2}. This is land cost only. Ask about development, transfer and other charges.', ...found.map(full))
+    : 'The Prices page shows the current land cost. Ask about development, transfer and other charges.';
+};
 export const faqs = () => [
   ['Which plots are ready?', 'Residential and commercial plots in Precinct 1. Confirm the exact plot number on site. Precincts 2 to 6 are under development.'],
   ['What files are available?', 'Zamindar file in 5 Marla. Affidavit files in 5 Marla, 10 Marla and 1 Kanal.'],
-  ['What are the prices?', t('5 Marla files start at {0}, 10 Marla is {1} and 1 Kanal is {2}. This is land cost only. Ask about development, transfer and other charges.', priceOf('5-marla-zamindar-file'), priceOf('10-marla-affidavit-file'), priceOf('1-kanal-affidavit-file'))],
+  ['What are the prices?', pricesAnswer()],
   ['What should I check before paying?', 'Verify the file or plot with the MGH office, and get price, charges and transfer terms in writing before paying.'],
   ['Where is MGH?', t(SITE_ADDRESS) + t('. ') + t('It is about 100 km from Islamabad and 200 km from Lahore.')],
   ['When is the balloting?', 'Balloting and location for 10 Marla and 1 Kanal are expected to be revealed in February 2027.'],
 ];
+
+// News posts from the /admin page: { title, text, date }
+export const NEWS = [];
 
 export const GALLERY = [
   ['lake', 'Villas overlooking Mangla Lake', 'Lake'],

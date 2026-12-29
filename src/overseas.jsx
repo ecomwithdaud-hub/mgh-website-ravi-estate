@@ -3,7 +3,6 @@ import { CURRENCIES, LISTINGS, RATES, full } from './content.js';
 import { t } from './i18n/index.js';
 import { Link } from './router.jsx';
 
-const PRICED = LISTINGS.filter((l) => l.price);
 // Free daily rates, no key needed: github.com/fawazahmed0/exchange-api
 const RATES_URL = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/pkr.min.json';
 
@@ -26,6 +25,7 @@ function useRates() {
 }
 
 export function AbroadPrices() {
+  const priced = LISTINGS.filter((l) => l.price);
   const rates = useRates();
   const [code, setCode] = React.useState('gbp');
   const [amount, setAmount] = React.useState('5000');
@@ -37,7 +37,7 @@ export function AbroadPrices() {
         {CURRENCIES.map(([c, name]) => <button key={c} type="button" aria-pressed={c === code} onClick={() => setCode(c)}>{name}</button>)}
       </div>
       <div className="abroad-grid">
-        {PRICED.map((l) => (
+        {priced.map((l) => (
           <Link key={l.id} to={'/properties/' + l.id} className="abroad-card">
             <span>{l.title}</span>
             <b><bdi dir="ltr">{own(l.price)}</bdi></b>

@@ -507,6 +507,28 @@ footer li a:hover { color: var(--gold); }
 .counter button { height: 46px; font-size: 24px; background: none; border: 0; }
 .counter button:disabled { opacity: 0.35; }
 
+/* Admin page */
+.post { padding: 20px 0; border-top: 1px solid var(--line); }
+.post p { white-space: pre-line; }
+.admin { max-width: 760px; margin: auto; padding: 32px 18px 120px; }
+.admin h1 { font-size: 2.2rem; }
+.admin h2 { margin-top: 40px; font-size: 1.7rem; }
+.admin-login { max-width: 400px; margin: 8vh auto 0; }
+.admin-error { color: var(--accent); font-weight: 600; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.admin-bar h1 { margin: 0; margin-inline-end: auto; }
+.admin-bar button, .admin-remove { min-height: 44px; padding: 0; text-decoration: underline; background: none; border: 0; justify-self: start; }
+.admin-item { margin-bottom: 12px; padding: 18px; }
+.admin-item > * + * { margin-top: 14px; }
+.admin-item img { width: 200px; border-radius: 8px; }
+.admin-item summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; min-height: 32px; cursor: pointer; }
+.admin-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.admin-check input { width: 20px; height: 20px; }
+.field textarea { width: 100%; padding: 10px 12px; font: 400 17px/1.5 Figtree, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid #758f8b; border-radius: 6px; resize: vertical; }
+.admin-save { position: fixed; inset: auto 0 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; padding: 12px 18px; background: var(--card); box-shadow: 0 -4px 20px rgba(7, 34, 38, 0.2); }
+.admin-save p { margin: 0; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
 /* Dark theme details */
 [data-theme='dark'] .brand img { padding: 3px 6px; background: #fff; border-radius: 6px; }
 [data-theme='dark'] .stack-card { box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45); }

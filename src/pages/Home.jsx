@@ -24,6 +24,8 @@ const HEX = [
   ['/prices', 'Prices', 'tag'],
 ];
 
+const lowest = () => Math.min(...LISTINGS.filter((l) => l.price).map((l) => l.price));
+
 function Hero() {
   const [n, setN] = React.useState(0);
   const [paused, setPaused] = React.useState(reduced);
@@ -51,7 +53,7 @@ function Hero() {
             <h1>{SLIDES[n][1]}</h1>
             <Ur>{SLIDES[n][2]}</Ur>
           </div>
-          <p>Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. {say(' Files from Rs {0}.', lacs(Math.min(...LISTINGS.filter((l) => l.price).map((l) => l.price))))}</p>
+          <p>Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. {lowest() < Infinity && say(' Files from Rs {0}.', lacs(lowest()))}</p>
           <div className="actions">
             <WaLink className="btn btn-wa" message="please share MGH prices."><Icon name="chat" size={18} /> Get prices</WaLink>
             <Link className="btn btn-glass" to="/properties">See properties</Link>

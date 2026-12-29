@@ -36,16 +36,16 @@ function Range({ label, value, set, min, max, step, show }) {
   );
 }
 
-const PRICED = LISTINGS.filter((l) => l.price);
-
 export function Tools({ initial }) {
-  const [id, setId] = React.useState(initial || PRICED[0].id);
+  const PRICED = LISTINGS.filter((l) => l.price);
+  const [id, setId] = React.useState(initial || PRICED[0]?.id);
   const [down, setDown] = React.useState(30);
   const [months, setMonths] = React.useState(12);
   const [qty, setQty] = React.useState('5');
   const [unit, setUnit] = React.useState('marla');
   const [perMarla, setPerMarla] = React.useState('272.25');
   const item = PRICED.find((l) => l.id === id);
+  if (!item) return null;
   const first = (item.price * down) / 100;
   const monthly = (item.price - first) / months;
   const marla = Math.max(0, Number(qty) || 0) * (unit === 'kanal' ? 20 : 1);

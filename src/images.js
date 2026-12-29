@@ -29,4 +29,5 @@ export const IMAGES = {
   'team-daud': [[640], 640, 768],
   'team-malik': [[640], 640, 768],
   'team-bilal': [[640], 640, 768],
+  'team-eman': [[900], 900, 1080],
 };

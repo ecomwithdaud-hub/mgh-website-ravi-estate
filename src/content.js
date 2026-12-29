@@ -91,7 +91,7 @@ export const TEAM = [
   { name: 'M Daud Ali Lashari', title: 'Managing Director', photo: 'team-daud', phone: '3204154156' },
   { name: 'Malik Abdur-Rahman', title: 'GM Sales', photo: 'team-malik', phone: '3146365550' },
   { name: 'Bilal Shah', title: 'GM Technical Operations', photo: 'team-bilal', phone: '3258166829' },
-  { name: 'Eman Asif', title: 'Marketing Manager', avatar: '/assets/avatar-female.svg' },
+  { name: 'Eman Asif', title: 'Marketing Manager', photo: 'team-eman' },
 ];
 
 // SAMPLE: these three lists are filler. They show on test links only, never on the live site.

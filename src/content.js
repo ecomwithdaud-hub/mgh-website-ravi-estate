@@ -85,8 +85,14 @@ export const GALLERY = [
   ['p6a', 'Resort vision, Precinct 6', 'Vision'],
 ];
 
-// The team on the About page, in this order. title, photo (a name in public/assets) and phone are optional.
-export const TEAM = [{ name: 'Mr. Nawaz Lashari', title: 'Ravi Estate', phone: '3004154156' }];
+// The team on the About page, in this order. photo is a name in public/assets; phone is optional.
+export const TEAM = [
+  { name: 'M Nawaz Lashari', title: 'CEO', photo: 'team-nawaz', phone: '3004154156' },
+  { name: 'M Daud Ali Lashari', title: 'Managing Director', photo: 'team-daud', phone: '3204154156' },
+  { name: 'Malik Abdur-Rahman', title: 'GM Sales', photo: 'team-malik', phone: '3146365550' },
+  { name: 'Bilal Shah', title: 'GM Technical Operations', photo: 'team-bilal', phone: '3258166829' },
+  { name: 'Eman Asif', title: 'Marketing Manager', avatar: '/assets/avatar-female.svg' },
+];
 
 // SAMPLE: these three lists are filler. They show on test links only, never on the live site.
 export const REVIEWS = [

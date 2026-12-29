@@ -262,7 +262,7 @@ function Person({ p }) {
   const initials = p.name.replace(/^(Mr|Mrs|Ms|Dr)\.? /, '').split(' ').map((w) => w[0]).slice(0, 2).join('');
   return (
     <div className="person">
-      <div className="person-pic">{p.photo ? <Img name={p.photo} alt="" loading="lazy" /> : <span aria-hidden="true">{initials}</span>}</div>
+      <div className="person-pic">{p.photo ? <Img name={p.photo} alt={p.name} loading="lazy" /> : p.avatar ? <img src={p.avatar} alt="" loading="lazy" /> : <span aria-hidden="true">{initials}</span>}</div>
       <b>{p.name}</b>
       {p.title}
       {p.phone && <a className="contact-line" href={'tel:+92' + p.phone}><Icon name="phone" size={16} /> {'0' + p.phone.slice(0, 3) + '-' + p.phone.slice(3)}</a>}
@@ -310,7 +310,7 @@ export function Contact() {
       <Section className="split contact">
         <Reveal from="left"><h2>Send a message</h2><EnquiryForm /></Reveal>
         <Reveal from="right">
-          <h2>Mr. Nawaz Lashari</h2>
+          <h2>M Nawaz Lashari</h2>
           <Phones />
           <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
           <Social />

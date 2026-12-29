@@ -364,6 +364,7 @@ section { position: relative; max-width: 1240px; margin: auto; padding: 88px 24p
 .person:hover img { transform: scale(1.05); }
 .person-pic span { padding-top: 40px; }
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px 28px; }
+@media (min-width: 560px) and (max-width: 1080px) { .team { grid-template-columns: 1fr 1fr; } }
 .person b { font: 1.7rem Marcellus, serif; }
 .helps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .helps .rv { height: 260px; }

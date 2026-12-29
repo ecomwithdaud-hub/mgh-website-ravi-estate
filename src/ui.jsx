@@ -1,12 +1,18 @@
 import React from 'react';
 import { Icon } from './icons.jsx';
 import { IMAGES } from './images.js';
-import { LISTINGS, PHONES, lac, rs } from './content.js';
+import { LISTINGS, PHONES, rs, short } from './content.js';
+import { LANG, RTL, t } from './i18n/index.js';
 import { Link } from './router.jsx';
 
 export const A = (name) => `/assets/${name}.webp`;
 export const wa = (t) =>
   'https://wa.me/92' + PHONES[0] + '?text=' + encodeURIComponent('Assalam o Alaikum, ' + t);
+export function sendWa(text) {
+  const tab = window.open(wa(text), '_blank');
+  if (tab) tab.opener = null;
+  else window.location.href = wa(text);
+}
 const widths = (name) => IMAGES[name] || [[], 16, 10];
 
 // Sends each screen the picture size it needs. sizes is how wide the picture is shown.
@@ -37,20 +43,24 @@ export function WaLink({ message, className = 'btn', children }) {
   );
 }
 
+// Phone numbers read left to right in every language
+export const Num = ({ n }) => <bdi dir="ltr">{'0' + n.slice(0, 3) + '-' + n.slice(3)}</bdi>;
+
 export function Phones() {
   return (
     <div className="phone-list">
       {PHONES.map((n) => (
         <a key={n} className="contact-line" href={'tel:+92' + n}>
           <Icon name="phone" size={16} />
-          <span>{'0' + n.slice(0, 3) + '-' + n.slice(3)}</span>
+          <Num n={n} />
         </a>
       ))}
     </div>
   );
 }
 
-export const Ur = ({ children, className = '' }) => (
+// Urdu line beside an English heading. The Urdu and Arabic versions do not need it.
+export const Ur = ({ children, className = '' }) => LANG !== 'en' ? null : (
   <p className={'ur ' + className} lang="ur" dir="rtl">
     {children}
   </p>
@@ -129,7 +139,7 @@ export function Carousel({ label, children, className = '' }) {
   const [ends, setEnds] = React.useState([true, false]);
   const measure = React.useCallback(() => {
     const el = ref.current;
-    if (el) setEnds([el.scrollLeft < 8, el.scrollLeft + el.clientWidth > el.scrollWidth - 8]);
+    if (el) setEnds([Math.abs(el.scrollLeft) < 8, Math.abs(el.scrollLeft) + el.clientWidth > el.scrollWidth - 8]);
   }, []);
   React.useEffect(() => {
     measure();
@@ -138,7 +148,7 @@ export function Carousel({ label, children, className = '' }) {
   }, [measure, children]);
   const go = (dir) =>
     ref.current.scrollBy({
-      left: dir * ref.current.clientWidth * 0.8,
+      left: (RTL ? -dir : dir) * ref.current.clientWidth * 0.8,
       behavior: reduced() ? 'auto' : 'smooth',
     });
   return (
@@ -170,7 +180,7 @@ export function FlipCard({ front, back, label }) {
         <div className="flip-face" inert={on ? '' : undefined}>{front}</div>
         <div className="flip-face flip-back" inert={on ? undefined : ''}>{back}</div>
       </div>
-      <button type="button" className="flip-btn" aria-pressed={on} aria-label={'Turn over: ' + label} onClick={() => setOn((v) => !v)}>
+      <button type="button" className="flip-btn" aria-pressed={on} aria-label={t('Turn over: {0}', t(label))} onClick={() => setOn((v) => !v)}>
         <Icon name="turn" size={18} />
       </button>
     </div>
@@ -203,7 +213,7 @@ export function CountUp({ value, suffix = '' }) {
   return (
     <b ref={ref} className="count">
       {n}
-      {suffix}
+      {t(suffix)}
     </b>
   );
 }
@@ -244,7 +254,7 @@ export function PlotCard({ l, i = 0 }) {
           type="button"
           className="save"
           aria-pressed={isSaved}
-          aria-label={(isSaved ? 'Remove from' : 'Add to') + ' shortlist: ' + l.title}
+          aria-label={t(isSaved ? 'Remove from shortlist: {0}' : 'Add to shortlist: {0}', t(l.title))}
           onClick={() => toggleSaved(l.id)}
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -253,7 +263,7 @@ export function PlotCard({ l, i = 0 }) {
         </button>
       </div>
       <div className="plot-body">
-        <b className="price">{l.price ? 'Rs ' + lac(l.price) : 'Ask for price'}</b>
+        <b className="price">{l.price ? short(l.price) : 'Ask for price'}</b>
         <h3>
           <Link to={'/properties/' + l.id}>{l.title}</Link>
         </h3>
@@ -283,10 +293,7 @@ export function EnquiryForm({ property = '' }) {
     if (get('budget')) lines.push(`My budget is Rs ${get('budget')}.`);
     if (get('visit')) lines.push(`I would like to visit on ${get('visit')}.`);
     lines.push('Please share availability and full charges.');
-    const url = wa(lines.join('\n'));
-    const tab = window.open(url, '_blank');
-    if (tab) tab.opener = null;
-    else window.location.href = url;
+    sendWa(lines.join('\n'));
   };
   return (
     <form className="enquiry" onSubmit={onSubmit}>
@@ -298,7 +305,7 @@ export function EnquiryForm({ property = '' }) {
         <span>What are you looking for?</span>
         <select name="property" required defaultValue={property}>
           <option value="" disabled>Choose one</option>
-          {LISTINGS.map((l) => <option key={l.id}>{l.title}</option>)}
+          {LISTINGS.map((l) => <option key={l.id} value={l.title}>{l.title}</option>)}
         </select>
       </label>
       <div className="field-pair">
@@ -344,7 +351,7 @@ export function Countdown() {
   if (days <= 0) return null;
   return (
     <p className="countdown">
-      <CountUp value={days} /> {days === 1 ? 'day' : 'days'} until February 2027
+      <CountUp value={days} /> {days === 1 ? 'day until February 2027' : 'days until February 2027'}
     </p>
   );
 }
@@ -352,7 +359,7 @@ export function Countdown() {
 export function Picture({ name, alt, sizes, className = '' }) {
   const { openImages } = useSite();
   return (
-    <button type="button" className={'picture ' + className} aria-label={'Enlarge: ' + alt} onClick={() => openImages([[name, alt]], 0)}>
+    <button type="button" className={'picture ' + className} aria-label={t('Enlarge: {0}', t(alt))} onClick={() => openImages([[name, alt]], 0)}>
       <Img name={name} alt={alt} sizes={sizes} loading="lazy" />
     </button>
   );

@@ -1,5 +1,6 @@
 import React from 'react';
-import { BUDGETS, LISTINGS, SITE_ADDRESS, SIZES, STEPS, TYPES, lac, rs } from '../content.js';
+import { BUDGETS, LISTINGS, SITE_ADDRESS, SIZES, STEPS, TYPES, full, short } from '../content.js';
+import { t } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link } from '../router.jsx';
 import { Select, Tools } from '../tools.jsx';
@@ -17,8 +18,8 @@ export function FilterBar({ children }) {
   return (
     <div className="search">
       <div className="search-tabs" role="group" aria-label="Property type">
-        {TYPES.map((t) => (
-          <button key={t} type="button" aria-pressed={filter.type === t} onClick={() => set('type')(t)}>{t}</button>
+        {TYPES.map((type) => (
+          <button key={type} type="button" aria-pressed={filter.type === type} onClick={() => set('type')(type)}>{type}</button>
         ))}
       </div>
       <div className="search-row">
@@ -61,13 +62,13 @@ export function Property({ listing: l }) {
       <Section className="property">
         <p className="crumbs"><Link to="/properties">Properties</Link> / {l.type}</p>
         <div className="property-grid">
-          <Reveal from="left"><Picture name={l.img} alt={'Picture for ' + l.title} className="property-pic" /></Reveal>
+          <Reveal from="left"><Picture name={l.img} alt={t('Picture for {0}', t(l.title))} className="property-pic" /></Reveal>
           <Reveal from="right" className="property-info">
             <h1>{l.title}</h1>
             <p>{l.about}</p>
             <p className="property-price">
-              <b>{l.price ? 'Rs ' + lac(l.price) : 'Ask for price'}</b>
-              {l.price && <span>{rs(l.price)}, land cost only</span>}
+              <b>{l.price ? short(l.price) : 'Ask for price'}</b>
+              {l.price && <span>{full(l.price)}<br />Land cost only</span>}
             </p>
             <dl className="facts">
               <div><dt>Type</dt><dd>{l.type}</dd></div>
@@ -87,7 +88,7 @@ export function Property({ listing: l }) {
       {l.price && <Section tone="sand" title="Work out the numbers"><Tools initial={l.id} /></Section>}
       <Section tone="lake" title="What happens next">
         <ol className="steps">
-          {STEPS.map(([t, d], i) => <Reveal as="li" key={t} delay={i}><h3>{t}</h3><p>{d}</p></Reveal>)}
+          {STEPS.map(([step, d], i) => <Reveal as="li" key={step} delay={i}><h3>{step}</h3><p>{d}</p></Reveal>)}
         </ol>
       </Section>
       <Section title="Ask about this one" className="narrow"><EnquiryForm property={l.title} /></Section>

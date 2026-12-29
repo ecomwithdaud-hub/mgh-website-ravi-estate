@@ -1,8 +1,11 @@
 import React from 'react';
-import { FAQS, LISTINGS, PRECINCTS, STEPS } from '../content.js';
+import { LISTINGS, PRECINCTS, STEPS, faqs, lacs } from '../content.js';
+import { t as say } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link, navigate } from '../router.jsx';
 import { Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, reduced, useSite } from '../ui.jsx';
+import { AbroadPrices } from '../overseas.jsx';
+import { SatelliteMap } from '../maps.jsx';
 import { FilterBar, matches } from './Properties.jsx';
 
 const SLIDES = [
@@ -48,14 +51,14 @@ function Hero() {
             <h1>{SLIDES[n][1]}</h1>
             <Ur>{SLIDES[n][2]}</Ur>
           </div>
-          <p>Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. Files from Rs 8.5 Lac.</p>
+          <p>Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. {say(' Files from Rs {0}.', lacs(Math.min(...LISTINGS.filter((l) => l.price).map((l) => l.price))))}</p>
           <div className="actions">
             <WaLink className="btn btn-wa" message="please share MGH prices."><Icon name="chat" size={18} /> Get prices</WaLink>
             <Link className="btn btn-glass" to="/properties">See properties</Link>
           </div>
           <div className="dots">
             {SLIDES.map(([img, t], i) => (
-              <button key={img} type="button" aria-label={'Show: ' + t} aria-current={n === i} onClick={() => { setN(i); setPaused(true); }} />
+              <button key={img} type="button" aria-label={say('Show: {0}', say(t))} aria-current={n === i} onClick={() => { setN(i); setPaused(true); }} />
             ))}
             <button type="button" className="pause" onClick={() => setPaused((v) => !v)}>{paused ? 'Play' : 'Pause'}</button>
           </div>
@@ -70,7 +73,7 @@ function Hero() {
       <div className="hero-search">
         <FilterBar>
           <button type="button" className="btn" onClick={() => navigate('/properties')}>
-            {count ? `Show ${count} ${count === 1 ? 'match' : 'matches'}` : 'No exact match'}
+            {count ? say(count === 1 ? 'Show 1 match' : 'Show {0} matches', count) : 'No exact match'}
           </button>
         </FilterBar>
       </div>
@@ -174,8 +177,16 @@ export function Home() {
             <p><CountUp value={200} suffix=" km" /> from Lahore</p>
           </div>
           <p>35 minutes to Islamabad is projected once the Kharian–Islamabad Motorway opens.</p>
-          <Link className="btn" to="/location">See the route</Link>
+          <div className="actions"><Link className="btn" to="/visit">Book a visit</Link><Link className="btn btn-line" to="/location">See the route</Link></div>
         </Reveal>
+      </Section>
+
+      <Section tone="lake" title="See MGH from above" intro="Live satellite view. Zoom in to follow the roads and the shoreline." more={['/location', 'How to reach us']}>
+        <SatelliteMap />
+      </Section>
+
+      <Section title="Living abroad?" intro="See file prices in your money, then book a video call." more={['/overseas', 'Buy from abroad']}>
+        <AbroadPrices />
       </Section>
 
       <Section tone="sand" className="adviser">
@@ -188,7 +199,7 @@ export function Home() {
         </Reveal>
       </Section>
 
-      <Section title="Before you buy" className="narrow" more={['/guide', 'Buying guide']}><Faqs items={FAQS.slice(0, 4)} /></Section>
+      <Section title="Before you buy" className="narrow" more={['/guide', 'Buying guide']}><Faqs items={faqs().slice(0, 4)} /></Section>
     </>
   );
 }

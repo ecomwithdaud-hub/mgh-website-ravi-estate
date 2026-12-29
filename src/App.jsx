@@ -1,17 +1,19 @@
 import React from 'react';
 import { Icon, Social } from './icons.jsx';
-import { FAQS, LISTINGS, OFFICE, PAGES, PHONES, lac, metaFor } from './content.js';
+import { LISTINGS, OFFICE, PAGES, PHONES, faqs, lac, metaFor, short } from './content.js';
+import { LANG, LANGS, RTL, inLang, t } from './i18n/index.js';
 import { Link, usePath } from './router.jsx';
-import { A, Img, Phones, SiteContext, Ur, WaLink } from './ui.jsx';
+import { A, Img, Num, Phones, SiteContext, Ur, WaLink } from './ui.jsx';
 import { EMPTY_FILTER } from './pages/Properties.jsx';
 import { Home } from './pages/Home.jsx';
 import { Properties, Property } from './pages/Properties.jsx';
+import { Overseas, Visit } from './pages/More.jsx';
 import { About, Commercial, Contact, Gallery, Guide, Lifestyle, Location, News, NotFound, Precincts, Prices } from './pages/Pages.jsx';
 
 const ROUTES = {
   '/': Home, '/properties': Properties, '/prices': Prices, '/precincts': Precincts,
   '/commercial': Commercial, '/lifestyle': Lifestyle, '/gallery': Gallery, '/location': Location,
-  '/news': News, '/guide': Guide, '/about': About, '/contact': Contact,
+  '/news': News, '/guide': Guide, '/overseas': Overseas, '/visit': Visit, '/about': About, '/contact': Contact,
 };
 
 const EXPLORE = [
@@ -21,7 +23,38 @@ const EXPLORE = [
   ['/gallery', 'Gallery', 'sunset'],
   ['/location', 'Location', 'entrance'],
   ['/news', 'News', 'aerial'],
+  ['/overseas', 'Overseas buyers', 'cove'],
+  ['/visit', 'Book a visit', 'gate'],
 ];
+
+// Language and theme. The theme is applied before the page draws, by the small script in index.html.
+function TopStrip({ path }) {
+  const [dark, setDark] = React.useState(() => document.documentElement.dataset.theme === 'dark');
+  const flip = () => {
+    const theme = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('mgh-theme', theme);
+    } catch {
+      // Private browsing can refuse storage; the theme still changes for this visit
+    }
+    setDark(!dark);
+  };
+  return (
+    <div className="strip">
+      <nav aria-label="Language">
+        {LANGS.map((l) => (
+          <a key={l.code} href={inLang(path, l.code)} lang={l.code} hrefLang={l.code} aria-current={l.code === LANG ? 'true' : undefined}>
+            {l.name}
+          </a>
+        ))}
+      </nav>
+      <button type="button" onClick={flip}>
+        <Icon name={dark ? 'sun' : 'moon'} size={17} /> <span>{dark ? 'Light theme' : 'Dark theme'}</span>
+      </button>
+    </div>
+  );
+}
 
 function Header() {
   const path = usePath();
@@ -71,10 +104,10 @@ function Header() {
             </button>
             {explore && (
               <div className="mega">
-                {EXPLORE.map(([to, t, img]) => (
+                {EXPLORE.map(([to, name, img]) => (
                   <Link key={to} to={to} className="tile" onClick={() => setExplore(false)}>
                     <Img name={img} alt="" />
-                    <span>{t}</span>
+                    <span>{name}</span>
                   </Link>
                 ))}
               </div>
@@ -86,7 +119,7 @@ function Header() {
           <Link to="/contact">Contact</Link>
         </nav>
         <a className="header-call" href={'tel:+92' + PHONES[0]}>
-          <Icon name="phone" size={18} /> 0300-4154156
+          <Icon name="phone" size={18} /> <Num n={PHONES[0]} />
         </a>
         <button type="button" className="menu-btn" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
           <Icon name={menu ? 'close' : 'menu'} size={24} />
@@ -94,9 +127,9 @@ function Header() {
       </div>
       {menu && (
         <nav aria-label="Mobile" className="nav-mobile">
-          {PAGES.map(([to, t], i) => (
+          {PAGES.map(([to, name], i) => (
             <Link key={to} to={to} style={{ '--i': i }} onClick={() => setMenu(false)}>
-              {t} <Icon name="chevron-right" size={18} />
+              {name} <Icon name="chevron-right" size={18} />
             </Link>
           ))}
         </nav>
@@ -108,7 +141,7 @@ function Header() {
 function Ticker() {
   const items = LISTINGS.filter((l) => l.price).map((l) => (
     <Link key={l.id} to={'/properties/' + l.id} tabIndex={-1}>
-      {l.title} <b>Rs {lac(l.price)}</b>
+      {l.title} <b>{short(l.price)}</b>
     </Link>
   ));
   return (
@@ -129,9 +162,9 @@ function Ticker() {
 
 function Footer() {
   const list = (from, to) =>
-    PAGES.slice(from, to).map(([p, t]) => (
+    PAGES.slice(from, to).map(([p, name]) => (
       <li key={p}>
-        <Link to={p}>{t}</Link>
+        <Link to={p}>{name}</Link>
       </li>
     ));
   return (
@@ -142,8 +175,8 @@ function Footer() {
           <Ur>جہاں جھیل پہاڑوں سے ملتی ہے</Ur>
           <Social />
         </div>
-        <ul>{list(0, 6)}</ul>
-        <ul>{list(6, 12)}</ul>
+        <ul>{list(0, 7)}</ul>
+        <ul>{list(7, 14)}</ul>
         <div>
           <Phones />
           <p>{OFFICE}</p>
@@ -176,7 +209,7 @@ function Dock() {
       {open && (
         <div className="answers">
           <strong>Quick answers</strong>
-          {FAQS.map(([question, answer], i) => (
+          {faqs().map(([question, answer], i) => (
             <div key={question}>
               <button type="button" aria-expanded={q === i} onClick={() => setQ(q === i ? null : i)}>{question}</button>
               {q === i && <p>{answer}</p>}
@@ -200,7 +233,7 @@ function Shortlist({ saved, clear }) {
     '\nPlease share availability and full charges.';
   return (
     <div className="shortlist" role="region" aria-label="Your shortlist">
-      <span>{items.length} saved</span>
+      <span>{t('{0} saved', items.length)}</span>
       <WaLink className="btn btn-wa" message={text}>Send on WhatsApp</WaLink>
       <button type="button" onClick={clear}>Clear</button>
     </div>
@@ -217,8 +250,8 @@ function Lightbox({ box, setBox }) {
     closeRef.current.focus({ preventScroll: true });
     const onKey = (e) => {
       if (e.key === 'Escape') setBox(null);
-      if (e.key === 'ArrowRight') move(1);
-      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(RTL ? -1 : 1);
+      if (e.key === 'ArrowLeft') move(RTL ? 1 : -1);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -232,7 +265,7 @@ function Lightbox({ box, setBox }) {
     <div className="light" role="dialog" aria-modal="true" aria-label="Picture viewer" onClick={(e) => e.target === e.currentTarget && setBox(null)}>
       <figure>
         <Img key={name} name={name} alt={alt} />
-        <figcaption>{alt}{items.length > 1 && ` (${index + 1} of ${items.length})`}</figcaption>
+        <figcaption>{alt}{items.length > 1 && t(' ({0} of {1})', index + 1, items.length)}</figcaption>
       </figure>
       <button ref={closeRef} type="button" className="light-close" aria-label="Close" onClick={() => setBox(null)}><Icon name="close" size={24} /></button>
       {items.length > 1 && (
@@ -285,6 +318,7 @@ export default function App() {
   return (
     <SiteContext.Provider value={site}>
       <a className="skip" href="#main">Skip to content</a>
+      <TopStrip path={path} />
       <Header />
       <main id="main" tabIndex={-1} key={path}>
         <Page listing={listing} />

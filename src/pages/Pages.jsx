@@ -1,15 +1,16 @@
 import React from 'react';
-import { DOCUMENTS, FACILITIES, FAQS, GALLERY, LISTINGS, MAP_QUERY, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, lac, rs } from '../content.js';
+import { DOCUMENTS, FACILITIES, GALLERY, LISTINGS, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, faqs, full, lacs } from '../content.js';
+import { t as say } from '../i18n/index.js';
 import { Icon, Social } from '../icons.jsx';
 import { Link } from '../router.jsx';
 import { Tools } from '../tools.jsx';
-import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
+import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, Num, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
+import { PrecinctMap, SatelliteMap, mapsUrl } from '../maps.jsx';
 import { REELS } from './Home.jsx';
 
 const host = window.location.hostname;
 const SHOW_SAMPLES = host === 'localhost' || (host.endsWith('.vercel.app') && host !== new URL(SITE).hostname);
 
-const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP_QUERY);
 const ofType = (t) => LISTINGS.filter((l) => l.type === t);
 
 export function Prices() {
@@ -22,7 +23,7 @@ export function Prices() {
             <Reveal key={l.id} delay={i}>
               <FlipCard
                 label={l.title}
-                front={<div className="price-front"><span>{l.title}</span><b>{lac(l.price)}</b><small>{rs(l.price)}</small></div>}
+                front={<div className="price-front"><span>{l.title}</span><b>{lacs(l.price)}</b><small>{full(l.price)}</small></div>}
                 back={
                   <div className="price-back">
                     <h3>{l.title}</h3>
@@ -46,7 +47,8 @@ export function Precincts() {
   return (
     <>
       <PageHero title="Six precincts" ur="ایک جھیل، چھ علاقے" img="villas" text="Precinct 1 has residential and commercial plots ready. Precincts 2 to 6 are under development." />
-      <Section>
+      <Section title="Tap a precinct" intro="A sketch to help you choose. It does not show true positions or boundaries."><PrecinctMap /></Section>
+      <Section tone="sand" title="What each one offers">
         <div className="precinct-cards">
           {PRECINCTS.map((p, i) => (
             <Reveal key={p.n} delay={i % 3}>
@@ -62,8 +64,8 @@ export function Precincts() {
                   <div className="price-back">
                     <h3>{p.title}</h3>
                     <p>{p.line}</p>
-                    {p.pic && <small>Picture: {p.pic}</small>}
-                    <WaLink className="btn btn-wa" message={`please send me details of ${p.title} at MGH.`}>Ask about {p.title}</WaLink>
+                    {p.pic && <small>{say('Picture: {0}', say(p.pic))}</small>}
+                    <WaLink className="btn btn-wa" message={`please send me details of ${p.title} at MGH.`}>{say('Ask about {0}', say(p.title))}</WaLink>
                   </div>
                 }
               />
@@ -79,7 +81,7 @@ export function Precincts() {
           <p>Precinct 1 has residential and commercial plots ready. Confirm the exact plot number on site.</p>
           <div className="actions">
             <Link className="btn" to="/properties/residential-plot-precinct-1">See Precinct 1 plots</Link>
-            <WaLink className="btn btn-glass" message="I want to visit MGH.">Book a site visit</WaLink>
+            <Link className="btn btn-glass" to="/visit">Book a site visit</Link>
           </div>
         </Reveal>
       </Section>
@@ -161,7 +163,7 @@ export function Gallery() {
         </div>
         <div className="gal" key={group}>
           {shown.map(([name, alt], i) => (
-            <button type="button" key={name} style={{ '--i': i }} aria-label={'Enlarge: ' + alt} onClick={() => openImages(shown, i)}>
+            <button type="button" key={name} style={{ '--i': i }} aria-label={say('Enlarge: {0}', say(alt))} onClick={() => openImages(shown, i)}>
               <Img name={name} alt={alt} loading="lazy" /><span>{alt}</span>
             </button>
           ))}
@@ -177,15 +179,6 @@ export function Gallery() {
   );
 }
 
-function LiveMap() {
-  const [open, setOpen] = React.useState(false);
-  if (!open) return <button type="button" className="btn" onClick={() => setOpen(true)}>Show live map</button>;
-  return (
-    <iframe className="live-map" title="Google map of MGH Pakistan, Mangla" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-      src={'https://www.google.com/maps?output=embed&q=' + encodeURIComponent(MAP_QUERY)} />
-  );
-}
-
 export function Location() {
   return (
     <>
@@ -193,6 +186,7 @@ export function Location() {
         <a className="btn" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
         <WaLink className="btn btn-glass" message="please send me the MGH site location.">Send me directions</WaLink>
       </PageHero>
+      <Section tone="sand" title="See MGH from above" intro="Live satellite view. Zoom in to follow the roads and the shoreline."><SatelliteMap /></Section>
       <Section>
         <ol className="route">
           <Reveal as="li"><CountUp value={200} suffix=" km" /><span>from Lahore</span></Reveal>
@@ -202,7 +196,6 @@ export function Location() {
       </Section>
       <Section tone="lake" title="The route by GT Road">
         <Picture name="map" alt="Location map of MGH" className="map-pic" />
-        <div className="actions"><LiveMap /></div>
       </Section>
     </>
   );
@@ -238,7 +231,7 @@ export function Guide() {
           ))}
         </ol>
       </Section>
-      <Section tone="sand" title="Before you buy" className="narrow"><Faqs items={FAQS} /></Section>
+      <Section tone="sand" title="Before you buy" className="narrow"><Faqs items={faqs()} /></Section>
       <Section title="Ready to ask?" className="narrow"><EnquiryForm /></Section>
     </>
   );
@@ -265,7 +258,7 @@ function Person({ p }) {
       <div className="person-pic">{p.photo ? <Img name={p.photo} alt={p.name} loading="lazy" /> : <span aria-hidden="true">{initials}</span>}</div>
       <b>{p.name}</b>
       {p.title}
-      {p.phone && <a className="contact-line" href={'tel:+92' + p.phone}><Icon name="phone" size={16} /> {'0' + p.phone.slice(0, 3) + '-' + p.phone.slice(3)}</a>}
+      {p.phone && <a className="contact-line" href={'tel:+92' + p.phone}><Icon name="phone" size={16} /> <Num n={p.phone} /></a>}
     </div>
   );
 }

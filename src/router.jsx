@@ -1,12 +1,12 @@
 import React from 'react';
 import { flushSync } from 'react-dom';
+import { bare, inLang } from './i18n/index.js';
 
 const PathContext = React.createContext('/');
-const clean = (p) => p.replace(/\/+$/, '') || '/';
 
 export function navigate(to) {
-  const url = new URL(to, window.location.href);
-  const samePage = clean(url.pathname) === clean(window.location.pathname);
+  const url = new URL(inLang(to), window.location.href);
+  const samePage = bare(url.pathname) === bare(window.location.pathname);
   if (url.href !== window.location.href) window.history.pushState(null, '', url);
   window.dispatchEvent(new CustomEvent('navigate', { detail: { samePage } }));
 }
@@ -18,10 +18,10 @@ const scrollToHash = () => {
 };
 
 export function RouterProvider({ children }) {
-  const [path, setPath] = React.useState(() => clean(window.location.pathname));
+  const [path, setPath] = React.useState(() => bare(window.location.pathname));
 
   React.useEffect(() => {
-    const apply = () => flushSync(() => setPath(clean(window.location.pathname)));
+    const apply = () => flushSync(() => setPath(bare(window.location.pathname)));
     const onNavigate = (e) => {
       if (e.detail.samePage) {
         if (!scrollToHash()) window.scrollTo({ top: 0 });
@@ -55,7 +55,7 @@ export function Link({ to, onClick, children, ...rest }) {
   const path = usePath();
   return (
     <a
-      href={to}
+      href={inLang(to)}
       aria-current={path === to ? 'page' : undefined}
       onClick={(e) => {
         onClick?.(e);

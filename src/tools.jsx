@@ -1,5 +1,6 @@
 import React from 'react';
-import { LISTINGS, rs } from './content.js';
+import { LISTINGS, full, rs } from './content.js';
+import { t } from './i18n/index.js';
 import { wa } from './ui.jsx';
 
 export function Select({ label, value, onChange, options }) {
@@ -7,9 +8,9 @@ export function Select({ label, value, onChange, options }) {
     <label className="field">
       <span>{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map(([v, t]) => (
+        {options.map(([v, text]) => (
           <option key={v} value={v}>
-            {t}
+            {text}
           </option>
         ))}
       </select>
@@ -57,13 +58,13 @@ export function Tools({ initial }) {
         <h3>Split the cost</h3>
         <Select label="File" value={id} onChange={setId} options={PRICED.map((l) => [l.id, l.title])} />
         <Range label="First payment" value={down} set={setDown} min={10} max={90} step={5} show={(v) => v + '%'} />
-        <Range label="Spread over" value={months} set={setMonths} min={3} max={36} step={3} show={(v) => v + ' months'} />
+        <Range label="Spread over" value={months} set={setMonths} min={3} max={36} step={3} show={(v) => t('{0} months', v)} />
         <div className="result" aria-live="polite">
           <span>
-            Pay first <b>{rs(first)}</b>
+            Pay first <b>{full(first)}</b>
           </span>
           <span>
-            Then each month <b>{rs(monthly)}</b>
+            Then each month <b>{full(monthly)}</b>
           </span>
         </div>
         <p>

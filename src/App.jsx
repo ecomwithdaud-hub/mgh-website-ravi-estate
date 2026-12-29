@@ -1,33 +1,38 @@
 import React from 'react';
+import {
+  Countdown, EMPTY_FILTER, Finder, HeroFinder, LiveMap, QuickAnswers, SampleTrust, Shortlist,
+  Steps, Tools,
+} from './Extras.jsx';
+import { LISTINGS, SHOW_SAMPLES } from './content.js';
 
 const A = {
-  cover: '/assets/cover.jpg',
-  street: '/assets/street.jpg',
-  gate: '/assets/gate.jpg',
-  night: '/assets/night.jpg',
-  map: '/assets/map.jpg',
-  lake: '/assets/lake.jpg',
-  g0: '/assets/g0.jpg',
-  g1: '/assets/g1.jpg',
-  g2: '/assets/g2.jpg',
-  g3: '/assets/g3.jpg',
-  g4: '/assets/g4.jpg',
-  g5: '/assets/g5.jpg',
-  p1: '/assets/p1.jpg',
-  p2: '/assets/p2.jpg',
-  p3: '/assets/p3.jpg',
-  p4: '/assets/p4.jpg',
-  p5: '/assets/p5.jpg',
-  p6: '/assets/p6.jpg',
-  apt: '/assets/apt.jpg',
-  farm: '/assets/farm.jpg',
-  mall: '/assets/mall.jpg',
-  bay: '/assets/bay.jpg',
-  high: '/assets/high.jpg',
+  cover: '/assets/cover.webp',
+  street: '/assets/street.webp',
+  gate: '/assets/gate.webp',
+  night: '/assets/night.webp',
+  map: '/assets/map.webp',
+  lake: '/assets/lake.webp',
+  g0: '/assets/g0.webp',
+  g1: '/assets/g1.webp',
+  g2: '/assets/g2.webp',
+  g3: '/assets/g3.webp',
+  g4: '/assets/g4.webp',
+  g5: '/assets/g5.webp',
+  p1: '/assets/p1.webp',
+  p2: '/assets/p2.webp',
+  p3: '/assets/p3.webp',
+  p4: '/assets/p4.webp',
+  p5: '/assets/p5.webp',
+  p6: '/assets/p6.webp',
+  apt: '/assets/apt.webp',
+  farm: '/assets/farm.webp',
+  mall: '/assets/mall.webp',
+  bay: '/assets/bay.webp',
+  high: '/assets/high.webp',
   mgh: '/assets/mgh.png',
   ravi: '/assets/ravi.png',
-  poster: '/assets/poster.jpg',
-  dam: '/assets/dam.jpg',
+  poster: '/assets/poster.webp',
+  dam: '/assets/dam.webp',
   video: '/assets/video.mp4',
   heroVideo: '/assets/hero-mobile.mp4',
 };
@@ -39,6 +44,7 @@ const PH = ['3004154156', '3204154156', '3354154156'];
 
 const NAV = [
   ['pricing', 'Prices'],
+  ['tools', 'Calculator'],
   ['precincts', 'Precincts'],
   ['commercial', 'Commercial'],
   ['gallery', 'Gallery'],
@@ -55,21 +61,7 @@ const onActivate = (fn) => (e) => {
   }
 };
 
-const PR = [
-  ['5 Marla', 'Zamindar File', '850,000'],
-  ['5 Marla', 'Affidavit File', '950,000'],
-  ['10 Marla', 'Affidavit File', '1,750,000'],
-  ['1 Kanal', 'Affidavit File', '2,760,000'],
-];
-
-const ENQUIRY_OPTIONS = [
-  ...PR.map(([size, file]) => size + ' ' + file),
-  'Residential plot, Precinct 1',
-  'Commercial plot, 4 Marla',
-  'Commercial plot, 8 Marla',
-  'Commercial plot, 1 Kanal',
-  'Open land for a society',
-];
+const HERO_SLIDES = ['cover', 'lake', 'night'];
 
 const GALLERY = [
   { key: 'g0', alt: 'Aerial view of MGH homes and Mangla Lake', w: 1080, h: 763 },
@@ -407,8 +399,8 @@ function EnquiryForm() {
           <option value="" disabled>
             Choose one
           </option>
-          {ENQUIRY_OPTIONS.map((o) => (
-            <option key={o}>{o}</option>
+          {LISTINGS.map((l) => (
+            <option key={l.id}>{l.title}</option>
           ))}
         </select>
       </label>
@@ -431,6 +423,16 @@ function App() {
   const [openFaq, setOpenFaq] = React.useState(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [dockOpen, setDockOpen] = React.useState(false);
+  const [filter, setFilter] = React.useState(EMPTY_FILTER);
+  const [slide, setSlide] = React.useState(0);
+  const [saved, setSaved] = React.useState(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem('mgh-shortlist') || '[]');
+      return LISTINGS.map((l) => l.id).filter((id) => ids.includes(id));
+    } catch {
+      return [];
+    }
+  });
   const [statsStarted, setStatsStarted] = React.useState(false);
   const [statVals, setStatVals] = React.useState([0, 0, 0]);
   const heroBgRef = React.useRef(null);
@@ -540,6 +542,27 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
 
+  React.useEffect(() => {
+    try {
+      localStorage.setItem('mgh-shortlist', JSON.stringify(saved));
+    } catch {
+      // Private browsing can refuse storage; the shortlist still works until the page closes
+    }
+  }, [saved]);
+
+  // Cross-fade the opening pictures on larger screens; phones play the video instead
+  React.useEffect(() => {
+    if (!window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)
+      return;
+    const t = setInterval(() => {
+      if (!document.hidden) setSlide((n) => n + 1);
+    }, 3500);
+    return () => clearInterval(t);
+  }, []);
+
+  const toggleSaved = (id) =>
+    setSaved((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+
   // Hold the page still behind the image viewer and return focus when it closes
   React.useEffect(() => {
     if (!lightboxOpen) return;
@@ -628,7 +651,7 @@ function App() {
       <header className={`top ${scrolled ? 'scrolled' : ''}`}>
         <img src={A.mgh} alt="MGH Pakistan" className="nav-logo" />
         <nav aria-label="Primary">
-          {NAV.slice(0, 5).map(([i, t]) => (
+          {NAV.slice(0, 6).map(([i, t]) => (
             <a key={i} href={'#' + i}>
               {t}
             </a>
@@ -666,7 +689,21 @@ function App() {
       </div>
 
       <div className="hero">
-        <img ref={heroBgRef} className="bg" src={A.cover} alt="Villas beside Mangla Lake" />
+        <div ref={heroBgRef} className="bg" role="img" aria-label="Villas beside Mangla Lake">
+          {HERO_SLIDES.map(
+            (k, i) =>
+              // Later pictures load on the first tick, one tick before they can show
+              (i === 0 || slide > 0) && (
+                <img
+                  key={k}
+                  src={A[k]}
+                  alt=""
+                  className={Math.floor(slide / 2) % HERO_SLIDES.length === i ? 'on' : ''}
+                  fetchPriority={i === 0 ? 'high' : 'auto'}
+                />
+              )
+          )}
+        </div>
         <HeroVideo />
         <div className="hero-content">
           <h1 className="hero-seq" style={{ '--d': '0.15s' }}>
@@ -686,9 +723,18 @@ function App() {
             </a>
           </div>
         </div>
-        <a href="#city" className="scroll-ind" aria-label="Scroll to explore">
-          <Icon name="chevron-down" size={24} />
-        </a>
+        <HeroFinder filter={filter} setFilter={setFilter} />
+      </div>
+
+      <div className="marquee" aria-hidden="true">
+        <div>
+          {[...FACILITIES, ...FACILITIES].map((f, i) => (
+            <span key={i}>
+              <Icon name={f.icon} size={18} />
+              {f.name}
+            </span>
+          ))}
+        </div>
       </div>
 
       <section id="city" className="two rv">
@@ -717,36 +763,17 @@ function App() {
 
       <div className="band">
         <section id="pricing" className="rv">
-          <h2>Land cost</h2>
-          <table className="price">
-            <thead>
-              <tr>
-                <th>Size</th>
-                <th>File</th>
-                <th>Land cost</th>
-                <th>
-                  <span className="sr-only">Book</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="rv-stagger">
-              {PR.map(([z, f, c], idx) => (
-                <tr key={z + f} style={{ '--i': idx }}>
-                  <td>{z}</td>
-                  <td>{f}</td>
-                  <td>
-                    <b>{'Rs ' + c}</b>
-                  </td>
-                  <td>
-                    <WaLink
-                      text="Book"
-                      message={`I am interested in the ${z} ${f} at Rs ${c}. Is it available?`}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h2>Find your place at MGH</h2>
+          <p>Tap the heart to build a shortlist, then send it to us in one message.</p>
+          <Finder
+            assets={A}
+            wa={wa}
+            filter={filter}
+            setFilter={setFilter}
+            saved={saved}
+            toggleSaved={toggleSaved}
+            openImage={openSingle}
+          />
           <p>Open land available. Land for societies.</p>
           <p>
             <small>
@@ -758,6 +785,18 @@ function App() {
             text="Ask about open land"
             message="I am interested in open land for a society."
           />
+        </section>
+      </div>
+
+      <section id="tools" className="rv">
+        <h2>Work out the numbers</h2>
+        <Tools wa={wa} />
+      </section>
+
+      <div className="band">
+        <section id="steps" className="rv">
+          <h2>How buying works</h2>
+          <Steps />
         </section>
       </div>
 
@@ -911,6 +950,7 @@ function App() {
                 Balloting and location for 10 Marla and 1 Kanal are expected to be revealed in
                 February 2027.
               </p>
+              <Countdown />
               <WaLink
                 text="Tell me when it is announced"
                 message="please update me about the 10 Marla and 1 Kanal balloting."
@@ -968,13 +1008,16 @@ function App() {
             />
           </div>
         </div>
-        <div style={{ marginTop: 24 }}>
+        <div className="map-actions">
           <WaLink
             text="Send me directions"
             message="please send me the MGH site location."
           />
+          <LiveMap />
         </div>
       </section>
+
+      {SHOW_SAMPLES && <SampleTrust />}
 
       <section id="faq" className="rv">
         <h2>Before you buy</h2>
@@ -1039,9 +1082,12 @@ function App() {
         </p>
       </footer>
 
-      <div className={`dock-bubble ${dockOpen ? 'open' : ''}`}>
+      <Shortlist saved={saved} clear={() => setSaved([])} wa={wa} />
+
+      <div className={`dock-bubble ${dockOpen ? 'open' : ''} ${scrolled ? '' : 'at-top'}`}>
         {dockOpen && (
-          <div className="dock-menu" role="menu">
+          <div className="dock-menu">
+            <QuickAnswers />
             <a className="btn dock-item" href="tel:+923004154156">
               <Icon name="phone" size={16} />
               <span>Call now</span>

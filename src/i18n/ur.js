@@ -525,5 +525,10 @@ export default {
   "M-13 motorway, upcoming": "ایم 13 موٹروے، آنے والی",
   "MGH GT Road land": "ایم جی ایچ، جی ٹی روڈ کی زمین",
   "Precincts 3, 4, 5 and 6": "پریسنکٹ 3، 4، 5 اور 6",
-  "A sketch, not to scale.": "صرف خاکہ، اصل پیمانے پر نہیں۔"
+  "A sketch, not to scale.": "صرف خاکہ، اصل پیمانے پر نہیں۔",
+  "One home, from day to night": "ایک گھر، دن سے رات تک",
+  "Bright, open living": "روشن اور کھلی رہائش",
+  "Come home to golden evenings": "سنہری شاموں میں گھر لوٹیں",
+  "A home that feels secure after dark": "ایسا گھر جو رات کو بھی محفوظ لگے",
+  "Book a Visit": "وزٹ بک کریں"
 };

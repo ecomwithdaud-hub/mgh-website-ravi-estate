@@ -775,3 +775,33 @@ footer li a:hover { color: var(--gold); }
 .places h2 { margin-top: 0; }
 .papers + .btn { margin-top: 32px; }
 @media (max-width: 350px) { [lang='ar'] .price-board .price-front b { font-size: 1.15rem; } }
+
+/* Sunset scroll: one home from day to night. The pinned part lasts 2.5 screens, 1.5 on phones */
+section.sunset { max-width: none; height: 350vh; padding: 0; background: var(--deep); }
+.sunset-view { position: sticky; top: 0; height: 100vh; overflow: hidden; color: #fff; }
+.sunset figure { margin: 0; }
+.sunset img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 53% 50%; }
+.sunset figure:not(:first-child) :is(img, .sunset-words) { opacity: 0; }
+.sunset-view::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(4, 20, 23, 0.1) 35%, rgba(4, 20, 23, 0.82)); }
+.sunset-words { position: absolute; z-index: 1; inset-inline: max(24px, 50vw - 596px); bottom: 124px; font: clamp(2rem, 4.6vw, 3.8rem)/1.15 Marcellus, serif; text-wrap: balance; }
+[lang='ar'] .sunset-words { font-family: Marcellus, Amiri, serif; line-height: 1.4; }
+[lang='ur'] .sunset-words { font-family: Marcellus, 'Noto Nastaliq Urdu', serif; font-size: clamp(1.7rem, 3.8vw, 3rem); line-height: 2; }
+.sunset .btn { position: absolute; z-index: 1; inset-inline-start: max(24px, 50vw - 596px); bottom: 52px; }
+.sunset .sample-note { position: absolute; z-index: 1; inset-inline-start: max(24px, 50vw - 596px); top: 130px; margin: 0; max-width: calc(100% - 48px); font-size: 14px; }
+@media (max-width: 760px) {
+  section.sunset { height: 250vh; height: 250lvh; }
+  .sunset-view { height: 100vh; height: 100svh; }
+  .sunset-words { inset-inline: 18px; bottom: 154px; }
+  .sunset .btn { inset-inline: 18px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .sunset .sample-note { inset-inline-start: 18px; max-width: calc(100% - 36px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.sunset { height: auto; }
+  .sunset-view { position: static; display: grid; gap: 4px; height: auto; padding-bottom: 28px; }
+  .sunset-view::after { display: none; }
+  .sunset figure { position: relative; aspect-ratio: 16 / 9; min-height: 260px; width: 100%; overflow: hidden; }
+  .sunset figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(4, 20, 23, 0.82)); }
+  .sunset figure:not(:first-child) :is(img, .sunset-words) { opacity: 1; }
+  .sunset-words { bottom: 24px; }
+  .sunset .btn, .sunset .sample-note { position: relative; inset: auto; justify-self: start; margin: 20px 0 0; margin-inline-start: max(18px, 50vw - 596px); }
+}

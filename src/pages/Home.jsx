@@ -3,10 +3,10 @@ import { LISTINGS, PARTS, PRECINCTS, STEPS, faqs, lacs, statusOf } from '../cont
 import { t as say } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link, navigate } from '../router.jsx';
-import { Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, useSite } from '../ui.jsx';
+import { Announce, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, useSite } from '../ui.jsx';
 import { AbroadPrices } from '../overseas.jsx';
 import { SatelliteMap } from '../maps.jsx';
-import { FilterBar, matches } from './Properties.jsx';
+import { EMPTY_FILTER, FilterBar, matches } from './Properties.jsx';
 
 const SLIDES = [
   ['lake', 'Wake up to Mangla Lake', 'جہاں جھیل پہاڑوں سے ملتی ہے'],
@@ -38,6 +38,9 @@ function Hero() {
     const t = setInterval(() => !document.hidden && setN((v) => (v + 1) % SLIDES.length), 6500);
     return () => clearInterval(t);
   }, [n]);
+  const search = React.useRef(null);
+  // On phones the matches sit below the fold, so bring them up under the tabs
+  const showMatches = () => window.innerWidth < 760 && search.current.scrollIntoView();
   const { filter } = useSite();
   const count = LISTINGS.filter((l) => matches(l, filter)).length;
   return (
@@ -51,7 +54,7 @@ function Hero() {
             <h1>{SLIDES[n][1]}</h1>
             <Ur>{SLIDES[n][2]}</Ur>
           </div>
-          <p>Pakistan’s first lake view project, and land on the GT Road at land cost.{lowest() < Infinity && say(' From Rs {0}.', lacs(lowest()))}</p>
+          <p>Pakistan’s first lake view project, with 2.5 to 3 km of land on the GT Road.{lowest() < Infinity && say(' From Rs {0}.', lacs(lowest()))}</p>
           <div className="actions">
             <WaLink className="btn btn-wa" message="please share MGH prices."><Icon name="chat" size={18} /> Get prices</WaLink>
             <Link className="btn btn-glass" to="/properties">See properties</Link>
@@ -69,14 +72,57 @@ function Hero() {
           ))}
         </nav>
       </div>
-      <div className="hero-search">
-        <FilterBar>
+      <div className="hero-search" ref={search}>
+        <FilterBar onPick={showMatches}>
           <button type="button" className="btn" onClick={() => navigate('/properties')}>
             {count ? say(count === 1 ? 'Show 1 match' : 'Show {0} matches', count) : 'No exact match'}
           </button>
         </FilterBar>
       </div>
     </div>
+  );
+}
+
+// Plots that match the search in the hero, right under it
+function Matches() {
+  const { filter, setFilter } = useSite();
+  const shown = LISTINGS.filter((l) => matches(l, filter));
+  return (
+    <Section tone="sand" className="matches" title={filter.type === 'All' ? 'Plots and land on offer' : filter.type} more={['/properties', 'All properties']}>
+      {shown.length ? (
+        <Carousel key={Object.values(filter).join()} label="Plots and land">{shown.map((l) => <PlotCard key={l.id} l={l} />)}</Carousel>
+      ) : (
+        <div className="empty">
+          <p>Nothing listed matches all three. Try another size, or ask us directly.</p>
+          <button type="button" className="btn" onClick={() => setFilter(EMPTY_FILTER)}>Clear filters</button>
+        </div>
+      )}
+    </Section>
+  );
+}
+
+// The land between the two roads
+export function GtFront() {
+  return (
+    <Section tone="lake" className="split gt-front" id="gt-road">
+      <Reveal from="left">
+        <h2>A huge front on the GT Road</h2>
+        <p className="gt-km">2.5 to 3 km</p>
+        <p>After Lake View, this is the second strength of MGH. The land of Precincts 3 to 6 is one patch, with the GT Road at one end and the upcoming M-13 motorway at the other.</p>
+        <p>It is undeveloped today. We announce the exact location in February 2027.</p>
+        <div className="actions">
+          <Link className="btn" to="/prices">See land prices</Link>
+          <WaLink className="btn btn-wa" message="please tell me about the GT Road land at MGH.">Ask about GT Road land</WaLink>
+        </div>
+      </Reveal>
+      <Reveal from="right" className="roads">
+        <p className="road road-m13">M-13 motorway, upcoming</p>
+        <div className="road-land"><b>MGH GT Road land</b><span>Precincts 3, 4, 5 and 6</span></div>
+        <p className="road-km"><span>2.5 to 3 km</span></p>
+        <p className="road road-gt">GT Road</p>
+        <small>A sketch, not to scale.</small>
+      </Reveal>
+    </Section>
   );
 }
 
@@ -123,15 +169,15 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Matches />
       <Section title="One project, three parts" intro="MGH is not only on the lake. Know which part you are buying." ur="ایک منصوبہ، تین حصے">
         <Parts />
       </Section>
 
-      <Section tone="sand" title="Plots and land on offer" more={['/properties', 'All properties']}>
-        <Carousel label="Plots and land">{LISTINGS.slice(0, 8).map((l) => <PlotCard key={l.id} l={l} />)}</Carousel>
-      </Section>
+      <GtFront />
+      <Announce />
 
-      <Section tone="lake" title="Two by the lake, four on the GT Road" intro="Only Precincts 1 and 2 are on Mangla Lake, and they are sold out. Precincts 3 to 6 are undeveloped land on the GT Road." ur="دو جھیل پر، چار جی ٹی روڈ پر" more={['/precincts', 'See every precinct']}>
+      <Section title="Two by the lake, four on the GT Road" intro="Only Precincts 1 and 2 are on Mangla Lake, and they are sold out. Precincts 3 to 6 are undeveloped land on the GT Road." ur="دو جھیل پر، چار جی ٹی روڈ پر" more={['/precincts', 'See every precinct']}>
         <PrecinctTiles />
       </Section>
 
@@ -185,6 +231,7 @@ export function Home() {
         <SatelliteMap />
       </Section>
 
+      <Announce />
       <Section title="Living abroad?" intro="See land prices in your money, then book a video call." more={['/overseas', 'Buy from abroad']}>
         <AbroadPrices />
       </Section>

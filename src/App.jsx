@@ -3,7 +3,7 @@ import { Icon, Social } from './icons.jsx';
 import { LISTINGS, OFFICE, PAGES, PHONES, faqs, lac, metaFor, short } from './content.js';
 import { LANG, LANGS, RTL, inLang, t } from './i18n/index.js';
 import { Link, usePath } from './router.jsx';
-import { A, Img, Num, Phones, SiteContext, Ur, WaLink } from './ui.jsx';
+import { A, Announce, Img, Num, Phones, SiteContext, Ur, WaLink, useSite } from './ui.jsx';
 import { EMPTY_FILTER } from './pages/Properties.jsx';
 import { Home } from './pages/Home.jsx';
 import { Properties, Property } from './pages/Properties.jsx';
@@ -16,15 +16,21 @@ const ROUTES = {
   '/news': News, '/guide': Guide, '/overseas': Overseas, '/visit': Visit, '/about': About, '/contact': Contact,
 };
 
-const EXPLORE = [
-  ['/precincts', 'Precincts', 'villas'],
-  ['/commercial', 'Commercial', 'night'],
-  ['/lifestyle', 'Lifestyle', 'boats'],
-  ['/gallery', 'Gallery', 'sunset'],
-  ['/location', 'Location', 'entrance'],
-  ['/news', 'News', 'aerial'],
-  ['/overseas', 'Overseas buyers', 'cove'],
-  ['/visit', 'Book a visit', 'gate'],
+// The header menu: a page, or a name with the pages that drop down under it.
+// A third value picks a tab on the Properties page.
+const MENU = [
+  ['Home', '/'],
+  ['Properties', [
+    ['All properties', '/properties', 'All'],
+    ['Residential', '/properties', 'Residential'],
+    ['Commercial', '/commercial'],
+    ['Precincts', '/precincts'],
+    ['Zamindar file', '/properties', 'Zamindar file'],
+  ]],
+  ['Prices', [['Price list', '/prices'], ['Payment plan', '/prices#payment']]],
+  ['Explore', [['Lifestyle', '/lifestyle'], ['Gallery', '/gallery'], ['Location', '/location']]],
+  ['Buyer’s guide', [['Buying guide', '/guide'], ['Overseas buyers', '/overseas'], ['Book a visit', '/visit']]],
+  ['About us', [['About Ravi Estate', '/about'], ['News', '/news'], ['Contact', '/contact']]],
 ];
 
 // Language links, at the very top of every page
@@ -44,24 +50,25 @@ function TopStrip({ path }) {
 
 function Header() {
   const path = usePath();
+  const { filter, setFilter } = useSite();
   const [menu, setMenu] = React.useState(false);
-  const [explore, setExplore] = React.useState(false);
+  const [open, setOpen] = React.useState(''); // name of the open drop-down
   const [compact, setCompact] = React.useState(false);
   const ref = React.useRef(null);
 
   React.useEffect(() => {
     setMenu(false);
-    setExplore(false);
+    setOpen('');
   }, [path]);
   React.useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 40);
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
       setMenu(false);
-      setExplore(false);
+      setOpen('');
     };
     const onDown = (e) => {
-      if (!ref.current.contains(e.target)) setExplore(false);
+      if (!ref.current.contains(e.target)) setOpen('');
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -73,7 +80,23 @@ function Header() {
       window.removeEventListener('pointerdown', onDown);
     };
   }, []);
-  const hover = (v) => (e) => e.pointerType === 'mouse' && setExplore(v);
+  const hover = (name) => (e) => e.pointerType === 'mouse' && setOpen(name);
+  const here = (to, type) => path === to.split('#')[0] && !to.includes('#') && (!type || filter.type === type);
+  const pages = (list) =>
+    list.map(([name, to, type]) => (
+      <Link
+        key={name}
+        to={to}
+        aria-current={here(to, type) ? 'page' : undefined}
+        onClick={() => {
+          if (type) setFilter({ ...EMPTY_FILTER, type });
+          setOpen('');
+          setMenu(false);
+        }}
+      >
+        {name}
+      </Link>
+    ));
 
   return (
     <header ref={ref} className={`top ${compact ? 'compact' : ''}`}>
@@ -83,26 +106,23 @@ function Header() {
           <img src="/assets/ravi.png" alt="Ravi Estate" width={260} height={140} />
         </Link>
         <nav aria-label="Main" className="nav-desktop">
-          <Link to="/properties">Properties</Link>
-          <div className="explore" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-            <button type="button" aria-expanded={explore} onClick={(e) => setExplore((v) => (e.detail && window.matchMedia('(hover: hover)').matches ? true : !v))}>
-              Explore MGH <Icon name="chevron-down" size={16} />
-            </button>
-            {explore && (
-              <div className="mega">
-                {EXPLORE.map(([to, name, img]) => (
-                  <Link key={to} to={to} className="tile" onClick={() => setExplore(false)}>
-                    <Img name={img} alt="" />
-                    <span>{name}</span>
-                  </Link>
-                ))}
+          {MENU.map(([name, to]) =>
+            typeof to === 'string' ? (
+              <Link key={name} to={to}>{name}</Link>
+            ) : (
+              <div key={name} className="drop" onPointerEnter={hover(name)} onPointerLeave={hover('')}>
+                <button
+                  type="button"
+                  aria-expanded={open === name}
+                  data-here={to.some(([, p]) => p === path) || undefined}
+                  onClick={(e) => setOpen((v) => (e.detail && window.matchMedia('(hover: hover)').matches ? name : v === name ? '' : name))}
+                >
+                  {name} <Icon name="chevron-down" size={15} />
+                </button>
+                {open === name && <div className="drop-list">{pages(to)}</div>}
               </div>
-            )}
-          </div>
-          <Link to="/prices">Prices</Link>
-          <Link to="/guide">Buying guide</Link>
-          <Link to="/about">About us</Link>
-          <Link to="/contact">Contact</Link>
+            )
+          )}
         </nav>
         <a className="header-call" href={'tel:+92' + PHONES[0]}>
           <Icon name="phone" size={18} /> <Num n={PHONES[0]} />
@@ -113,11 +133,16 @@ function Header() {
       </div>
       {menu && (
         <nav aria-label="Mobile" className="nav-mobile">
-          {PAGES.map(([to, name], i) => (
-            <Link key={to} to={to} style={{ '--i': i }} onClick={() => setMenu(false)}>
-              {name} <Icon name="chevron-right" size={18} />
-            </Link>
-          ))}
+          {MENU.map(([name, to]) =>
+            typeof to === 'string' ? (
+              <Link key={name} to={to} onClick={() => setMenu(false)}>{name}</Link>
+            ) : (
+              <details key={name} name="menu">
+                <summary>{name} <Icon name="chevron-down" size={18} /></summary>
+                <div>{pages(to)}</div>
+              </details>
+            )
+          )}
         </nav>
       )}
     </header>
@@ -306,6 +331,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <TopStrip path={path} />
       <Header />
+      <Announce />
       <main id="main" tabIndex={-1} key={path}>
         <Page listing={listing} />
       </main>

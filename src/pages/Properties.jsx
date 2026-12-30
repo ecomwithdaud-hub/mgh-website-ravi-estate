@@ -1,5 +1,5 @@
 import React from 'react';
-import { BUDGETS, LISTINGS, SITE_ADDRESS, SIZES, STEPS, TYPES, full, short } from '../content.js';
+import { BUDGETS, LISTINGS, SITE_ADDRESS, SIZES, STEPS, TABS, full, short } from '../content.js';
 import { t } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link } from '../router.jsx';
@@ -8,18 +8,18 @@ import { Carousel, EnquiryForm, PageHero, Picture, PlotCard, Reveal, Section, Wa
 
 export const EMPTY_FILTER = { type: 'All', size: SIZES[0], budget: 0 };
 export const matches = (l, f) =>
-  (f.type === 'All' || l.type === f.type) &&
+  (f.type === 'All' || l.type === f.type || (f.type === 'Residential' && !['Commercial', 'Open land'].includes(l.type))) &&
   (f.size === SIZES[0] || l.size === f.size || l.sizes?.includes(f.size)) &&
   (!f.budget || (l.price && l.price <= f.budget));
 
-export function FilterBar({ children }) {
+export function FilterBar({ children, onPick }) {
   const { filter, setFilter } = useSite();
   const set = (k) => (v) => setFilter((f) => ({ ...f, [k]: k === 'budget' ? Number(v) : v }));
   return (
     <div className="search">
       <div className="search-tabs" role="group" aria-label="Property type">
-        {TYPES.map((type) => (
-          <button key={type} type="button" aria-pressed={filter.type === type} onClick={() => set('type')(type)}>{type}</button>
+        {TABS.map((type) => (
+          <button key={type} type="button" aria-pressed={filter.type === type} onClick={() => { set('type')(type); onPick?.(); }}>{type}</button>
         ))}
       </div>
       <div className="search-row">
@@ -36,7 +36,7 @@ export function Properties() {
   const shown = LISTINGS.filter((l) => matches(l, filter));
   return (
     <>
-      <PageHero title="Properties at MGH" ur="اپنا پلاٹ تلاش کریں" img="aerial" text="Land on the GT Road, resale plots at Lake View, and commercial. Tap the heart to build a shortlist, then send it to us in one message." />
+      <PageHero title="Properties at MGH" ur="اپنا پلاٹ تلاش کریں" img="aerial" text="Land on the GT Road, resale plots at Lake View, and commercial. Tap the bookmark to save the ones you like, then send them to us in one message." />
       <Section className="pull-up">
         <FilterBar>
           <p className="search-count" aria-live="polite"><b>{shown.length}</b> {shown.length === 1 ? 'match' : 'matches'}</p>

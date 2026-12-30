@@ -252,6 +252,25 @@ export function Clip({ src, poster, className = '' }) {
   );
 }
 
+// Moving line of news. It keeps moving on every device, slower where animations are switched off.
+const NEWS_LINE = [
+  'In February 2027 we announce the exact location of our GT Road land and precincts',
+  'The balloting announcement follows soon after',
+  '2.5 to 3 km of front on the GT Road',
+  'Transfer open files before the balloting',
+];
+export function Announce() {
+  return (
+    <Link to="/news" className="ticker announce" aria-label={NEWS_LINE[0]}>
+      <span aria-hidden="true">
+        {[0, 1, 2, 3].map((n) => (
+          <span key={n}>{NEWS_LINE.map((text) => <b key={text}>{text}</b>)}</span>
+        ))}
+      </span>
+    </Link>
+  );
+}
+
 export function PlotCard({ l, i = 0 }) {
   const { saved, toggleSaved } = useSite();
   const isSaved = saved.includes(l.id);
@@ -269,8 +288,8 @@ export function PlotCard({ l, i = 0 }) {
           aria-label={t(isSaved ? 'Remove from shortlist: {0}' : 'Add to shortlist: {0}', t(l.title))}
           onClick={() => toggleSaved(l.id)}
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M12 20.5C5 15.5 2.5 12 2.5 8.6 2.5 5.9 4.6 4 7 4c2 0 3.8 1 5 3 1.2-2 3-3 5-3 2.4 0 4.5 1.9 4.5 4.6 0 3.4-2.5 6.9-9.5 11.9z" />
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 3.5h12V21l-6-4.6L6 21z" />
           </svg>
         </button>
       </div>

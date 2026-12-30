@@ -4,9 +4,9 @@ import { t as say } from '../i18n/index.js';
 import { Icon, Social } from '../icons.jsx';
 import { Link } from '../router.jsx';
 import { Tools } from '../tools.jsx';
-import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, Num, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
+import { Announce, A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, Num, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
 import { PrecinctMap, SatelliteMap, mapsUrl } from '../maps.jsx';
-import { Parts, REELS } from './Home.jsx';
+import { GtFront, Parts, REELS } from './Home.jsx';
 
 const host = window.location.hostname;
 const SHOW_SAMPLES = host === 'localhost' || (host.endsWith('.vercel.app') && host !== new URL(SITE).hostname);
@@ -36,6 +36,14 @@ export function Prices() {
           ))}
         </div>
       </Section>
+      <Section tone="sand" id="payment" title="Payment plan" intro="For GT Road land and Zamindar files. The land has no instalments.">
+        <ol className="plan">
+          <li><h3>Now</h3><p>Pay the full land cost and get your file.</p></li>
+          <li><h3>February 2027</h3><p>We announce the location. The balloting announcement follows soon after.</p></li>
+          <li><h3>At possession</h3><p>Pay the development charges, once possession is announced.</p></li>
+        </ol>
+      </Section>
+      <Announce />
       <Section tone="lake" title="How each price works">
         <dl className="papers">
           <div><dt>Lake View plots</dt><dd>Precincts 1 and 2 are sold out, so each plot belongs to an owner. We agree the price with that owner, and check which instalments are paid and which remain.</dd></div>
@@ -55,6 +63,8 @@ export function Precincts() {
     <>
       <PageHero title="Six precincts" ur="دو جھیل پر، چار جی ٹی روڈ پر" img="villas" text="Only Precincts 1 and 2 are on Mangla Lake. Precincts 3 to 6 are on the GT Road." />
       <Section title="One project, three parts" intro="MGH is not only on the lake. Know which part you are buying."><Parts /></Section>
+      <GtFront />
+      <Announce />
       <Section tone="sand" title="Tap a precinct" intro="A sketch to help you choose. It does not show true positions or boundaries."><PrecinctMap /></Section>
       <Section title="What each one offers">
         <div className="precinct-cards">

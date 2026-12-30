@@ -278,7 +278,7 @@ export function PlotCard({ l, i = 0 }) {
         <Link to={'/properties/' + l.id} tabIndex={-1} aria-hidden="true">
           <Img name={l.img} alt="" loading="lazy" />
         </Link>
-        <span className={`pill ${l.type === 'Ready plots' ? 'pill-ready' : ''}`}>{l.note || l.type}</span>
+        <span className={`pill ${l.ready ? 'pill-ready' : ''}`}>{l.note || l.type}</span>
         <button
           type="button"
           className="save"
@@ -297,8 +297,9 @@ export function PlotCard({ l, i = 0 }) {
           <Link to={'/properties/' + l.id}>{l.title}</Link>
         </h3>
         <p className="plot-facts">
-          <span><Icon name="pin" size={15} /> Mangla Lake</span>
-          {l.size && <span><Icon name="grid" size={15} /> {l.size}</span>}
+          <span><Icon name="pin" size={15} /> {l.type === 'GT Road land' ? 'GT Road' : l.ready ? 'Lake View' : 'MGH Pakistan'}</span>
+          {(l.sizeText || l.size) && <span><Icon name="grid" size={15} /> {l.sizeText || l.size}</span>}
+          {l.pic && <span>{l.pic}</span>}
         </p>
         <div className="plot-actions">
           <Link className="mini" to={'/properties/' + l.id}>Details</Link>

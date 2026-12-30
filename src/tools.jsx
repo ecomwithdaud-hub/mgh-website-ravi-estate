@@ -1,6 +1,5 @@
 import React from 'react';
-import { LISTINGS, full, rs } from './content.js';
-import { t } from './i18n/index.js';
+import { LISTINGS, full } from './content.js';
 import { wa } from './ui.jsx';
 
 export function Select({ label, value, onChange, options }) {
@@ -18,36 +17,14 @@ export function Select({ label, value, onChange, options }) {
   );
 }
 
-function Range({ label, value, set, min, max, step, show }) {
-  return (
-    <label className="range">
-      <span>
-        {label} <b>{show(value)}</b>
-      </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => set(Number(e.target.value))}
-      />
-    </label>
-  );
-}
-
 export function Tools({ initial }) {
   const PRICED = LISTINGS.filter((l) => l.price);
   const [id, setId] = React.useState(initial || PRICED[0]?.id);
-  const [down, setDown] = React.useState(30);
-  const [months, setMonths] = React.useState(12);
   const [qty, setQty] = React.useState('5');
   const [unit, setUnit] = React.useState('marla');
   const [perMarla, setPerMarla] = React.useState('272.25');
   const item = PRICED.find((l) => l.id === id);
   if (!item) return null;
-  const first = (item.price * down) / 100;
-  const monthly = (item.price - first) / months;
   const marla = Math.max(0, Number(qty) || 0) * (unit === 'kanal' ? 20 : 1);
   const sqft = marla * Number(perMarla);
   const f = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -55,33 +32,21 @@ export function Tools({ initial }) {
   return (
     <div className="tools">
       <div className="tool">
-        <h3>Split the cost</h3>
-        <Select label="File" value={id} onChange={setId} options={PRICED.map((l) => [l.id, l.title])} />
-        <Range label="First payment" value={down} set={setDown} min={10} max={90} step={5} show={(v) => v + '%'} />
-        <Range label="Spread over" value={months} set={setMonths} min={3} max={36} step={3} show={(v) => t('{0} months', v)} />
+        <h3>What you pay</h3>
+        <Select label="Land" value={id} onChange={setId} options={PRICED.map((l) => [l.id, l.title])} />
         <div className="result" aria-live="polite">
           <span>
-            Pay first <b>{full(first)}</b>
+            Land cost, paid in full <b>{full(item.price)}</b>
           </span>
           <span>
-            Then each month <b>{full(monthly)}</b>
+            Development charges <b>Later</b>
           </span>
         </div>
         <p>
-          <small>
-            This only divides the land cost. It is not an offer. Ask whether instalments are
-            available, and on what terms.
-          </small>
+          <small>Development charges are paid when possession is announced. Ask us about the transfer fee and any other charges.</small>
         </p>
-        <a
-          className="btn"
-          target="_blank"
-          rel="noopener"
-          href={wa(
-            `are instalments available for ${item.title}? I was thinking of ${rs(first)} first, then about ${rs(monthly)} a month for ${months} months.`
-          )}
-        >
-          Ask about this plan
+        <a className="btn" target="_blank" rel="noopener" href={wa(`please share the full charges for ${item.title}.`)}>
+          Ask for full charges
         </a>
       </div>
       <div className="tool">

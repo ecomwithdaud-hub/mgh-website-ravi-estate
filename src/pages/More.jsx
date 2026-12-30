@@ -78,7 +78,7 @@ function VisitForm({ start = 'site' }) {
 export function Visit() {
   return (
     <>
-      <PageHero title="Book a visit" ur="خود آ کر دیکھیں" img="gate" position="50% 42%" text="Pick a day, and see the gate, the roads and the lake for yourself." />
+      <PageHero title="Book a visit" ur="خود آ کر دیکھیں" img="gate" position="50% 42%" text="Pick a day, and see Lake View and the GT Road land for yourself." />
       <Section className="split contact">
         <Reveal from="left"><VisitForm /></Reveal>
         <Reveal from="right">
@@ -95,13 +95,13 @@ export function Visit() {
           <Phones />
         </Reveal>
       </Section>
-      <Section tone="lake" title="See MGH from above"><SatelliteMap /></Section>
+      <Section tone="lake" title="See Lake View from above"><SatelliteMap /></Section>
     </>
   );
 }
 
 const ABROAD_STEPS = [
-  ['Choose', 'Pick a file or plot here and send it to us on WhatsApp.', 'villas'],
+  ['Choose', 'Pick a plot or land size here and send it to us on WhatsApp.', 'villas'],
   ['Look', 'Book a video call. Ask us to show you the site and the papers.', 'street'],
   ['Verify', 'Check the file or plot number with the MGH office before you pay.', 'gate'],
   ['Sign', 'Travel to sign, or give someone you trust a power of attorney attested at your Pakistani embassy or consulate.', 'sunset'],
@@ -116,7 +116,7 @@ const PAPERS = [
 export function Overseas() {
   return (
     <>
-      <PageHero title="Buy from abroad" ur="بیرونِ ملک پاکستانیوں کے لیے" img="cove" text="For Pakistanis in the UK, UAE, USA and everywhere else who want a place by the lake back home.">
+      <PageHero title="Buy from abroad" ur="بیرونِ ملک پاکستانیوں کے لیے" img="cove" text="For Pakistanis in the UK, UAE, USA and everywhere else who want a plot back home.">
         <WaLink className="btn btn-wa" message="I live abroad and I am interested in MGH."><Icon name="chat" size={18} /> WhatsApp us</WaLink>
         <Link className="btn btn-glass" to="/overseas#call">Book a video call</Link>
       </PageHero>

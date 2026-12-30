@@ -13,8 +13,8 @@ export const SITE_ADDRESS = '7 KM Mangla Gaddari Road, Mangla Cantt, Jhelum';
 export const MAP_PIN = '33.16856,73.64206';
 export const MAP_QUERY = 'MGH Pakistan, Mangla Gaddari Road, Mangla Cantt, Jhelum';
 
-export const TYPES = ['All', 'Plot files', 'Ready plots', 'Commercial', 'Planned homes', 'Open land'];
-export const SIZES = ['Any size', '4 Marla', '5 Marla', '8 Marla', '10 Marla', '1 Kanal'];
+export const TYPES = ['All', 'Lake View plots', 'GT Road land', 'Zamindar file', 'Commercial', 'Planned homes', 'Open land'];
+export const SIZES = ['Any size', '4 Marla', '5 Marla', '8 Marla', '10 Marla', '1 Kanal', '2 Kanal'];
 export const BUDGETS = [
   [0, 'Any budget'],
   [1000000, 'Up to 10 Lac'],
@@ -23,15 +23,36 @@ export const BUDGETS = [
 ];
 
 // price is land cost in rupees; leave it out to show "Ask for price"
+// points are the facts a buyer should know; pic says what the picture shows when it is not the land itself
+const GT_POINTS = [
+  'This land is not on the lake. It is Precincts 3 to 6, on the GT Road.',
+  'It covers Moza Bakrala and Moza Lehri, near Al-Qadir University and Mian Jee Hotel.',
+  'It is undeveloped today. Plot locations are expected in February 2027, and the balloting announcement a few days later.',
+  'Your paper is an affidavit file. It must be in your name before the balloting, because open files do not enter it.',
+  'You pay the full land cost with the file. After that only development charges remain, paid when possession is announced.',
+];
+const RESALE_POINTS = [
+  'Precincts 1 and 2 are sold out. You buy from an owner who is reselling, when a plot is available.',
+  'It is on the ground and ready for possession.',
+  'The price is agreed with that owner. We meet the owner and settle it for you.',
+  'Some plots still have instalments to pay. We check how many are paid and how many remain before you agree.',
+];
+const VISION = 'Artist’s impression. Today it is undeveloped land.';
 export const LISTINGS = [
-  { id: '5-marla-zamindar-file', title: '5 Marla Zamindar File', type: 'Plot files', size: '5 Marla', price: 850000, img: 'cove', about: 'The lowest priced way into MGH on our list.' },
-  { id: '5-marla-affidavit-file', title: '5 Marla Affidavit File', type: 'Plot files', size: '5 Marla', price: 950000, img: 'villas', about: 'A 5 Marla residential file on affidavit.' },
-  { id: '10-marla-affidavit-file', title: '10 Marla Affidavit File', type: 'Plot files', size: '10 Marla', price: 1750000, img: 'sunset', about: 'Balloting for 10 Marla is expected in February 2027.' },
-  { id: '1-kanal-affidavit-file', title: '1 Kanal Affidavit File', type: 'Plot files', size: '1 Kanal', price: 2760000, img: 'aerial', about: 'Balloting for 1 Kanal is expected in February 2027.' },
-  { id: 'residential-plot-precinct-1', title: 'Residential plot, Precinct 1', type: 'Ready plots', img: 'street', note: 'Plots ready', about: 'Precinct 1 has residential plots ready. Confirm the exact plot number on site.' },
-  { id: 'commercial-plot-4-marla', title: 'Commercial plot, 4 Marla', type: 'Commercial', size: '4 Marla', img: 'mallview', about: 'Space for retail, dining and offices. Precinct 1 has ready commercial plots.' },
-  { id: 'commercial-plot-8-marla', title: 'Commercial plot, 8 Marla', type: 'Commercial', size: '8 Marla', img: 'night', about: 'Space for retail, dining and offices. Precinct 1 has ready commercial plots.' },
-  { id: 'commercial-plot-1-kanal', title: 'Commercial plot, 1 Kanal', type: 'Commercial', size: '1 Kanal', img: 'boats', about: 'Space for retail, dining and offices. Precinct 1 has ready commercial plots.' },
+  { id: '5-marla-gt-road', title: '5 Marla, GT Road', type: 'GT Road land', size: '5 Marla', price: 950000, img: 'p4b', pic: VISION, about: '5 Marla of undeveloped land at land cost.', points: GT_POINTS },
+  { id: '10-marla-gt-road', title: '10 Marla, GT Road', type: 'GT Road land', size: '10 Marla', price: 1750000, img: 'p4a', pic: VISION, about: '10 Marla of undeveloped land at land cost.', points: GT_POINTS },
+  { id: '1-kanal-gt-road', title: '1 Kanal, GT Road', type: 'GT Road land', size: '1 Kanal', price: 2760000, img: 'p5a', pic: VISION, about: '1 Kanal of undeveloped land at land cost.', points: GT_POINTS },
+  { id: '5-marla-zamindar-file', title: '5 Marla Zamindar file', type: 'Zamindar file', size: '5 Marla', price: 850000, img: 'aerial', about: 'The lowest price on our list. It can be adjusted in any MGH property, under a quota.', points: [
+    'These files were issued in 2023 to landowners who sold their land to MGH.',
+    'A file can be adjusted at Lake View, on the GT Road land or in commercial.',
+    'There is a 10% quota: of every 100 plots given, 10 are for Zamindar files. This is written on the file paper.',
+    'Serene Farms also accepts these files, merged towards a farmhouse.',
+    'Ask us which plots it can be adjusted against today, before you pay.',
+  ] },
+  { id: 'commercial-plot-4-marla', title: 'Commercial plot, 4 Marla', type: 'Commercial', size: '4 Marla', img: 'mallview', pic: 'Artist’s impression', ready: true, note: 'Resale only', about: 'Some commercial plots are available in Precinct 2 at Lake View. Bring your own builder, open a franchise or run your own business.', points: RESALE_POINTS },
+  { id: 'commercial-plot-8-marla', title: 'Commercial plot, 8 Marla', type: 'Commercial', size: '8 Marla', img: 'night', pic: 'Artist’s impression', ready: true, note: 'Resale only', about: 'Some commercial plots are available in Precinct 2 at Lake View. Bring your own builder, open a franchise or run your own business.', points: RESALE_POINTS },
+  { id: 'residential-plot-precinct-1', title: 'Residential plot, Precinct 1', type: 'Lake View plots', sizes: ['2 Kanal'], sizeText: '2 to 8 Kanal, and 13 Kanal', img: 'street', ready: true, note: 'Resale only', about: 'Sold out. Large plots at Lake View sometimes come up for resale, among villas that are already built.', points: RESALE_POINTS },
+  { id: 'residential-plot-precinct-2', title: 'Residential plot, Precinct 2', type: 'Lake View plots', sizes: ['5 Marla', '10 Marla', '1 Kanal', '2 Kanal'], sizeText: '5 Marla to 2 Kanal', img: 'p2', pic: 'Artist’s impression', ready: true, note: 'Resale only', about: 'Sold out. Plots at Lake View sometimes come up for resale, in 5 Marla, 10 Marla, 1 Kanal and 2 Kanal.', points: RESALE_POINTS },
   { id: 'luxury-apartments', title: 'Luxury apartments', type: 'Planned homes', img: 'apt', note: 'Planned', about: 'Modern amenities and wide views.' },
   { id: 'mgh-farmhouses', title: 'MGH farmhouses', type: 'Planned homes', img: 'farm', note: 'Planned', about: 'Quiet settings for rest, among green landscapes.' },
   { id: 'open-land', title: 'Open land for societies', type: 'Open land', img: 'hillside', about: 'Open land is available, including land for societies.' },
@@ -39,12 +60,20 @@ export const LISTINGS = [
 
 // pic says what the picture shows, when it is not a photo of the precinct itself
 export const PRECINCTS = [
-  { n: 1, title: 'Precinct 1', line: 'Serene, peaceful living with a touch of luxury.', ready: true, img: 'street' },
-  { n: 2, title: 'Precinct 2', line: 'Nature and luxury, with views of Mangla Lake.', img: 'p2', pic: 'Artist’s impression' },
-  { n: 3, title: 'Precinct 3', line: 'Planned smart homes with AI and remote-control features.', img: 'cove', pic: 'Lake view, precinct picture to come' },
-  { n: 4, title: 'Precinct 4', line: 'A planned collection of luxury villas and modern houses.', img: 'p4a', pic: 'Artist’s impression' },
-  { n: 5, title: 'Precinct 5', line: 'Planned designer farmhouses with dense plantation around them.', img: 'p5b', pic: 'Artist’s impression' },
-  { n: 6, title: 'Precinct 6', line: 'Planned international-style luxury resort.', img: 'p6a', pic: 'Artist’s impression' },
+  { n: 1, title: 'Precinct 1', area: 'Lake View', line: 'Built villas and large plots, from 2 to 8 Kanal and 13 Kanal. There is no commercial here.', ready: true, img: 'street' },
+  { n: 2, title: 'Precinct 2', area: 'Lake View', line: 'Residential plots from 5 Marla to 2 Kanal, and some commercial plots of 4 and 8 Marla.', ready: true, img: 'p2', pic: 'Artist’s impression' },
+  { n: 3, title: 'Precinct 3', area: 'GT Road', line: 'Undeveloped land today. Smart homes are planned.', img: 'p4b', pic: 'Artist’s impression' },
+  { n: 4, title: 'Precinct 4', area: 'GT Road', line: 'Undeveloped land today. Villas and modern houses are planned.', img: 'p4a', pic: 'Artist’s impression' },
+  { n: 5, title: 'Precinct 5', area: 'GT Road', line: 'Undeveloped land today. Designer farmhouses are planned.', img: 'p5b', pic: 'Artist’s impression' },
+  { n: 6, title: 'Precinct 6', area: 'GT Road', line: 'Undeveloped land today. A luxury resort is planned.', img: 'p6a', pic: 'Artist’s impression' },
+];
+export const statusOf = (p) => (p.ready ? 'Sold out, resale only' : 'Undeveloped land');
+
+// The three parts of the project: name, short line, facts, picture, page, button
+export const PARTS = [
+  ['Lake View', 'Precincts 1 and 2, on Mangla Lake.', ['Pakistan’s first lake view project', 'Sold out, with some plots on resale', 'Some commercial in Precinct 2, none in Precinct 1', 'On the ground, ready for possession'], 'villas', '/properties/residential-plot-precinct-2', 'Ask about resale'],
+  ['GT Road', 'Precincts 3, 4, 5 and 6, on the GT Road.', ['5 Marla, 10 Marla and 1 Kanal', 'Undeveloped land, sold at land cost. The picture is an artist’s impression', 'Covers Moza Bakrala and Moza Lehri', 'Plot locations expected in February 2027'], 'p4b', '/prices', 'See land prices'],
+  ['Zamindar file', 'A 5 Marla file for any part of MGH.', ['Issued to landowners who sold their land to MGH', 'Can be adjusted at Lake View, GT Road or commercial', 'Works under a 10% quota', 'The lowest price on our list'], 'aerial', '/properties/5-marla-zamindar-file', 'See the Zamindar file'],
 ];
 
 export const FACILITIES = [
@@ -54,7 +83,7 @@ export const FACILITIES = [
 ];
 
 export const STEPS = [
-  ['Choose', 'Pick a file or plot here and send it to us on WhatsApp.', 'villas'],
+  ['Choose', 'Pick a plot or land size here and send it to us on WhatsApp.', 'villas'],
   ['Visit', 'See the site at Mangla and the exact plot, if it is ready.', 'gate'],
   ['Verify', 'Check the file or plot number with the MGH office.', 'street'],
   ['Transfer', 'Get price, charges and terms in writing, then pay and transfer.', 'sunset'],
@@ -62,18 +91,22 @@ export const STEPS = [
 
 // Any of these can be hidden from the /admin page
 const pricesAnswer = () => {
-  const found = ['5-marla-zamindar-file', '10-marla-affidavit-file', '1-kanal-affidavit-file'].map((id) => LISTINGS.find((l) => l.id === id)?.price);
+  const found = ['5-marla-zamindar-file', '5-marla-gt-road', '10-marla-gt-road', '1-kanal-gt-road'].map((id) => LISTINGS.find((l) => l.id === id)?.price);
   return found.every(Boolean)
-    ? t('5 Marla files start at {0}, 10 Marla is {1} and 1 Kanal is {2}. This is land cost only. Ask about development, transfer and other charges.', ...found.map(full))
+    ? t('A 5 Marla Zamindar file is {0}. GT Road land is {1} for 5 Marla, {2} for 10 Marla and {3} for 1 Kanal. Development charges are separate. Lake View prices are agreed with each owner.', ...found.map(full))
     : 'The Prices page shows the current land cost. Ask about development, transfer and other charges.';
 };
 export const faqs = () => [
-  ['Which plots are ready?', 'Residential and commercial plots in Precinct 1. Confirm the exact plot number on site. Precincts 2 to 6 are under development.'],
-  ['What files are available?', 'Zamindar file in 5 Marla. Affidavit files in 5 Marla, 10 Marla and 1 Kanal.'],
+  ['Is all of MGH on the lake?', 'No. Only Precincts 1 and 2 are on Mangla Lake. Precincts 3 to 6 are on the GT Road.'],
+  ['Can I still buy at Lake View?', 'Precincts 1 and 2 are sold out. Some plots come up for resale, and Precinct 2 has some commercial available. There is no commercial in Precinct 1.'],
+  ['What is GT Road land?', 'Precincts 3 to 6. It is undeveloped land, sold at land cost in 5 Marla, 10 Marla and 1 Kanal. Your paper is an affidavit file, and the plot location is given later.'],
   ['What are the prices?', pricesAnswer()],
-  ['What should I check before paying?', 'Verify the file or plot with the MGH office, and get price, charges and transfer terms in writing before paying.'],
-  ['Where is MGH?', t(SITE_ADDRESS) + t('. ') + t('It is about 100 km from Islamabad and 200 km from Lahore.')],
-  ['When is the balloting?', 'Balloting and location for 10 Marla and 1 Kanal are expected to be revealed in February 2027.'],
+  ['What should I check before paying?', 'Check the file or plot with the MGH office. Ask to see the land papers. Get price, charges and transfer terms in writing.'],
+  ['When is the balloting?', 'GT Road plot locations are expected in February 2027, and the balloting announcement a few days later. These dates can change.'],
+  ['What is an open file?', 'A file that is not yet transferred into the buyer’s name. Open files do not enter the balloting. A file can be transferred up to the day before it, so do it early.'],
+  ['What is a Zamindar file?', 'A 5 Marla file issued in 2023 to landowners who sold their land to MGH. It can be adjusted in any MGH property, including commercial, under a 10% quota: of every 100 plots given, 10 are for these files.'],
+  ['When do I pay development charges?', 'On GT Road land they are separate from the land cost, and are paid when possession is announced.'],
+  ['Where is MGH?', t('Lake View is at {0}. The GT Road land covers Moza Bakrala and Moza Lehri, near Al-Qadir University and Mian Jee Hotel.', t(SITE_ADDRESS))],
 ];
 
 // News posts from the /admin page: { title, text, date }
@@ -117,7 +150,7 @@ export const REVIEWS = [
   ['Client name', 'City', 'A third review goes here, for example about the file transfer.'],
 ];
 export const TRUST_STATS = [['00', 'years in business'], ['00', 'families served'], ['00', 'files transferred']];
-export const DOCUMENTS = ['Approval or NOC', 'Dealer authorisation from MGH', 'Office registration'];
+export const DOCUMENTS = ['Approval letter', 'Dealer authorisation from MGH', 'Office registration'];
 
 // Rupees per unit of money. These are used until the day's rates load (see useRates in overseas.jsx).
 export const RATES = { date: '2026-12-29', gbp: 353.02, aed: 75.26, usd: 276.39, sar: 73.7, eur: 294.79 };
@@ -134,18 +167,18 @@ export const short = (n) => ({ en: 'Rs ', ur: '', ar: '' })[LANG] + lacs(n) + { 
 
 // path, menu name, page title, description, share picture
 export const PAGES = [
-  ['/', 'Home', 'MGH Pakistan, Mangla Lake | Ravi Estate', 'Plots, files and commercial property at MGH Pakistan, Mangla Lake. 5 Marla from Rs 850,000 land cost.', 'cover.jpg'],
-  ['/properties', 'Properties', 'Plots and files at MGH Pakistan | Ravi Estate', 'Search 5 Marla, 10 Marla and 1 Kanal files, ready plots and commercial plots at MGH Pakistan.'],
-  ['/prices', 'Prices', 'MGH file prices and land calculator | Ravi Estate', 'Land cost for every MGH file, with a cost calculator and a marla to square feet converter.'],
-  ['/precincts', 'Precincts', 'The six precincts of MGH Pakistan | Ravi Estate', 'Precinct 1 has plots ready. See what is planned for Precincts 2 to 6 beside Mangla Lake.'],
-  ['/commercial', 'Commercial', 'Commercial plots at MGH Pakistan | Ravi Estate', 'Commercial plots in 4 Marla, 8 Marla and 1 Kanal, with ready plots in Precinct 1.'],
+  ['/', 'Home', 'MGH Pakistan, Mangla Lake and GT Road | Ravi Estate', 'Pakistan’s first lake view project, with land on the GT Road at land cost. 5 Marla from Rs 850,000.', 'cover.jpg'],
+  ['/properties', 'Properties', 'Plots and land at MGH Pakistan | Ravi Estate', 'Search resale plots at Lake View, 5 Marla, 10 Marla and 1 Kanal land on the GT Road, and commercial plots.'],
+  ['/prices', 'Prices', 'MGH land prices and calculator | Ravi Estate', 'Land cost for GT Road land and Zamindar files, how resale prices work, and a marla to square feet converter.'],
+  ['/precincts', 'Precincts', 'The six precincts of MGH Pakistan | Ravi Estate', 'Precincts 1 and 2 are on Mangla Lake and sold out. Precincts 3 to 6 are undeveloped land on the GT Road.'],
+  ['/commercial', 'Commercial', 'Commercial plots at MGH Pakistan | Ravi Estate', 'Resale commercial plots of 4 Marla and 8 Marla in Precinct 2, ready for possession.'],
   ['/lifestyle', 'Lifestyle', 'Life beside Mangla Lake | Ravi Estate', 'Boating, golf, horse riding, schools and planned homes at MGH Pakistan.'],
-  ['/gallery', 'Gallery', 'MGH Pakistan pictures and video | Ravi Estate', 'Pictures and video of MGH Pakistan at Mangla Lake.'],
-  ['/location', 'Location', 'Where is MGH Pakistan? | Ravi Estate', 'Mangla Gaddari Road, Mangla Cantt, Jhelum. About 100 km from Islamabad and 200 km from Lahore.'],
-  ['/news', 'News', 'February 2027 balloting | Ravi Estate', 'Balloting and location for 10 Marla and 1 Kanal are expected in February 2027.'],
-  ['/guide', 'Buying guide', 'How to buy at MGH Pakistan | Ravi Estate', 'Four steps to buy a file or plot at MGH, and what to check before you pay.'],
-  ['/overseas', 'Overseas buyers', 'Buy at MGH Pakistan from abroad | Ravi Estate', 'MGH file prices in pounds, dirhams and dollars, a video call, and the steps to buy from the UK, UAE or USA.'],
-  ['/visit', 'Book a visit', 'Book a site visit at MGH Pakistan | Ravi Estate', 'Pick a day and time to see MGH Pakistan at Mangla Lake, or book a video call.'],
+  ['/gallery', 'Gallery', 'MGH Pakistan pictures and video | Ravi Estate', 'Pictures and video of MGH Pakistan.'],
+  ['/location', 'Location', 'Where is MGH Pakistan? | Ravi Estate', 'Lake View is on Mangla Lake. The GT Road land covers Moza Bakrala and Moza Lehri.'],
+  ['/news', 'News', 'February 2027 balloting | Ravi Estate', 'GT Road plot locations are expected in February 2027, and the balloting announcement a few days later.'],
+  ['/guide', 'Buying guide', 'How to buy at MGH Pakistan | Ravi Estate', 'Four steps to buy at MGH, and what to check before you pay.'],
+  ['/overseas', 'Overseas buyers', 'Buy at MGH Pakistan from abroad | Ravi Estate', 'MGH land prices in pounds, dirhams and dollars, a video call, and the steps to buy from the UK, UAE or USA.'],
+  ['/visit', 'Book a visit', 'Book a site visit at MGH Pakistan | Ravi Estate', 'Pick a day and time to see Lake View and the GT Road land, or book a video call.'],
   ['/about', 'About us', 'About Ravi Estate', 'Ravi Estate deals in all kinds of properties from DHA Phase 8, Lahore.'],
   ['/contact', 'Contact', 'Contact Ravi Estate', 'Call or WhatsApp 0300-4154156, or visit us at 98-D, DHA Phase 8, Broadway Commercial, Lahore.'],
 ];
@@ -157,7 +190,7 @@ export function metaFor(path, lang = LANG) {
   const l = LISTINGS.find((x) => path === '/properties/' + x.id);
   if (l)
     return {
-      title: `${tr(l.title)} | ${tr('MGH Pakistan, Mangla Lake | Ravi Estate')}`,
+      title: `${tr(l.title)} | ${tr('MGH Pakistan | Ravi Estate')}`,
       description: `${l.price ? translate(lang, 'Rs {0} land cost.', l.price.toLocaleString('en-US')) + ' ' : ''}${tr(l.about)}`,
       image: 'cover.jpg',
     };

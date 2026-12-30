@@ -1,5 +1,5 @@
 import React from 'react';
-import { LISTINGS, PRECINCTS, STEPS, faqs, lacs } from '../content.js';
+import { LISTINGS, PARTS, PRECINCTS, STEPS, faqs, lacs, statusOf } from '../content.js';
 import { t as say } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link, navigate } from '../router.jsx';
@@ -16,7 +16,7 @@ const SLIDES = [
 ];
 
 const HEX = [
-  ['/properties', 'Plots and files', 'grid'],
+  ['/properties', 'Plots and land', 'grid'],
   ['/commercial', 'Commercial', 'bag'],
   ['/lifestyle', 'Lifestyle', 'wave'],
   ['/location', 'Location', 'pin'],
@@ -53,7 +53,7 @@ function Hero() {
             <h1>{SLIDES[n][1]}</h1>
             <Ur>{SLIDES[n][2]}</Ur>
           </div>
-          <p>Residential and commercial property at MGH Pakistan. Plots ready in Precinct 1. {lowest() < Infinity && say(' Files from Rs {0}.', lacs(lowest()))}</p>
+          <p>Pakistan’s first lake view project, and land on the GT Road at land cost.{lowest() < Infinity && say(' From Rs {0}.', lacs(lowest()))}</p>
           <div className="actions">
             <WaLink className="btn btn-wa" message="please share MGH prices."><Icon name="chat" size={18} /> Get prices</WaLink>
             <Link className="btn btn-glass" to="/properties">See properties</Link>
@@ -83,11 +83,23 @@ function Hero() {
   );
 }
 
-const PATHS = [
-  ['Build a home', 'Residential plots, ready in Precinct 1.', 'villas', '/properties/residential-plot-precinct-1', 'See ready plots'],
-  ['Buy a file', '5 Marla, 10 Marla and 1 Kanal files.', 'cove', '/prices', 'See file prices'],
-  ['Open a business', '4 Marla, 8 Marla and 1 Kanal commercial.', 'night', '/commercial', 'See commercial'],
-];
+export function Parts() {
+  return (
+    <div className="paths">
+      {PARTS.map(([name, line, facts, img, to, go], i) => (
+        <Reveal key={name} delay={i}>
+          <Link to={to} className="path">
+            <span className="arch"><Img name={img} alt="" loading="lazy" /></span>
+            <h3>{name}</h3>
+            <p>{line}</p>
+            <ul>{facts.map((f) => <li key={f}>{f}</li>)}</ul>
+            <span className="more">{go} <Icon name="arrow" size={18} /></span>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
 
 export const REELS = [
   ['hero-mobile', 'clip-lake', 'The lake'],
@@ -102,7 +114,7 @@ export function PrecinctTiles() {
         <Reveal key={p.n} delay={i % 3} from="zoom">
           <Link to="/precincts" className="tile">
             <Img name={p.img} alt="" loading="lazy" />
-            <span><b>{p.title}</b>{p.ready ? 'Plots ready' : 'Under development'}</span>
+            <span><b>{p.title}</b>{say(p.area)}. {say(statusOf(p))}</span>
           </Link>
         </Reveal>
       ))}
@@ -114,26 +126,15 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Section title="What brings you to Mangla?" ur="آپ کیا تلاش کر رہے ہیں؟">
-        <div className="paths">
-          {PATHS.map(([t, d, img, to, go], i) => (
-            <Reveal key={t} delay={i}>
-              <Link to={to} className="path">
-                <span className="arch"><Img name={img} alt="" loading="lazy" /></span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-                <span className="more">{go} <Icon name="arrow" size={18} /></span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+      <Section title="One project, three parts" intro="MGH is not only on the lake. Know which part you are buying." ur="ایک منصوبہ، تین حصے">
+        <Parts />
       </Section>
 
-      <Section tone="sand" title="Plots and files on offer" more={['/properties', 'All properties']}>
-        <Carousel label="Plots and files">{LISTINGS.slice(0, 8).map((l) => <PlotCard key={l.id} l={l} />)}</Carousel>
+      <Section tone="sand" title="Plots and land on offer" more={['/properties', 'All properties']}>
+        <Carousel label="Plots and land">{LISTINGS.slice(0, 8).map((l) => <PlotCard key={l.id} l={l} />)}</Carousel>
       </Section>
 
-      <Section tone="lake" title="Six precincts, one lake" intro="Precinct 1 has plots ready. The rest is under development." ur="ایک جھیل، چھ علاقے" more={['/precincts', 'See every precinct']}>
+      <Section tone="lake" title="Two by the lake, four on the GT Road" intro="Only Precincts 1 and 2 are on Mangla Lake, and they are sold out. Precincts 3 to 6 are undeveloped land on the GT Road." ur="دو جھیل پر، چار جی ٹی روڈ پر" more={['/precincts', 'See every precinct']}>
         <PrecinctTiles />
       </Section>
 
@@ -163,11 +164,11 @@ export function Home() {
         <Reveal from="left">
           <h2>February 2027</h2>
           <Ur>قرعہ اندازی فروری 2027 میں متوقع ہے</Ur>
-          <p>Balloting and location for 10 Marla and 1 Kanal are expected to be revealed.</p>
+          <p>GT Road plot locations are expected, with the balloting announcement a few days later. Open files must be transferred first.</p>
           <Countdown />
-          <WaLink message="please update me about the 10 Marla and 1 Kanal balloting.">Tell me when it is announced</WaLink>
+          <WaLink message="please update me about the GT Road balloting.">Tell me when it is announced</WaLink>
         </Reveal>
-        <Reveal from="right" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" /></Reveal>
+        <Reveal from="right" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 5 Marla, 10 Marla and 1 Kanal, February 2027" /></Reveal>
       </Section>
 
       <Section className="split">
@@ -183,11 +184,11 @@ export function Home() {
         </Reveal>
       </Section>
 
-      <Section tone="lake" title="See MGH from above" intro="Live satellite view. Zoom in to follow the roads and the shoreline." more={['/location', 'How to reach us']}>
+      <Section tone="lake" title="See Lake View from above" intro="Precincts 1 and 2 on Mangla Lake. Zoom in to follow the roads and the shoreline." more={['/location', 'How to reach us']}>
         <SatelliteMap />
       </Section>
 
-      <Section title="Living abroad?" intro="See file prices in your money, then book a video call." more={['/overseas', 'Buy from abroad']}>
+      <Section title="Living abroad?" intro="See land prices in your money, then book a video call." more={['/overseas', 'Buy from abroad']}>
         <AbroadPrices />
       </Section>
 

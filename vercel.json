@@ -1,0 +1,64 @@
+{
+  "redirects": [
+    {
+      "source": "/properties/5-marla-affidavit-file",
+      "destination": "/properties/5-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ur/properties/5-marla-affidavit-file",
+      "destination": "/ur/properties/5-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ar/properties/5-marla-affidavit-file",
+      "destination": "/ar/properties/5-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/properties/10-marla-affidavit-file",
+      "destination": "/properties/10-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ur/properties/10-marla-affidavit-file",
+      "destination": "/ur/properties/10-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ar/properties/10-marla-affidavit-file",
+      "destination": "/ar/properties/10-marla-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/properties/1-kanal-affidavit-file",
+      "destination": "/properties/1-kanal-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ur/properties/1-kanal-affidavit-file",
+      "destination": "/ur/properties/1-kanal-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/ar/properties/1-kanal-affidavit-file",
+      "destination": "/ar/properties/1-kanal-gt-road",
+      "permanent": false
+    },
+    {
+      "source": "/properties/commercial-plot-1-kanal",
+      "destination": "/commercial",
+      "permanent": false
+    },
+    {
+      "source": "/ur/properties/commercial-plot-1-kanal",
+      "destination": "/ur/commercial",
+      "permanent": false
+    },
+    {
+      "source": "/ar/properties/commercial-plot-1-kanal",
+      "destination": "/ar/commercial",
+      "permanent": false
+    }
+  ]
+}

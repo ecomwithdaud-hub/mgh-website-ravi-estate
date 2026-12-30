@@ -61,7 +61,7 @@ function Listing({ l, set }) {
       <label className="field"><span>Name</span><input value={l.title} onChange={on('title')} maxLength={80} /></label>
       <div className="field-pair">
         <label className="field"><span>Price in rupees (empty shows “Ask for price”)</span><input type="number" min="0" step="1" inputMode="numeric" value={l.price ?? ''} onChange={on('price')} /></label>
-        <label className="field"><span>Status (optional)</span><input value={l.note ?? ''} onChange={on('note')} maxLength={30} placeholder="Plots ready, Sold, Planned" /></label>
+        <label className="field"><span>Status (optional)</span><input value={l.note ?? ''} onChange={on('note')} maxLength={30} placeholder="Ready for possession, Sold, Planned" /></label>
       </div>
       <div className="field-pair">
         <label className="field"><span>Type</span><select value={l.type} onChange={on('type')}>{TYPES.slice(1).map((x) => <option key={x}>{x}</option>)}</select></label>
@@ -147,7 +147,7 @@ function Editor({ session, signOut }) {
       <h2>Prices and plots</h2>
       <p>Tap a property to change it. New names and descriptions show in the words you type, in every language.</p>
       {listings.map((l, i) => <Listing key={l.id || 'new' + i} l={l} set={(v) => setListing(i, v)} />)}
-      <button type="button" className="btn btn-line" onClick={() => { setListings((x) => [...x, { title: '', type: 'Ready plots', img: 'street', about: '' }]); setDirty(true); }}>Add a property</button>
+      <button type="button" className="btn btn-line" onClick={() => { setListings((x) => [...x, { title: '', type: 'Lake View plots', img: 'street', about: '' }]); setDirty(true); }}>Add a property</button>
       <h2>News</h2>
       {news.map((n, i) => (
         <div className="tool admin-item" key={i}>

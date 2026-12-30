@@ -1,12 +1,12 @@
 import React from 'react';
-import { DOCUMENTS, FACILITIES, GALLERY, LISTINGS, NEWS, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, faqs, full, lacs } from '../content.js';
+import { DOCUMENTS, FACILITIES, GALLERY, LISTINGS, NEWS, OFFICE, PRECINCTS, REVIEWS, SITE, SITE_ADDRESS, STEPS, TEAM, TRUST_STATS, faqs, full, lacs, statusOf } from '../content.js';
 import { t as say } from '../i18n/index.js';
 import { Icon, Social } from '../icons.jsx';
 import { Link } from '../router.jsx';
 import { Tools } from '../tools.jsx';
 import { A, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, FlipCard, Img, Num, PageHero, Phones, Picture, PlotCard, Reveal, Section, WaLink, useSite } from '../ui.jsx';
 import { PrecinctMap, SatelliteMap, mapsUrl } from '../maps.jsx';
-import { REELS } from './Home.jsx';
+import { Parts, REELS } from './Home.jsx';
 
 const host = window.location.hostname;
 const SHOW_SAMPLES = host === 'localhost' || (host.endsWith('.vercel.app') && host !== new URL(SITE).hostname);
@@ -16,10 +16,10 @@ const ofType = (t) => LISTINGS.filter((l) => l.type === t);
 export function Prices() {
   return (
     <>
-      <PageHero title="Prices" ur="قیمتیں" img="sunset" text="Land cost for every file we list. Development, transfer and other charges are separate." />
+      <PageHero title="Prices" ur="قیمتیں" img="sunset" text="Land cost for GT Road land and Zamindar files. Development, transfer and other charges are separate." />
       <Section>
         <div className="price-board">
-          {ofType('Plot files').map((l, i) => (
+          {LISTINGS.filter((l) => l.price).map((l, i) => (
             <Reveal key={l.id} delay={i}>
               <FlipCard
                 label={l.title}
@@ -35,8 +35,15 @@ export function Prices() {
             </Reveal>
           ))}
         </div>
-        <p>Ready plots, commercial plots and open land are priced on request.</p>
-        <WaLink className="btn btn-wa" message="please share prices for ready and commercial plots at MGH.">Ask for other prices</WaLink>
+      </Section>
+      <Section tone="lake" title="How each price works">
+        <dl className="papers">
+          <div><dt>Lake View plots</dt><dd>Precincts 1 and 2 are sold out, so each plot belongs to an owner. We agree the price with that owner, and check which instalments are paid and which remain.</dd></div>
+          <div><dt>GT Road land</dt><dd>You pay the full land cost with the affidavit file. Development charges are separate and are paid when possession is announced.</dd></div>
+          <div><dt>Zamindar file</dt><dd>A 5 Marla file that can be adjusted in any MGH property, under a 10% quota.</dd></div>
+          <div><dt>Commercial</dt><dd>Resale plots in Precinct 2, priced by each owner.</dd></div>
+        </dl>
+        <WaLink className="btn btn-wa" message="please share today's resale prices for Lake View and commercial plots at MGH.">Ask for resale prices</WaLink>
       </Section>
       <Section tone="sand" title="Work out the numbers"><Tools /></Section>
     </>
@@ -46,9 +53,10 @@ export function Prices() {
 export function Precincts() {
   return (
     <>
-      <PageHero title="Six precincts" ur="ایک جھیل، چھ علاقے" img="villas" text="Precinct 1 has residential and commercial plots ready. Precincts 2 to 6 are under development." />
-      <Section title="Tap a precinct" intro="A sketch to help you choose. It does not show true positions or boundaries."><PrecinctMap /></Section>
-      <Section tone="sand" title="What each one offers">
+      <PageHero title="Six precincts" ur="دو جھیل پر، چار جی ٹی روڈ پر" img="villas" text="Only Precincts 1 and 2 are on Mangla Lake. Precincts 3 to 6 are on the GT Road." />
+      <Section title="One project, three parts" intro="MGH is not only on the lake. Know which part you are buying."><Parts /></Section>
+      <Section tone="sand" title="Tap a precinct" intro="A sketch to help you choose. It does not show true positions or boundaries."><PrecinctMap /></Section>
+      <Section title="What each one offers">
         <div className="precinct-cards">
           {PRECINCTS.map((p, i) => (
             <Reveal key={p.n} delay={i % 3}>
@@ -57,7 +65,7 @@ export function Precincts() {
                 front={
                   <div className="tile">
                     <Img name={p.img} alt="" loading="lazy" />
-                    <span><b>{p.title}</b>{p.ready ? 'Plots ready' : 'Under development'}</span>
+                    <span><b>{p.title}</b>{say(p.area)}. {say(statusOf(p))}</span>
                   </div>
                 }
                 back={
@@ -72,15 +80,15 @@ export function Precincts() {
             </Reveal>
           ))}
         </div>
-        <p><small>Precincts 2 to 6 show artist’s impressions or area views, not finished buildings.</small></p>
+        <p><small>Pictures of Precincts 2 to 6 are artist’s impressions, not finished buildings.</small></p>
       </Section>
       <Section tone="lake" className="split">
         <Reveal from="left" className="arch arch-wide"><Img name={'street'} alt="Road through the villas at MGH" loading="lazy" /></Reveal>
         <Reveal from="right">
-          <h2>Want a plot you can see today?</h2>
-          <p>Precinct 1 has residential and commercial plots ready. Confirm the exact plot number on site.</p>
+          <h2>Want a plot at Lake View?</h2>
+          <p>Precincts 1 and 2 are sold out. Tell us your size, and we will ask the owners who are reselling.</p>
           <div className="actions">
-            <Link className="btn" to="/properties/residential-plot-precinct-1">See Precinct 1 plots</Link>
+            <Link className="btn" to="/properties/residential-plot-precinct-2">See Lake View plots</Link>
             <Link className="btn btn-glass" to="/visit">Book a site visit</Link>
           </div>
         </Reveal>
@@ -99,11 +107,11 @@ const Split = ({ flip, media, children }) => (
 export function Commercial() {
   return (
     <>
-      <PageHero title="Commercial at MGH" ur="کاروبار کے لیے جگہ" img="night" text="Space for retail, dining and offices in 4 Marla, 8 Marla and 1 Kanal, with ready plots in Precinct 1." />
-      <Section title="Commercial plots">
+      <PageHero title="Commercial at MGH" ur="کاروبار کے لیے جگہ" img="night" text="Some 4 Marla and 8 Marla plots are available in Precinct 2 at Lake View, ready for possession. There is no commercial in Precinct 1." />
+      <Section title="Commercial plots" intro="Bring your own builder, open a franchise or run your own business. Every plot is resale, so the price is agreed with its owner.">
         <div className="plots">{ofType('Commercial').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
       </Section>
-      <Section tone="sand" title="What is planned" className="splits">
+      <Section tone="sand" title="What is planned" intro="These are plans, and they can change." className="splits">
         <Split media={<Picture name="mallview" alt="MGH Mall vision" />}>
           <h3>MGH Mall</h3><p>A planned mall for shopping brands.</p>
           <WaLink message="please send me details of MGH Mall.">Ask about MGH Mall</WaLink>
@@ -113,9 +121,12 @@ export function Commercial() {
           <WaLink message="please send me details of High Street Commercial at MGH.">Ask about High Street</WaLink>
         </Split>
         <Split media={<Picture name="boats" alt="Lakeside in the evening, from our video" />}>
-          <h3>Business Bay</h3><p>A planned business address by the water. Signature hotels are part of the vision.</p>
+          <h3>Business Bay</h3><p>A planned business address.</p>
           <WaLink message="please send me details of Business Bay at MGH.">Ask about Business Bay</WaLink>
         </Split>
+      </Section>
+      <Section tone="lake" title="Build with us on the GT Road" intro="Commercial in the GT Road precincts comes next. We will invite investors, brands and franchises to build there.">
+        <WaLink className="btn btn-wa" message="I am interested in the coming commercial on the GT Road at MGH.">Register your interest</WaLink>
       </Section>
     </>
   );
@@ -186,8 +197,13 @@ export function Location() {
         <a className="btn" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
         <WaLink className="btn btn-glass" message="please send me the MGH site location.">Send me directions</WaLink>
       </PageHero>
-      <Section tone="sand" title="See MGH from above" intro="Live satellite view. Zoom in to follow the roads and the shoreline."><SatelliteMap /></Section>
+      <Section tone="sand" title="See Lake View from above" intro="Precincts 1 and 2 on Mangla Lake. Zoom in to follow the roads and the shoreline."><SatelliteMap /></Section>
       <Section>
+        <div className="split places">
+          <div><h2>Lake View</h2><p>Precincts 1 and 2, on Mangla Lake.</p><p>{SITE_ADDRESS}</p></div>
+          <div><h2>GT Road</h2><p>Precincts 3, 4, 5 and 6. The land covers Moza Bakrala and Moza Lehri, near Al-Qadir University and Mian Jee Hotel. It is not on the lake.</p><WaLink message="please send me the location of the GT Road land at MGH.">Ask for the GT Road location</WaLink></div>
+        </div>
+        <h2>Distance to Lake View</h2>
         <ol className="route">
           <Reveal as="li"><CountUp value={200} suffix=" km" /><span>from Lahore</span></Reveal>
           <Reveal as="li" delay={1}><CountUp value={100} suffix=" km" /><span>from Islamabad</span></Reveal>
@@ -195,22 +211,29 @@ export function Location() {
         </ol>
       </Section>
       <Section tone="lake" title="The route by GT Road">
-        <Picture name="map" alt="Location map of MGH" className="map-pic" />
+        <Picture name="map" alt="Location map of Lake View and the GT Road land at MGH" className="map-pic" />
       </Section>
     </>
   );
 }
 
+const READY = [
+  ['Transfer early', 'Open files do not enter the balloting. The file must be in your own name first.'],
+  ['Know the last day', 'A file can be transferred up to the day before the balloting. Do not leave it that late.'],
+  ['Ask the fee', 'Ask for the current transfer fee, and get it in writing.'],
+  ['Plan the rest', 'Development charges are separate, and are paid when possession is announced.'],
+];
+
 export function News() {
   return (
     <>
-      <PageHero title="February 2027" ur="قرعہ اندازی فروری 2027 میں متوقع ہے" img="aerial" text="Balloting and location for 10 Marla and 1 Kanal are expected to be revealed." />
+      <PageHero title="February 2027" ur="قرعہ اندازی فروری 2027 میں متوقع ہے" img="aerial" text="GT Road plot locations are expected, with the balloting announcement a few days later. These dates can change." />
       <Section className="split">
-        <Reveal from="left" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 10 Marla and 1 Kanal, February 2027" /></Reveal>
+        <Reveal from="left" className="poster"><Picture name="poster" alt="Ravi Estate announcement for 5 Marla, 10 Marla and 1 Kanal, February 2027" /></Reveal>
         <Reveal from="right">
           <Countdown />
           <p>Leave a message on WhatsApp and we will tell you when it is announced.</p>
-          <WaLink className="btn btn-wa" message="please update me about the 10 Marla and 1 Kanal balloting.">Tell me when it is announced</WaLink>
+          <WaLink className="btn btn-wa" message="please update me about the GT Road balloting.">Tell me when it is announced</WaLink>
         </Reveal>
       </Section>
       {NEWS.length > 0 && (
@@ -218,8 +241,13 @@ export function News() {
           {NEWS.map((n) => <article key={n.title + n.date} className="post"><small><bdi dir="ltr">{n.date}</bdi></small><h3>{n.title}</h3><p>{n.text}</p></article>)}
         </Section>
       )}
-      <Section tone="sand" title="Files in this balloting">
-        <div className="plots">{LISTINGS.filter((l) => l.price && l.size !== '5 Marla').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
+      <Section tone="lake" title="Be ready for the balloting">
+        <ol className="steps">
+          {READY.map(([name, d], i) => <Reveal as="li" key={name} delay={i}><h3>{name}</h3><p>{d}</p></Reveal>)}
+        </ol>
+      </Section>
+      <Section tone="sand" title="GT Road land">
+        <div className="plots">{LISTINGS.filter((l) => l.type === 'GT Road land').map((l, i) => <PlotCard key={l.id} l={l} i={i} />)}</div>
       </Section>
     </>
   );
@@ -276,7 +304,7 @@ export function About() {
         <Reveal from="left"><Person p={TEAM[0]} /></Reveal>
         <Reveal from="right">
           <h2>Talk to us directly</h2>
-          <p>Call or WhatsApp Nawaz Lashari about any plot, file or commercial space at MGH Pakistan.</p>
+          <p>Call or WhatsApp Nawaz Lashari about any plot, land or commercial space at MGH Pakistan. MGH stands for Mangla Greens Housing.</p>
           <Phones />
           <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
           <div className="actions"><WaLink className="btn btn-wa" message="I would like to speak about MGH.">WhatsApp us</WaLink><Social /></div>
@@ -292,7 +320,7 @@ export function About() {
       {SHOW_SAMPLES && <SampleTrust />}
       <Section tone="lake" title="What we can help you with">
         <div className="helps">
-          {[['Plot files', 'cove', '/prices'], ['Ready plots', 'street', '/properties/residential-plot-precinct-1'], ['Commercial', 'mallview', '/commercial'], ['Open land', 'hillside', '/properties/open-land']].map(([t, img, to], i) => (
+          {[['Lake View plots', 'street', '/properties/residential-plot-precinct-2'], ['GT Road land', 'p4b', '/prices'], ['Commercial', 'mallview', '/commercial'], ['Open land', 'hillside', '/properties/open-land']].map(([t, img, to], i) => (
             <Reveal key={t} delay={i} from="zoom"><Link to={to} className="tile"><Img name={img} alt="" loading="lazy" /><span><b>{t}</b></span></Link></Reveal>
           ))}
         </div>

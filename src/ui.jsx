@@ -218,25 +218,54 @@ export function CountUp({ value, suffix = '' }) {
   );
 }
 
-// Silent looping clip that loads and plays only while it is on screen
+// Silent looping clip that loads and plays while it is on screen, on every device.
+// Its button pauses it. Phones in low power mode refuse to autoplay, so it tries again at the first tap.
 export function Clip({ src, poster, className = '' }) {
   const ref = React.useRef(null);
-  React.useEffect(() => {
-    if (reduced() || navigator.connection?.saveData) return;
+  const [playing, setPlaying] = React.useState(false);
+  const stopped = React.useRef(false); // the visitor pressed pause
+  const visible = React.useRef(false);
+  const play = React.useCallback(() => {
     const v = ref.current;
+    if (!v || !visible.current || stopped.current || !v.paused) return;
     // React does not write the muted attribute, which phones need for autoplay
     v.muted = true;
+    v.defaultMuted = true;
+    if (!v.src) v.src = `/assets/${src}.mp4`;
+    v.play().catch(() => {});
+  }, [src]);
+  React.useEffect(() => {
+    const v = ref.current;
     const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (!v.src) v.src = `/assets/${src}.mp4`;
-        v.play().catch(() => {});
-      } else v.pause();
+      visible.current = e.isIntersecting;
+      if (e.isIntersecting) play();
+      else v.pause();
     });
     obs.observe(v);
-    return () => obs.disconnect();
-  }, [src]);
+    const again = ['pointerup', 'touchend', 'keydown', 'visibilitychange'];
+    again.forEach((name) => document.addEventListener(name, play, { passive: true }));
+    return () => {
+      obs.disconnect();
+      again.forEach((name) => document.removeEventListener(name, play));
+    };
+  }, [play]);
   return (
-    <video ref={ref} className={className} poster={A(poster)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+    <>
+      <video ref={ref} className={className} poster={A(poster)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button
+        type="button"
+        className="clip-btn"
+        aria-label={playing ? 'Pause' : 'Play'}
+        onClick={() => {
+          stopped.current = playing;
+          if (playing) ref.current.pause();
+          else play();
+        }}
+      >
+        <Icon name={playing ? 'pause' : 'play'} size={18} />
+      </button>
+    </>
   );
 }
 

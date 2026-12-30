@@ -97,8 +97,6 @@ export default {
   "Continue on WhatsApp": "واٹس ایپ پر جاری رکھیں",
   "Convert land size": "زمین کا سائز تبدیل کریں",
   "Currency": "کرنسی",
-  "Dark theme": "ڈارک تھیم",
-  "Light theme": "لائٹ تھیم",
   "Day": "دن",
   "Details": "تفصیل",
   "Enlarge: {0}": "بڑا کریں: {0}",

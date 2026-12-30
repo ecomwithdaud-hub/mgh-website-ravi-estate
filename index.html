@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-// Runs before anything draws, so the page never flashes in the wrong theme or direction
+// Runs before anything draws, so the page never flashes in the wrong direction
 (function (d) {
-  var lang = (location.pathname.match(/^\/(ur|ar)(?=\/|$)/) || [])[1], theme;
+  var lang = (location.pathname.match(/^\/(ur|ar)(?=\/|$)/) || [])[1];
   if (lang) { d.lang = lang; d.dir = 'rtl'; }
-  try { theme = localStorage.getItem('mgh-theme'); } catch (e) {}
-  d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 })(document.documentElement);
 </script>
 <!--meta-->

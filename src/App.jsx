@@ -27,19 +27,8 @@ const EXPLORE = [
   ['/visit', 'Book a visit', 'gate'],
 ];
 
-// Language and theme. The theme is applied before the page draws, by the small script in index.html.
+// Language links, at the very top of every page
 function TopStrip({ path }) {
-  const [dark, setDark] = React.useState(() => document.documentElement.dataset.theme === 'dark');
-  const flip = () => {
-    const theme = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('mgh-theme', theme);
-    } catch {
-      // Private browsing can refuse storage; the theme still changes for this visit
-    }
-    setDark(!dark);
-  };
   return (
     <div className="strip">
       <nav aria-label="Language">
@@ -49,9 +38,6 @@ function TopStrip({ path }) {
           </a>
         ))}
       </nav>
-      <button type="button" onClick={flip}>
-        <Icon name={dark ? 'sun' : 'moon'} size={17} /> <span>{dark ? 'Light theme' : 'Dark theme'}</span>
-      </button>
     </div>
   );
 }

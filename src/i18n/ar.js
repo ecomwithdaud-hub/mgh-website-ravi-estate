@@ -97,8 +97,6 @@ export default {
   "Continue on WhatsApp": "تابع على واتساب",
   "Convert land size": "حوّل مساحة الأرض",
   "Currency": "العملة",
-  "Dark theme": "الوضع الداكن",
-  "Light theme": "الوضع الفاتح",
   "Day": "اليوم",
   "Details": "التفاصيل",
   "Enlarge: {0}": "تكبير: {0}",

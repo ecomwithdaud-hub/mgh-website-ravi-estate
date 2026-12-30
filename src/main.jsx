@@ -23,7 +23,15 @@ async function start() {
     </RouterProvider>
   );
 }
-start();
+// If the site was updated while this page was open, its old files are gone: load the new ones, once
+start().then(
+  () => sessionStorage.removeItem('mgh-reload'),
+  (error) => {
+    if (sessionStorage.getItem('mgh-reload')) throw error;
+    sessionStorage.setItem('mgh-reload', '1');
+    window.location.reload();
+  }
+);
 
 // Visitor counts. They show in Vercel once Analytics is switched on for the project there.
 if (window.location.origin === SITE) {

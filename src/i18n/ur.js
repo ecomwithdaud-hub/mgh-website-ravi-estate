@@ -530,5 +530,6 @@ export default {
   "Bright, open living": "روشن اور کھلی رہائش",
   "Come home to golden evenings": "سنہری شاموں میں گھر لوٹیں",
   "A home that feels secure after dark": "ایسا گھر جو رات کو بھی محفوظ لگے",
-  "Book a Visit": "وزٹ بک کریں"
+  "Book a Visit": "وزٹ بک کریں",
+  "Evening and night are artist’s impressions of this photo.": "شام اور رات کے منظر اسی تصویر کی خیالی شکل ہیں۔"
 };

@@ -530,5 +530,6 @@ export default {
   "Bright, open living": "معيشة مشرقة ورحبة",
   "Come home to golden evenings": "عُد إلى بيتك في أمسيات ذهبية",
   "A home that feels secure after dark": "بيت يمنحك الأمان بعد حلول الظلام",
-  "Book a Visit": "احجز زيارة"
+  "Book a Visit": "احجز زيارة",
+  "Evening and night are artist’s impressions of this photo.": "مشهدا المساء والليل تصوّر فني لهذه الصورة."
 };

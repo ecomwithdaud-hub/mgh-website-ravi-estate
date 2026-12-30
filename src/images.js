@@ -25,10 +25,9 @@ export const IMAGES = {
   street: [[640, 1200, 2400], 2400, 1347],
   sunset: [[640, 1200, 2200], 2200, 1238],
   villas: [[640, 1200, 2200], 2200, 1238],
-  // Stand-ins for the sunset section: one photo recoloured three ways. See src/sunset.jsx
-  'placeholder-home-day': [[640, 1200, 2200], 2200, 1238],
-  'placeholder-home-evening': [[640, 1200, 2200], 2200, 1238],
-  'placeholder-home-night': [[640, 1200, 2200], 2200, 1238],
+  // The villas photo recoloured for the sunset section, see src/sunset.jsx
+  'villas-evening': [[640, 1200, 2200], 2200, 1238],
+  'villas-night': [[640, 1200, 2200], 2200, 1238],
   'team-nawaz': [[640], 640, 768],
   'team-daud': [[640], 640, 768],
   'team-malik': [[640], 640, 768],

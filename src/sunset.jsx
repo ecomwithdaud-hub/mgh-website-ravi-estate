@@ -1,23 +1,16 @@
 import React from 'react';
-import { SITE } from './content.js';
 import { t } from './i18n/index.js';
 import { Link } from './router.jsx';
 import { Img, reduced } from './ui.jsx';
 
-// Three photos of the same home from the same spot. When the real ones arrive: save each at
-// 640, 1200 and full width in public/assets, list them in src/images.js, name them here
-// and set READY to true. Until then visitors never see this section; it shows on test
-// links, and on the live site only at /?preview=sunset
-const READY = false;
+// One MGH photo in three lights: the evening and night versions are recoloured, and the note says so.
+// Real photos from the same spot can replace them: save each at 640, 1200 and full width in
+// public/assets, list them in src/images.js, name them here and remove the note.
 const STAGES = [
-  ['placeholder-home-day', 'Bright, open living'],
-  ['placeholder-home-evening', 'Come home to golden evenings'],
-  ['placeholder-home-night', 'A home that feels secure after dark'],
+  ['villas', 'Bright, open living'],
+  ['villas-evening', 'Come home to golden evenings'],
+  ['villas-night', 'A home that feels secure after dark'],
 ];
-
-const { hostname, search } = window.location;
-const TEST = hostname === 'localhost' || (hostname.endsWith('.vercel.app') && hostname !== new URL(SITE).hostname);
-const SHOW = READY || TEST || new URLSearchParams(search).get('preview') === 'sunset';
 
 const ramp = (p, from, to) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 
@@ -25,7 +18,6 @@ export function Sunset() {
   const root = React.useRef(null);
   React.useEffect(() => {
     const el = root.current;
-    if (!el) return;
     const [, evening, night] = el.querySelectorAll('img');
     const words = el.querySelectorAll('.sunset-words');
     let frame = 0;
@@ -62,7 +54,6 @@ export function Sunset() {
       cancelAnimationFrame(frame);
     };
   }, []);
-  if (!SHOW) return null;
   return (
     <section ref={root} className="sunset" aria-label={t('One home, from day to night')}>
       <div className="sunset-view">
@@ -72,8 +63,8 @@ export function Sunset() {
             <figcaption className="sunset-words">{words}</figcaption>
           </figure>
         ))}
-        {!READY && <p className="sample-note">{'Placeholder: one photo recoloured. Waiting for real day, evening and night photos.'}</p>}
         <Link className="btn" to="/contact">Book a Visit</Link>
+        <small className="sunset-note">Evening and night are artist’s impressions of this photo.</small>
       </div>
     </section>
   );

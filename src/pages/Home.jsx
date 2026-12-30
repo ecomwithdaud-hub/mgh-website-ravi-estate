@@ -3,7 +3,7 @@ import { LISTINGS, PARTS, PRECINCTS, STEPS, faqs, lacs, statusOf } from '../cont
 import { t as say } from '../i18n/index.js';
 import { Icon } from '../icons.jsx';
 import { Link, navigate } from '../router.jsx';
-import { Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, reduced, useSite } from '../ui.jsx';
+import { Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, useSite } from '../ui.jsx';
 import { AbroadPrices } from '../overseas.jsx';
 import { SatelliteMap } from '../maps.jsx';
 import { FilterBar, matches } from './Properties.jsx';
@@ -28,7 +28,6 @@ const lowest = () => Math.min(...LISTINGS.filter((l) => l.price).map((l) => l.pr
 
 function Hero() {
   const [n, setN] = React.useState(0);
-  const [paused, setPaused] = React.useState(reduced);
   // Later pictures start loading once the page has settled
   const [ready, setReady] = React.useState(false);
   React.useEffect(() => {
@@ -36,10 +35,9 @@ function Hero() {
     return () => clearTimeout(t);
   }, []);
   React.useEffect(() => {
-    if (paused) return;
     const t = setInterval(() => !document.hidden && setN((v) => (v + 1) % SLIDES.length), 6500);
     return () => clearInterval(t);
-  }, [paused, n]);
+  }, [n]);
   const { filter } = useSite();
   const count = LISTINGS.filter((l) => matches(l, filter)).length;
   return (
@@ -60,9 +58,8 @@ function Hero() {
           </div>
           <div className="dots">
             {SLIDES.map(([img, t], i) => (
-              <button key={img} type="button" aria-label={say('Show: {0}', say(t))} aria-current={n === i} onClick={() => { setN(i); setPaused(true); }} />
+              <button key={img} type="button" aria-label={say('Show: {0}', say(t))} aria-current={n === i} onClick={() => setN(i)} />
             ))}
-            <button type="button" className="pause" onClick={() => setPaused((v) => !v)}>{paused ? 'Play' : 'Pause'}</button>
           </div>
         </div>
         <nav className="hexes" aria-label="Explore">
@@ -196,7 +193,7 @@ export function Home() {
         <Reveal className="adviser-card">
           <div className="adviser-pic">
             <Clip src="hero-mobile" poster="clip-lake" />
-            <div><h2>Talk to Nawaz Lashari</h2><p>Ravi Estate, DHA Phase 8, Lahore</p></div>
+            <div><h2>Talk to Ravi Estate</h2><p>Ravi Estate, DHA Phase 8, Lahore</p></div>
           </div>
           <EnquiryForm />
         </Reveal>

@@ -71,7 +71,7 @@ export default {
   "Buying guide": "خریداری گائیڈ",
   "CNIC, NICOP or POC": "شناختی کارڈ، نائیکوپ یا پی او سی",
   "Call": "کال",
-  "Call or WhatsApp 0300-4154156, or visit us at 98-D, DHA Phase 8, Broadway Commercial, Lahore.": "⁦0300-4154156⁩ پر کال یا واٹس ایپ کریں، یا ⁦98-D⁩، ڈی ایچ اے فیز 8، براڈوے کمرشل، لاہور تشریف لائیں۔",
+  "Call or WhatsApp 0320-4154156, or visit us at 98-D, DHA Phase 8, Broadway Commercial, Lahore.": "⁦0320-4154156⁩ پر کال یا واٹس ایپ کریں، یا ⁦98-D⁩، ڈی ایچ اے فیز 8، براڈوے کمرشل، لاہور تشریف لائیں۔",
   "Call, WhatsApp or visit our office in Lahore.": "کال کریں، واٹس ایپ کریں یا لاہور میں ہمارے دفتر آئیں۔",
   "Check the file or plot number with the MGH office before you pay.": "ادائیگی سے پہلے فائل یا پلاٹ نمبر ایم جی ایچ آفس سے چیک کریں۔",
   "Check the file or plot number with the MGH office.": "فائل یا پلاٹ نمبر ایم جی ایچ آفس سے چیک کریں۔",
@@ -198,8 +198,6 @@ export default {
   "Papers to have ready": "یہ کاغذات تیار رکھیں",
   "Parasailing": "پیراسیلنگ",
   "Passport": "پاسپورٹ",
-  "Pause": "روکیں",
-  "Play": "چلائیں",
   "Pay through a bank and keep the receipt for every transfer.": "بینک کے ذریعے ادائیگی کریں اور ہر رسید سنبھال کر رکھیں۔",
   "Picture for {0}": "{0} کی تصویر",
   "Picture type": "تصویر کی قسم",
@@ -276,7 +274,7 @@ export default {
   "Square yards": "مربع گز",
   "Status": "صورتحال",
   "Supermarket": "سپر مارکیٹ",
-  "Talk to Nawaz Lashari": "نواز لاشاری سے بات کریں",
+  "Talk to Ravi Estate": "راوی اسٹیٹ سے بات کریں",
   "Talk to us directly": "ہم سے براہِ راست بات کریں",
   "Tap a precinct": "کسی پریسنکٹ پر ٹیپ کریں",
   "Tap any picture to enlarge it.": "کسی بھی تصویر کو بڑا کرنے کے لیے ٹیپ کریں۔",
@@ -376,7 +374,7 @@ export default {
   "Ask us which plots it can be adjusted against today, before you pay.": "ادائیگی سے پہلے ہم سے پوچھیں کہ آج یہ کن پلاٹوں میں ایڈجسٹ ہو سکتی ہے۔",
   "Be ready for the balloting": "قرعہ اندازی کے لیے تیار رہیں",
   "Built villas and large plots, from 2 to 8 Kanal and 13 Kanal. There is no commercial here.": "بنے ہوئے ولاز اور بڑے پلاٹ، 2 سے 8 کنال اور 13 کنال۔ یہاں کوئی کمرشل نہیں۔",
-  "Call or WhatsApp Nawaz Lashari about any plot, land or commercial space at MGH Pakistan. MGH stands for Mangla Greens Housing.": "ایم جی ایچ پاکستان کے کسی بھی پلاٹ، زمین یا کمرشل جگہ کے لیے نواز لاشاری کو کال یا واٹس ایپ کریں۔ ایم جی ایچ کا مطلب منگلا گرینز ہاؤسنگ ہے۔",
+  "Call or WhatsApp us about any plot, land or commercial space at MGH Pakistan. MGH stands for Mangla Greens Housing.": "ایم جی ایچ پاکستان کے کسی بھی پلاٹ، زمین یا کمرشل جگہ کے لیے ہمیں کال یا واٹس ایپ کریں۔ ایم جی ایچ کا مطلب منگلا گرینز ہاؤسنگ ہے۔",
   "Can I still buy at Lake View?": "کیا لیک ویو میں اب بھی خرید سکتے ہیں؟",
   "Can be adjusted at Lake View, GT Road or commercial": "لیک ویو، جی ٹی روڈ یا کمرشل میں ایڈجسٹ ہو سکتی ہے",
   "Covers Moza Bakrala and Moza Lehri": "موضع بکڑالہ اور موضع لہڑی پر مشتمل",
@@ -504,5 +502,6 @@ export default {
   "Development charges are paid when possession is announced. Ask us about the transfer fee and any other charges.": "ڈیولپمنٹ چارجز قبضے کے اعلان پر ادا ہوتے ہیں۔ ٹرانسفر فیس اور دیگر چارجز کے بارے میں ہم سے پوچھیں۔",
   "Ask for full charges": "تمام چارجز پوچھیں",
   "Location map of Lake View and the GT Road land at MGH": "لیک ویو اور جی ٹی روڈ کی زمین کا نقشہ، ایم جی ایچ",
-  "Ravi Estate announcement for 5 Marla, 10 Marla and 1 Kanal, February 2027": "راوی اسٹیٹ کا اعلان، 5 مرلہ، 10 مرلہ اور 1 کنال، فروری 2027"
+  "Ravi Estate announcement for 5 Marla, 10 Marla and 1 Kanal, February 2027": "راوی اسٹیٹ کا اعلان، 5 مرلہ، 10 مرلہ اور 1 کنال، فروری 2027",
+  "Call or WhatsApp": "کال یا واٹس ایپ کریں"
 };

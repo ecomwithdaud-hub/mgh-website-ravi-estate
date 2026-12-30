@@ -6,7 +6,7 @@ import { LANG, t, translate } from './i18n/index.js';
 import { SITE } from './site.js';
 
 export { SITE };
-export const PHONES = ['3004154156', '3204154156', '3354154156'];
+export const PHONES = ['3204154156', '3004154156', '3354154156']; // the first is the main number, used by every call and WhatsApp button
 export const OFFICE = '98-D, DHA Phase 8, Broadway Commercial, Lahore';
 export const SITE_ADDRESS = '7 KM Mangla Gaddari Road, Mangla Cantt, Jhelum';
 // The MGH Pakistan pin on Google Maps, plus code 5J9R+CR Mangla
@@ -180,7 +180,7 @@ export const PAGES = [
   ['/overseas', 'Overseas buyers', 'Buy at MGH Pakistan from abroad | Ravi Estate', 'MGH land prices in pounds, dirhams and dollars, a video call, and the steps to buy from the UK, UAE or USA.'],
   ['/visit', 'Book a visit', 'Book a site visit at MGH Pakistan | Ravi Estate', 'Pick a day and time to see Lake View and the GT Road land, or book a video call.'],
   ['/about', 'About us', 'About Ravi Estate', 'Ravi Estate deals in all kinds of properties from DHA Phase 8, Lahore.'],
-  ['/contact', 'Contact', 'Contact Ravi Estate', 'Call or WhatsApp 0300-4154156, or visit us at 98-D, DHA Phase 8, Broadway Commercial, Lahore.'],
+  ['/contact', 'Contact', 'Contact Ravi Estate', 'Call or WhatsApp 0320-4154156, or visit us at 98-D, DHA Phase 8, Broadway Commercial, Lahore.'],
 ];
 
 export function metaFor(path, lang = LANG) {

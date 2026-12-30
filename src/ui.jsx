@@ -219,15 +219,13 @@ export function CountUp({ value, suffix = '' }) {
 }
 
 // Silent looping clip that loads and plays while it is on screen, on every device.
-// Its button pauses it. Phones in low power mode refuse to autoplay, so it tries again at the first tap.
+// Phones in low power mode refuse to autoplay, so it tries again at the first tap.
 export function Clip({ src, poster, className = '' }) {
   const ref = React.useRef(null);
-  const [playing, setPlaying] = React.useState(false);
-  const stopped = React.useRef(false); // the visitor pressed pause
   const visible = React.useRef(false);
   const play = React.useCallback(() => {
     const v = ref.current;
-    if (!v || !visible.current || stopped.current || !v.paused) return;
+    if (!v || !visible.current || !v.paused) return;
     // React does not write the muted attribute, which phones need for autoplay
     v.muted = true;
     v.defaultMuted = true;
@@ -250,22 +248,7 @@ export function Clip({ src, poster, className = '' }) {
     };
   }, [play]);
   return (
-    <>
-      <video ref={ref} className={className} poster={A(poster)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      <button
-        type="button"
-        className="clip-btn"
-        aria-label={playing ? 'Pause' : 'Play'}
-        onClick={() => {
-          stopped.current = playing;
-          if (playing) ref.current.pause();
-          else play();
-        }}
-      >
-        <Icon name={playing ? 'pause' : 'play'} size={18} />
-      </button>
-    </>
+    <video ref={ref} className={className} poster={A(poster)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
   );
 }
 

@@ -304,7 +304,7 @@ export function About() {
         <Reveal from="left"><Person p={TEAM[0]} /></Reveal>
         <Reveal from="right">
           <h2>Talk to us directly</h2>
-          <p>Call or WhatsApp Nawaz Lashari about any plot, land or commercial space at MGH Pakistan. MGH stands for Mangla Greens Housing.</p>
+          <p>Call or WhatsApp us about any plot, land or commercial space at MGH Pakistan. MGH stands for Mangla Greens Housing.</p>
           <Phones />
           <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
           <div className="actions"><WaLink className="btn btn-wa" message="I would like to speak about MGH.">WhatsApp us</WaLink><Social /></div>
@@ -336,7 +336,7 @@ export function Contact() {
       <Section className="split contact">
         <Reveal from="left"><h2>Send a message</h2><EnquiryForm /></Reveal>
         <Reveal from="right">
-          <h2>M Nawaz Lashari</h2>
+          <h2>Call or WhatsApp</h2>
           <Phones />
           <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
           <Social />

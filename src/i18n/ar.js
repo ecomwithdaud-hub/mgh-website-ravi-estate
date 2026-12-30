@@ -525,11 +525,5 @@ export default {
   "M-13 motorway, upcoming": "طريق M-13 السريع، قريبًا",
   "MGH GT Road land": "أرض MGH على طريق GT",
   "Precincts 3, 4, 5 and 6": "المناطق 3 و4 و5 و6",
-  "A sketch, not to scale.": "رسم توضيحي غير مطابق للمقياس.",
-  "One home, from day to night": "بيت واحد من النهار إلى الليل",
-  "Bright, open living": "معيشة مشرقة ورحبة",
-  "Come home to golden evenings": "عُد إلى بيتك في أمسيات ذهبية",
-  "A home that feels secure after dark": "بيت يمنحك الأمان بعد حلول الظلام",
-  "Book a Visit": "احجز زيارة",
-  "Evening and night are artist’s impressions of this photo.": "مشهدا المساء والليل تصوّر فني لهذه الصورة."
+  "A sketch, not to scale.": "رسم توضيحي غير مطابق للمقياس."
 };

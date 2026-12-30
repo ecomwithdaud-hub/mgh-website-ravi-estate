@@ -6,7 +6,6 @@ import { Link, navigate } from '../router.jsx';
 import { Announce, Carousel, Clip, CountUp, Countdown, EnquiryForm, Faqs, Img, Picture, PlotCard, Reveal, Section, Ur, WaLink, useSite } from '../ui.jsx';
 import { AbroadPrices } from '../overseas.jsx';
 import { SatelliteMap } from '../maps.jsx';
-import { Sunset } from '../sunset.jsx';
 import { EMPTY_FILTER, FilterBar, matches } from './Properties.jsx';
 
 const SLIDES = [
@@ -171,7 +170,6 @@ export function Home() {
     <>
       <Hero />
       <Matches />
-      <Sunset />
       <Section title="One project, three parts" intro="MGH is not only on the lake. Know which part you are buying." ur="ایک منصوبہ، تین حصے">
         <Parts />
       </Section>

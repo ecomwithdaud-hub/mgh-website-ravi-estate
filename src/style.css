@@ -659,6 +659,10 @@ footer li a:hover { color: var(--gold); }
   .precinct-tiles .rv { height: 170px; }
   .precinct-cards { gap: 14px; }
   .precinct-cards .flip { height: 230px; }
+  .price-back { padding: 18px; }
+  .price-back .btn { flex: none; padding-block: 8px; min-height: 44px; }
+  .price-back h3 { margin-bottom: 6px; }
+  .price-back p { margin-bottom: 8px; }
   .split.places { margin-bottom: 40px; }
   .split h3 { font-size: 1.5rem; }
   .plots { gap: 16px; margin: 20px 0; }
@@ -757,6 +761,8 @@ footer li a:hover { color: var(--gold); }
 }
 
 @media (max-width: 340px) {
+  .precinct-cards .flip { height: 270px; }
+  .price-board .flip { height: 200px; }
   .brand img:first-child { display: none; }
 }
 

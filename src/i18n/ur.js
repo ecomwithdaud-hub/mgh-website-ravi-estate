@@ -226,8 +226,6 @@ export default {
   "Ravi Estate": "راوی اسٹیٹ",
   "Ravi Estate deals in all kinds of properties from DHA Phase 8, Lahore.": "راوی اسٹیٹ ڈی ایچ اے فیز 8، لاہور سے ہر قسم کی پراپرٹی کا کام کرتا ہے۔",
   "Ravi Estate home": "راوی اسٹیٹ ہوم",
-  "Ravi Estate on Facebook": "فیس بک پر راوی اسٹیٹ",
-  "Ravi Estate on Instagram": "انسٹاگرام پر راوی اسٹیٹ",
   "Ravi Estate, DHA Phase 8, Lahore": "راوی اسٹیٹ، ڈی ایچ اے فیز 8، لاہور",
   "Read the buying guide": "خریداری گائیڈ پڑھیں",
   "Ready to ask?": "سوال پوچھنا ہے؟",
@@ -525,5 +523,11 @@ export default {
   "M-13 motorway, upcoming": "ایم 13 موٹروے، آنے والی",
   "MGH GT Road land": "ایم جی ایچ، جی ٹی روڈ کی زمین",
   "Precincts 3, 4, 5 and 6": "پریسنکٹ 3، 4، 5 اور 6",
-  "A sketch, not to scale.": "صرف خاکہ، اصل پیمانے پر نہیں۔"
+  "A sketch, not to scale.": "صرف خاکہ، اصل پیمانے پر نہیں۔",
+  "Ravi Estate on {0}": "{0} پر راوی اسٹیٹ",
+  "Instagram": "انسٹاگرام",
+  "Facebook": "فیس بک",
+  "TikTok": "ٹک ٹاک",
+  "LinkedIn": "لنکڈ اِن",
+  "Follow us": "ہمیں فالو کریں"
 };

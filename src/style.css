@@ -385,11 +385,20 @@ section { position: relative; max-width: 1240px; margin: auto; padding: 88px 24p
 .contact-line { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; text-decoration: none; }
 a.contact-line:hover { text-decoration: underline; }
 .contact-line svg { flex: none; }
-.soc { display: inline-flex; gap: 10px; }
-.soc a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; border-radius: 50%; transition: transform 0.25s var(--ease); }
+.soc { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.soc a { text-decoration: none; transition: transform 0.25s var(--ease); }
 .soc a:hover { transform: translateY(-3px); }
-.soc .fb { background: #1877f2; }
-.soc .ig { background: linear-gradient(45deg, #f9a03f, #d6247a 55%, #6a3ab2); }
+.soc-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: #fff; border-radius: 50%; }
+.whatsapp { background: #25d366; }
+.instagram { background: linear-gradient(45deg, #f9a03f, #d6247a 55%, #6a3ab2); }
+.facebook { background: #1877f2; }
+.tiktok { background: #000; }
+.tiktok svg { overflow: visible; filter: drop-shadow(-1.2px -1px 0 #25f4ee) drop-shadow(1.2px 1px 0 #fe2c55); }
+.linkedin { background: #0a66c2; }
+.contact .soc-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.soc-names a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; line-height: 1.35; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.soc-names b { display: block; }
+.soc-names bdi { font-size: 15px; color: var(--soft); }
 
 /* Price strip and footer */
 .ticker { overflow: clip; color: #fff; background: var(--roof); }

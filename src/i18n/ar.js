@@ -226,8 +226,6 @@ export default {
   "Ravi Estate": "رافي إستيت",
   "Ravi Estate deals in all kinds of properties from DHA Phase 8, Lahore.": "تتعامل رافي إستيت في جميع أنواع العقارات من المرحلة 8 في DHA، لاهور.",
   "Ravi Estate home": "الصفحة الرئيسية لرافي إستيت",
-  "Ravi Estate on Facebook": "رافي إستيت على فيسبوك",
-  "Ravi Estate on Instagram": "رافي إستيت على إنستغرام",
   "Ravi Estate, DHA Phase 8, Lahore": "رافي إستيت، المرحلة 8 من DHA، لاهور",
   "Read the buying guide": "اقرأ دليل الشراء",
   "Ready to ask?": "هل لديك سؤال؟",
@@ -525,5 +523,11 @@ export default {
   "M-13 motorway, upcoming": "طريق M-13 السريع، قريبًا",
   "MGH GT Road land": "أرض MGH على طريق GT",
   "Precincts 3, 4, 5 and 6": "المناطق 3 و4 و5 و6",
-  "A sketch, not to scale.": "رسم توضيحي غير مطابق للمقياس."
+  "A sketch, not to scale.": "رسم توضيحي غير مطابق للمقياس.",
+  "Ravi Estate on {0}": "رافي إستيت على {0}",
+  "Instagram": "إنستغرام",
+  "Facebook": "فيسبوك",
+  "TikTok": "تيك توك",
+  "LinkedIn": "لينكد إن",
+  "Follow us": "تابعنا"
 };

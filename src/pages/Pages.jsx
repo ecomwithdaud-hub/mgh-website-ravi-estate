@@ -349,7 +349,8 @@ export function Contact() {
           <h2>Call or WhatsApp</h2>
           <Phones />
           <p className="contact-line"><Icon name="pin" size={16} /> {OFFICE}</p>
-          <Social />
+          <h3>Follow us</h3>
+          <Social names />
           <h3>The site</h3>
           <p>{SITE_ADDRESS}</p>
           <a className="btn" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>

@@ -7,6 +7,14 @@ import { SITE } from './site.js';
 
 export { SITE };
 export const PHONES = ['3204154156', '3004154156', '3354154156']; // the first is the main number, used by every call and WhatsApp button
+// Social pages: key, name, link, what to show beside it. Icons are in src/icons.jsx, colours in src/style.css (.soc)
+export const SOCIALS = [
+  ['whatsapp', 'WhatsApp', 'https://wa.me/92' + PHONES[0], '0' + PHONES[0].slice(0, 3) + '-' + PHONES[0].slice(3)],
+  ['instagram', 'Instagram', 'https://www.instagram.com/ravi_estate.pk', '@ravi_estate.pk'],
+  ['facebook', 'Facebook', 'https://www.facebook.com/p/Ravi-Estate-61566842098280/', 'Ravi Estate'],
+  ['tiktok', 'TikTok', 'https://www.tiktok.com/@raviestate.pk', '@raviestate.pk'],
+  ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/ravi-estate/', 'Ravi Estate'],
+];
 export const OFFICE = '98-D, DHA Phase 8, Broadway Commercial, Lahore';
 export const SITE_ADDRESS = '7 KM Mangla Gaddari Road, Mangla Cantt, Jhelum';
 // The MGH Pakistan pin on Google Maps, plus code 5J9R+CR Mangla

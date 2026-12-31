@@ -529,5 +529,6 @@ export default {
   "Facebook": "فيسبوك",
   "TikTok": "تيك توك",
   "LinkedIn": "لينكد إن",
-  "Follow us": "تابعنا"
+  "Follow us": "تابعنا",
+  "YouTube": "يوتيوب"
 };

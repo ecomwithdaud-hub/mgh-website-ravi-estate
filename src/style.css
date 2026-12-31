@@ -394,6 +394,7 @@ a.contact-line:hover { text-decoration: underline; }
 .facebook { background: #1877f2; }
 .tiktok { background: #000; }
 .tiktok svg { overflow: visible; filter: drop-shadow(-1.2px -1px 0 #25f4ee) drop-shadow(1.2px 1px 0 #fe2c55); }
+.youtube { background: #f00; }
 .linkedin { background: #0a66c2; }
 .contact .soc-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .soc-names a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; line-height: 1.35; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
@@ -413,8 +414,9 @@ a.contact-line:hover { text-decoration: underline; }
 .announce b::after { content: ''; width: 7px; height: 7px; margin: 0 26px; background: var(--roof); rotate: 45deg; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 footer { padding: 60px 24px 40px; color: #eef5f3; background: var(--stars) center / 88px, var(--deep); background-blend-mode: soft-light; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.4fr; gap: 40px; }
 footer > * { max-width: 1192px; margin-inline: auto; }
+footer .soc { gap: 8px; }
 footer img { width: 170px; background: #fff; border-radius: 8px; }
 footer .ur { margin: 10px 0; color: var(--gold); text-align: left; }
 footer ul { margin: 0; padding: 0; list-style: none; }

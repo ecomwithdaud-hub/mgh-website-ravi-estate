@@ -13,6 +13,7 @@ export const SOCIALS = [
   ['instagram', 'Instagram', 'https://www.instagram.com/ravi_estate.pk', '@ravi_estate.pk'],
   ['facebook', 'Facebook', 'https://www.facebook.com/p/Ravi-Estate-61566842098280/', 'Ravi Estate'],
   ['tiktok', 'TikTok', 'https://www.tiktok.com/@raviestate.pk', '@raviestate.pk'],
+  ['youtube', 'YouTube', 'https://www.youtube.com/@raviestatepk', '@raviestatepk'],
   ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/ravi-estate/', 'Ravi Estate'],
 ];
 export const OFFICE = '98-D, DHA Phase 8, Broadway Commercial, Lahore';

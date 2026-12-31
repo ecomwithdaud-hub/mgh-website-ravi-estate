@@ -33,7 +33,7 @@ const MENU = [
   ['About us', [['About Ravi Estate', '/about'], ['News', '/news'], ['Contact', '/contact']]],
 ];
 
-// Language links, at the very top of every page
+// Language links and social pages, at the very top of every page
 function TopStrip({ path }) {
   return (
     <div className="strip">
@@ -44,6 +44,7 @@ function TopStrip({ path }) {
           </a>
         ))}
       </nav>
+      <Social />
     </div>
   );
 }

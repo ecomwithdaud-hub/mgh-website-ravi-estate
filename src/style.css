@@ -455,6 +455,10 @@ footer li a:hover { color: var(--gold); }
 .strip a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 10px; text-decoration: none; background: none; border: 0; }
 .strip a:hover { color: var(--accent); }
 .strip a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--gold); }
+.strip .soc { flex-wrap: nowrap; gap: 0; margin-inline-end: -5px; }
+.strip .soc a { padding: 0 5px; }
+.strip .soc-icon { width: 28px; height: 28px; }
+.strip .soc svg { width: 15px; height: 15px; }
 .strip a[lang='ur'], .strip a[lang='ar'] { font-family: 'Noto Sans Arabic', sans-serif; }
 
 /* GT Road front */
@@ -649,7 +653,13 @@ footer li a:hover { color: var(--gold); }
   .page-hero { min-height: 250px; }
   .page-hero p { margin-top: 6px; }
   .page-hero .actions + *, .page-hero-text > :last-child { margin-bottom: 0; }
-  .strip { padding: 0 16px; }
+  .strip { gap: 6px; padding: 0 14px; }
+  .strip nav { gap: 0; margin-inline-start: -7px; }
+  .strip nav a { padding: 0 7px; font-size: 14.5px; }
+  .strip .soc { margin-inline-end: -2px; }
+  .strip .soc a { padding: 0 clamp(2px, 5vw - 14px, 5px); }
+  .strip .soc-icon { width: min(24px, 5.6vw); height: min(24px, 5.6vw); }
+  .strip .soc svg { width: 13px; height: 13px; }
   .choice-3 label { justify-content: center; padding: 6px 4px; }
   .choice-3 input { position: absolute; opacity: 0; }
   .pmap, .papers { grid-template-columns: 1fr; gap: 22px; }
